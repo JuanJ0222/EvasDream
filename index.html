@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Eva's Dream — Negocio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,256 +11,345 @@
 <style>
   :root{
     --bg: #F6F0EC; --bg-alt: #FBF7F4; --card: #FFFDFB;
-    --ink: #3A2C35; --ink-soft: #8A7680; --ink-faint: #B8A8AF;
-    --primary: #C4707A; --primary-dark: #A85560;
-    --line: #E6D8D2; --line-strong: #D8C4BD;
+    --ink: #3A2C35; --ink-soft: #7E6A74; --ink-faint: #B09FA7;
+    --primary: #C4707A; --primary-dark: #A85560; --primary-soft: #FBEEEF;
+    --line: #E6D8D2; --line-strong: #D6C1B9;
     --cat-pantuflas: #C4707A; --cat-pantuflas-bg: #FBEEEF;
     --cat-botas: #B5714A; --cat-botas-bg: #F6ECE3;
     --cat-pijamas: #8E76B3; --cat-pijamas-bg: #F1ECF7;
     --cat-peluches: #C99A3D; --cat-peluches-bg: #FAF1DE;
-    --cat-accesorios: #6E9B78; --cat-accesorios-bg: #EBF3EC;
-    --ok: #6E9B78; --warn: #C99A3D; --danger: #B5555F;
+    --cat-accesorios: #5E8E69; --cat-accesorios-bg: #EBF3EC;
+    --loc-llano: #C4707A; --loc-rio: #5B89A6; --loc-casa: #5E8E69;
+    --ok: #5E8E69; --warn: #C99A3D; --danger: #B5555F;
     --radius: 18px;
-    --shadow: 0 2px 10px rgba(58,44,53,0.06), 0 10px 30px rgba(58,44,53,0.05);
+    --shadow: 0 2px 10px rgba(58,44,53,0.05), 0 8px 24px rgba(58,44,53,0.04);
+    --shadow-lg: 0 12px 32px rgba(58,44,53,0.15);
     color-scheme: light;
   }
   [data-theme="dark"]{
-    --bg: #241B22; --bg-alt: #2B2029; --card: #322530;
-    --ink: #F3E9EC; --ink-soft: #C4AEB8; --ink-faint: #8B7480;
-    --primary: #E08D96; --primary-dark: #C4707A;
-    --line: #43323E; --line-strong: #55404C;
+    --bg: #20181E; --bg-alt: #281E26; --card: #31242E;
+    --ink: #F4EAEF; --ink-soft: #C4AEB8; --ink-faint: #8A7380;
+    --primary: #E08D96; --primary-dark: #C4707A; --primary-soft: #3E2A30;
+    --line: #43323E; --line-strong: #574250;
     --cat-pantuflas: #E08D96; --cat-pantuflas-bg: #3E2A30;
     --cat-botas: #D19566; --cat-botas-bg: #3C2E24;
     --cat-pijamas: #B29AD1; --cat-pijamas-bg: #332A40;
     --cat-peluches: #E3BD68; --cat-peluches-bg: #3B3020;
     --cat-accesorios: #93C29D; --cat-accesorios-bg: #223228;
-    --shadow: 0 2px 10px rgba(0,0,0,0.25), 0 10px 30px rgba(0,0,0,0.25);
+    --loc-llano: #E08D96; --loc-rio: #7FB2D1; --loc-casa: #93C29D;
+    --shadow: 0 2px 10px rgba(0,0,0,0.25), 0 10px 26px rgba(0,0,0,0.22);
+    --shadow-lg: 0 16px 38px rgba(0,0,0,0.45);
     color-scheme: dark;
   }
-  *{box-sizing:border-box;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
   body{
-    background: radial-gradient(circle at 1px 1px, rgba(58,44,53,0.05) 1px, transparent 0) 0 0/22px 22px, var(--bg);
+    background: radial-gradient(circle at 1px 1px, rgba(58,44,53,0.045) 1px, transparent 0) 0 0/22px 22px, var(--bg);
     color:var(--ink); font-family:'Poppins', sans-serif; min-height:100vh; -webkit-font-smoothing:antialiased;
     transition: background .2s ease, color .2s ease;
   }
-  [data-theme="dark"] body{ background: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0) 0 0/22px 22px, var(--bg); }
+  [data-theme="dark"] body{ background: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0) 0 0/22px 22px, var(--bg); }
   h1,h2,h3,.display{font-family:'Fraunces', serif;}
-  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
-  .wrap{max-width:1180px; margin:0 auto; padding:28px 22px 90px;}
+  .wrap{max-width:1240px; margin:0 auto; padding:20px 18px 110px;}
 
   /* LOGIN */
   .login-shell{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;}
-  .login-card{background:var(--card); border:1.5px dashed var(--line-strong); border-radius:22px; padding:36px 32px 30px; width:100%; max-width:380px; box-shadow:var(--shadow); text-align:center;}
-  .logo-img{width:84px; height:84px; border-radius:50%; margin:0 auto 14px; object-fit:cover; box-shadow:var(--shadow); background:#fff; display:block;}
-  .login-card h1{font-size:24px; margin:0 0 4px;}
+  .login-card{background:var(--card); border:1.5px solid var(--line); border-radius:24px; padding:36px 30px 30px; width:100%; max-width:390px; box-shadow:var(--shadow-lg); text-align:center;}
+  .logo-img{width:80px; height:80px; border-radius:50%; margin:0 auto 14px; object-fit:cover; box-shadow:var(--shadow); background:#fff; display:block;}
+  .login-card h1{font-size:25px; margin:0 0 4px;}
   .login-card p{color:var(--ink-soft); font-size:13.5px; margin:0 0 22px;}
-  .field{margin-bottom:14px; text-align:left;}
-  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); margin-bottom:6px;}
-  .field input, .field select, .field textarea{width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:14px; color:var(--ink);}
-  .login-card input{background:var(--bg-alt);}
   .login-error{color:var(--danger); font-size:13px; margin:-4px 0 14px; min-height:16px;}
 
-  /* HEADER */
-  header.top{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:18px;}
+  /* FIELDS & BUTTONS */
+  .field{margin-bottom:13px; text-align:left;}
+  .field label{display:block; font-size:12px; font-weight:600; color:var(--ink-soft); margin-bottom:5px;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:10px 12px; border-radius:11px; border:1.5px solid var(--line-strong);
+    background:var(--card); font-family:'Poppins'; font-size:14px; color:var(--ink);
+  }
+  .field input:focus, .field select:focus{border-color:var(--primary); outline:none;}
+  .btn{border:none; cursor:pointer; font-family:'Poppins',sans-serif; font-weight:600; border-radius:999px; padding:10px 18px; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition: transform .12s ease, opacity .12s ease, background .15s ease;}
+  .btn:active{transform:scale(.97);}
+  .btn:disabled{opacity:.45; cursor:default; transform:none;}
+  .btn-primary{background:var(--primary); color:#fff; box-shadow:0 5px 14px rgba(196,112,122,0.32);}
+  .btn-primary:hover:not(:disabled){background:var(--primary-dark);}
+  .btn-ghost{background:var(--card); color:var(--ink); border:1.5px solid var(--line-strong);}
+  .btn-ghost:hover:not(:disabled){background:var(--bg-alt);}
+  .btn-danger{background:var(--danger); color:#fff;}
+  .btn-sm{padding:7px 13px; font-size:12.5px;}
+  .btn-xs{padding:5px 10px; font-size:11.5px;}
+  .btn-block{width:100%;}
+
+  /* HEADER & TABS */
+  header.top{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px;}
   .brand{display:flex; align-items:center; gap:12px;}
-  .brand .logo-img{width:50px; height:50px; margin:0;}
-  .brand h1{font-size:27px; margin:0; font-weight:600; letter-spacing:-0.01em;}
-  .brand p{margin:2px 0 0; color:var(--ink-soft); font-size:12.5px;}
-  .rolebadge{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:3px 9px; border-radius:999px; background:var(--cat-pijamas-bg); color:var(--cat-pijamas); margin-left:6px;}
+  .brand .logo-img{width:46px; height:46px; margin:0;}
+  .brand h1{font-size:24px; margin:0; font-weight:600; letter-spacing:-0.01em; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .brand p{margin:1px 0 0; color:var(--ink-soft); font-size:12px;}
+  .rolebadge{font-family:'Poppins'; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 9px; border-radius:999px; background:var(--cat-pijamas-bg); color:var(--cat-pijamas);}
   .headerbtns{display:flex; gap:8px; align-items:center;}
   .theme-toggle{width:38px; height:38px; border-radius:50%; border:1.5px solid var(--line-strong); background:var(--card); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px;}
-  .theme-toggle:hover{background:var(--bg-alt);}
 
-  .btn{border:none; cursor:pointer; font-family:'Poppins',sans-serif; font-weight:600; border-radius:999px; padding:11px 20px; font-size:14px; display:inline-flex; align-items:center; gap:7px; transition: transform .15s ease, box-shadow .15s ease;}
-  .btn:disabled{opacity:.55; cursor:default;}
-  .btn:focus-visible, input:focus-visible, select:focus-visible, .chip:focus-visible, .icon-btn:focus-visible, .tab:focus-visible{outline:2.5px solid var(--primary-dark); outline-offset:2px;}
-  .btn-primary{background:var(--primary); color:#fff; box-shadow: 0 6px 16px rgba(196,112,122,0.35);}
-  .btn-primary:hover{transform:translateY(-1px);}
-  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line-strong);}
-  .btn-ghost:hover{background:var(--card);}
-  .btn-sm{padding:8px 15px; font-size:13px;}
-  .btn-block{width:100%; justify-content:center;}
-
-  /* TABS */
-  .tabs{display:flex; gap:4px; margin-bottom:22px; border-bottom:1.5px solid var(--line); overflow-x:auto;}
-  .tab{background:none; border:none; cursor:pointer; font-family:'Poppins'; font-weight:600; font-size:14px; color:var(--ink-soft); padding:10px 4px; margin-right:20px; position:relative; white-space:nowrap;}
+  .tabs{display:flex; gap:6px; margin-bottom:18px; padding-bottom:2px; border-bottom:1.5px solid var(--line); overflow-x:auto; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{background:none; border:none; cursor:pointer; font-family:'Poppins'; font-weight:600; font-size:14px; color:var(--ink-soft); padding:10px 14px; position:relative; white-space:nowrap; border-radius:10px 10px 0 0;}
+  .tab:hover{color:var(--ink);}
   .tab.active{color:var(--ink);}
-  .tab.active::after{content:''; position:absolute; left:0; right:0; bottom:-1.5px; height:2.5px; background:var(--primary); border-radius:2px;}
+  .tab.active::after{content:''; position:absolute; left:8px; right:8px; bottom:-2px; height:3px; background:var(--primary); border-radius:3px;}
+
+  /* SEDE SWITCHER */
+  .sede-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:10px 14px;
+    margin-bottom:16px; box-shadow:var(--shadow);
+  }
+  .sede-bar .sede-lbl{font-size:12px; font-weight:600; color:var(--ink-soft); display:flex; align-items:center; gap:6px;}
+  .sede-pills{display:flex; gap:6px; flex-wrap:wrap; flex:1; justify-content:flex-end;}
+  .sede-pill{
+    font-family:'Poppins'; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px;
+    border:1.5px solid var(--line-strong); background:var(--bg-alt); color:var(--ink-soft);
+    cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:all .15s ease;
+  }
+  .sede-pill .sdot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+  .sede-pill .scnt{font-family:'JetBrains Mono'; font-size:11px; opacity:.85; background:rgba(128,128,128,.13); padding:1px 6px; border-radius:999px;}
+  .sede-pill.active{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .sede-pill.active .scnt{background:rgba(255,255,255,.2); opacity:1;}
 
   /* STATS */
-  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:22px;}
-  .stat{background:var(--card); border-radius:16px; padding:14px 16px; border:1px solid var(--line); box-shadow:var(--shadow);}
-  .stat .num{font-family:'JetBrains Mono', monospace; font-size:22px; font-weight:600;}
-  .stat .lbl{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px;}
+  .stat{background:var(--card); border-radius:15px; padding:13px 15px; border:1px solid var(--line); box-shadow:var(--shadow);}
+  .stat .num{font-family:'JetBrains Mono', monospace; font-size:21px; font-weight:600;}
+  .stat .lbl{font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
   .stat.warn .num{color:var(--warn);} .stat.ok .num{color:var(--ok);} .stat.bad .num{color:var(--danger);}
 
-  /* CHIPS / TOOLS */
-  .filterbar{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px;}
-  .chips{display:flex; gap:8px; flex-wrap:wrap;}
-  .chip{font-family:'Poppins'; font-size:13px; font-weight:600; cursor:pointer; padding:7px 15px 7px 13px; border-radius:999px; border:1.5px dashed var(--line-strong); background:var(--card); color:var(--ink-soft); display:flex; align-items:center; gap:6px;}
-  .chip .dot{width:8px; height:8px; border-radius:50%; background:var(--ink-faint);}
-  .chip.active{border-style:solid; color:#fff;}
+  /* TOOLS & CHIPS */
+  .toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;}
+  .searchwrap{position:relative; flex:1; min-width:200px;}
+  .searchwrap input{width:100%; padding:9px 14px 9px 36px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13.5px; color:var(--ink);}
+  .searchwrap input:focus{border-color:var(--primary); outline:none;}
+  .searchwrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.5; pointer-events:none;}
+  select.toolsel{padding:9px 13px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:12.5px; color:var(--ink); cursor:pointer;}
+  .chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; align-items:center;}
+  .chip{font-family:'Poppins'; font-size:12.5px; font-weight:600; cursor:pointer; padding:6px 13px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft); display:inline-flex; align-items:center; gap:6px; user-select:none;}
+  .chip .dot{width:7px; height:7px; border-radius:50%;}
+  .chip.active{color:#fff;}
   .chip.warnchip{border-color:var(--warn); color:var(--warn);}
   .chip.warnchip.active{background:var(--warn); color:#fff;}
-  .toolsrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
-  .searchwrap{position:relative; flex:1; min-width:180px; max-width:260px;}
-  .searchwrap input{width:100%; padding:9px 13px 9px 34px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); font-family:'Poppins'; font-size:13.5px; color:var(--ink);}
-  .searchwrap svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:.5;}
-  select.toolsel{padding:9px 13px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); font-family:'Poppins'; font-size:13px; color:var(--ink); cursor:pointer;}
+  .chip.okchip{border-color:var(--ok); color:var(--ok);}
+  .chip.okchip.active{background:var(--ok); color:#fff;}
+  .view-toggle{display:inline-flex; background:var(--bg-alt); border:1.5px solid var(--line-strong); border-radius:999px; padding:2px;}
+  .view-toggle button{border:none; background:none; padding:5px 12px; border-radius:999px; font-family:'Poppins'; font-size:12px; font-weight:600; color:var(--ink-soft); cursor:pointer;}
+  .view-toggle button.active{background:var(--ink); color:var(--bg);}
 
-  /* PRODUCT GRID/CARDS */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:16px;}
-  .card{position:relative; background:var(--card); border-radius:var(--radius); padding:0 16px 14px; box-shadow:var(--shadow); border:1.5px dashed var(--line-strong); display:flex; flex-direction:column; gap:9px; animation: pop .2s ease; overflow:hidden;}
-  @keyframes pop{ from{opacity:0; transform:translateY(6px) scale(.98);} to{opacity:1; transform:none;} }
-  .card .thumb{width:calc(100% + 32px); margin:0 -16px; height:135px; background:var(--bg-alt); display:flex; align-items:center; justify-content:center; overflow:hidden;}
-  .card .thumb img{width:100%; height:100%; object-fit:cover;}
-  .card .thumb .noimg{font-size:24px; opacity:.35;}
-  .card .body{position:relative; padding-top:12px; display:flex; flex-direction:column; gap:8px;}
-  .card h3{margin:0; font-size:17px; font-weight:600; line-height:1.2;}
-  .subtipo{color:var(--ink-soft); font-size:12.5px; margin-top:-6px;}
-  .variante{color:var(--ink-faint); font-size:11.5px; font-family:'JetBrains Mono';}
-  .cat-pill{font-size:10.5px; font-weight:700; letter-spacing:.02em; padding:3px 9px; border-radius:999px; text-transform:uppercase;}
-  .tagtop{display:flex; justify-content:flex-end;}
-  .stockrow{display:flex; align-items:center; justify-content:space-between;}
-  .stockcount .num{font-family:'JetBrains Mono'; font-size:21px; font-weight:600;}
-  .stockcount .u{font-size:11px; color:var(--ink-soft);}
-  .lowbadge{font-size:10px; font-weight:700; color:#fff; background:var(--warn); padding:3px 7px; border-radius:999px; text-transform:uppercase;}
-  .card .thumb{position:relative;}
-  .fotobadge{position:absolute; right:8px; bottom:8px; font-size:10.5px; font-weight:700; background:rgba(0,0,0,.55); color:#fff; padding:3px 8px; border-radius:999px;}
-  .card.agotado, .pos-row.agotado{background-image:linear-gradient(rgba(220,70,70,.16), rgba(220,70,70,.16)); border-color:rgba(220,70,70,.55);}
-  .chiprow{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
-  .chiplbl{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-faint); width:38px;}
-  .linkish{text-decoration:underline; cursor:pointer;}
-  .galeria{display:flex; flex-direction:column; gap:8px; margin-bottom:8px;}
-  .galitem{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px;}
-  .galitem img{width:44px; height:44px; object-fit:cover; border-radius:8px; flex-shrink:0;}
-  .galitem input.galname{flex:1; min-width:0; padding:8px 10px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13px; color:var(--ink);}
-  .galdel{background:none; border:none; color:var(--danger); font-size:20px; cursor:pointer; padding:0 8px;}
-  .galempty{font-size:13px; color:var(--ink-faint); padding:8px 0;}
-  .hint{font-size:11.5px; color:var(--ink-faint); margin-top:5px;}
-  .tallas .thead, .tallas .trow{display:grid; grid-template-columns:1.3fr 1fr 1fr 28px; gap:8px; align-items:center;}
-  .tallas.notalla .thead, .tallas.notalla .trow{grid-template-columns:1fr 1fr 28px;}
-  .tallas .thead{font-size:11.5px; font-weight:600; color:var(--ink-soft); margin-bottom:6px;}
-  .tallas .trow{margin-bottom:8px;}
-  .tallas .trow input{width:100%; min-width:0; padding:9px 10px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:14px; color:var(--ink);}
-  .tallas .tdel{width:28px; height:28px; border:none; background:none; color:var(--danger); font-size:18px; cursor:pointer; border-radius:8px;}
-  .tallas .tdel:disabled{opacity:.25; cursor:default;}
-  .btn-danger{background:var(--danger); color:#fff;}
-  .evdel{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); text-align:center;}
-  .galgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
-  .galfig{display:flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--ink); font-size:12.5px; font-weight:600;}
-  .galfig img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid var(--line);}
-  .vitem{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:var(--card);}
-  .vitem .vname{font-weight:600; font-size:13.5px; margin-bottom:8px;}
-  .vtotalrow{display:flex; justify-content:space-between; align-items:center; margin:4px 0 6px; font-size:13px; color:var(--ink-soft);}
-  .vtotalrow b{font-family:'JetBrains Mono'; font-size:18px; color:var(--ink);}
-  .sizechips{display:flex; flex-wrap:wrap; gap:6px;}
-  .sizechip{font-family:'JetBrains Mono'; font-size:11.5px; font-weight:600; padding:4px 9px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft); cursor:pointer;}
+  /* POS LAYOUT */
+  .pos-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:18px; align-items:start;}
+  .pos-cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px;}
+  .pos-card{
+    background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:12px;
+    box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; transition:border-color .15s ease;
+  }
+  .pos-card.agotado{opacity:.76; border-style:dashed; border-color:rgba(181,85,95,.45);}
+  .pos-card-top{display:flex; gap:10px; align-items:center;}
+  .pos-thumb{width:56px; height:56px; border-radius:12px; background:var(--bg-alt); overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:22px; position:relative; cursor:pointer;}
+  .pos-thumb img{width:100%; height:100%; object-fit:cover;}
+  .pos-thumb .fcnt{position:absolute; right:3px; bottom:3px; font-size:9px; font-weight:700; background:rgba(0,0,0,.62); color:#fff; padding:1px 5px; border-radius:999px;}
+  .pos-head{flex:1; min-width:0;}
+  .pos-head h4{margin:0; font-family:'Fraunces', serif; font-size:15.5px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pos-head .sub{font-size:11.5px; color:var(--ink-soft); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pos-head .price{font-family:'JetBrains Mono'; font-size:14.5px; font-weight:700; color:var(--primary-dark); margin-top:2px;}
+  .chiprow{display:flex; align-items:center; gap:5px; flex-wrap:wrap;}
+  .chiplbl{font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-faint); min-width:34px;}
+  .sizechip{font-family:'JetBrains Mono'; font-size:11px; font-weight:600; padding:3px 8px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--bg-alt); color:var(--ink); cursor:pointer;}
   .sizechip.active{background:var(--ink); color:var(--bg); border-color:var(--ink);}
-  .sizechip.empty:not(.active){opacity:.5; border-style:dashed;}
-  .locrow{display:flex; align-items:center; justify-content:space-between; gap:8px;}
-  .loclbl{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft); width:62px;}
-  .locnum{font-family:'JetBrains Mono'; font-size:19px; font-weight:600; flex:1;}
-  .locnum.zero{color:var(--ink-faint);}
-  .stepper{display:flex; align-items:center; gap:6px;}
-  .stepper button{width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--bg-alt); font-size:15px; cursor:pointer; font-weight:700; color:var(--ink);}
-  .stepper button:disabled{opacity:.5;}
+  .sizechip.empty:not(.active){opacity:.45; border-style:dashed;}
+  .other-locs{font-size:11px; color:var(--ink-soft); background:var(--bg-alt); padding:5px 8px; border-radius:8px; line-height:1.35;}
+  .pos-card-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:6px; border-top:1px dashed var(--line);}
+  .stock-pill{font-family:'JetBrains Mono'; font-size:11px; font-weight:600; padding:3px 8px; border-radius:999px; background:var(--cat-accesorios-bg); color:var(--ok);}
+  .stock-pill.low{background:var(--cat-peluches-bg); color:var(--warn);}
+  .stock-pill.zero{background:var(--primary-soft); color:var(--danger);}
+
+  /* CART PANEL & MOBILE DRAWER */
+  .cartpanel{background:var(--card); border:1.5px solid var(--line-strong); border-radius:var(--radius); padding:18px; position:sticky; top:16px; box-shadow:var(--shadow);}
+  .cartpanel-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;}
+  .cartpanel h3{margin:0; font-size:18px;}
+  .cart-sede-tag{font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--bg-alt); border:1px solid var(--line-strong); color:var(--ink-soft); display:inline-flex; align-items:center; gap:5px;}
+  .cart-sede-tag .sdot{width:7px; height:7px; border-radius:50%;}
+  .cart-item{display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px dashed var(--line);}
+  .cart-item .cinfo{flex:1; min-width:0;}
+  .cart-item .cname{font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .cart-item .cmeta{font-size:11px; color:var(--ink-soft);}
+  .cart-item .csub{font-family:'JetBrains Mono'; font-size:12.5px; font-weight:600; white-space:nowrap;}
+  .cart-item .cx{background:none; border:none; color:var(--danger); cursor:pointer; font-size:18px; padding:0 4px; line-height:1;}
+  .cart-empty{text-align:center; color:var(--ink-faint); font-size:13px; padding:26px 0;}
+  .cart-total{display:flex; justify-content:space-between; align-items:baseline; margin:14px 0 12px; font-size:15px; font-weight:600;}
+  .cart-total b{font-family:'JetBrains Mono'; font-size:24px; color:var(--primary-dark);}
+  .pay-pills{display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:12px;}
+  .pay-pill{padding:8px 10px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--bg-alt); color:var(--ink-soft); font-family:'Poppins'; font-size:12px; font-weight:600; cursor:pointer; text-align:center;}
+  .pay-pill.active{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+
+  .mobile-cart-bar{
+    display:none; position:fixed; left:12px; right:12px; bottom:12px; z-index:40;
+    background:var(--ink); color:var(--bg); border-radius:16px; padding:11px 15px;
+    box-shadow:var(--shadow-lg); align-items:center; justify-content:space-between; gap:12px;
+  }
+  .mobile-cart-bar .mcb-info{display:flex; flex-direction:column;}
+  .mobile-cart-bar .mcb-cnt{font-size:11.5px; opacity:.82;}
+  .mobile-cart-bar .mcb-tot{font-family:'JetBrains Mono'; font-size:18px; font-weight:700;}
+  .mobile-cart-bar .btn-primary{box-shadow:none;}
+
+  /* INVENTARIO CARDS & TABLE */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:14px;}
+  .card{background:var(--card); border-radius:var(--radius); border:1.5px solid var(--line); box-shadow:var(--shadow); display:flex; flex-direction:column; overflow:hidden;}
+  .card.agotado{border-style:dashed; border-color:rgba(181,85,95,.55);}
+  .card .thumb{width:100%; height:140px; background:var(--bg-alt); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; cursor:pointer;}
+  .card .thumb img{width:100%; height:100%; object-fit:cover;}
+  .card .thumb .noimg{font-size:28px; opacity:.35;}
+  .fotobadge{position:absolute; right:8px; bottom:8px; font-size:10.5px; font-weight:700; background:rgba(0,0,0,.6); color:#fff; padding:2px 8px; border-radius:999px;}
+  .cat-pill{font-size:10px; font-weight:700; letter-spacing:.03em; padding:3px 9px; border-radius:999px; text-transform:uppercase;}
+  .card .body{padding:12px 14px 13px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .card-toprow{display:flex; justify-content:space-between; align-items:center; gap:6px;}
+  .card h3{margin:0; font-size:17px; font-weight:600; line-height:1.2;}
+  .subtipo{color:var(--ink-soft); font-size:12px; margin-top:-4px;}
+  .variante{color:var(--ink-soft); font-size:11.5px; font-family:'JetBrains Mono';}
+
+  /* 3-LOCATION BOX IN CARD */
+  .loc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:2px;}
+  .loc-box{background:var(--bg-alt); border:1px solid var(--line); border-radius:11px; padding:6px 5px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px;}
+  .loc-box .lname{font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.02em; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:flex; align-items:center; gap:4px;}
+  .loc-box .lname .sdot{width:6px; height:6px; border-radius:50%; flex-shrink:0;}
+  .loc-box .lnum{font-family:'JetBrains Mono'; font-size:16px; font-weight:700;}
+  .loc-box .lnum.zero{color:var(--ink-faint);}
+  .mini-step{display:flex; gap:4px;}
+  .mini-step button{width:24px; height:24px; border-radius:7px; border:1px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0;}
+  .mini-step button:disabled{opacity:.35; cursor:default;}
+
+  .stepper{display:inline-flex; align-items:center; gap:6px;}
+  .stepper button{width:27px; height:27px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--bg-alt); font-size:15px; cursor:pointer; font-weight:700; color:var(--ink); display:flex; align-items:center; justify-content:center; padding:0;}
+  .stepper button:disabled{opacity:.35; cursor:default;}
+  .stepper span{font-family:'JetBrains Mono'; font-size:13px; font-weight:600; min-width:18px; text-align:center;}
+
+  .stockrow{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px;}
+  .lowbadge{font-size:10px; font-weight:700; color:#fff; background:var(--warn); padding:2px 7px; border-radius:999px; text-transform:uppercase;}
+  .lowbadge.zero{background:var(--danger);}
   .card .price{font-size:12px; color:var(--ink-soft); text-align:right;}
-  .card .price b{color:var(--ink); font-family:'JetBrains Mono';}
+  .card .price b{color:var(--ink); font-family:'JetBrains Mono'; font-size:13.5px;}
   .card .margin{font-size:11px; color:var(--ok); font-family:'JetBrains Mono'; text-align:right;}
-  .cardfoot{display:flex; gap:8px; margin-top:2px; border-top:1px dashed var(--line); padding-top:9px;}
+  .cardfoot{display:flex; gap:6px; margin-top:auto; border-top:1px dashed var(--line); padding-top:8px;}
   .icon-btn{flex:1; background:transparent; border:none; cursor:pointer; font-size:12px; font-weight:600; color:var(--ink-soft); padding:5px; border-radius:8px;}
   .icon-btn:hover{background:var(--bg-alt); color:var(--ink);}
   .icon-btn.danger{color:var(--danger);}
 
-  .empty{text-align:center; padding:60px 20px; border:1.5px dashed var(--line-strong); border-radius:var(--radius); background:var(--card);}
-  .empty h2{margin:12px 0 6px; font-size:20px;}
-  .empty p{color:var(--ink-soft); font-size:14px; margin:0 0 18px;}
+  /* INVENTORY TABLE VIEW */
+  .table-wrap{background:var(--card); border:1.5px solid var(--line); border-radius:16px; overflow-x:auto; box-shadow:var(--shadow);}
+  table.inv-table{width:100%; border-collapse:collapse; font-size:13px; min-width:740px;}
+  table.inv-table th{text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft); padding:11px 12px; border-bottom:1.5px solid var(--line); background:var(--bg-alt); white-space:nowrap;}
+  table.inv-table td{padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  table.inv-table tr:last-child td{border-bottom:none;}
+  table.inv-table tr.row-zero{background:rgba(181,85,95,.06);}
+  .t-prod{display:flex; align-items:center; gap:9px;}
+  .t-prod img{width:36px; height:36px; border-radius:8px; object-fit:cover; flex-shrink:0; cursor:pointer;}
+  .t-prod .t-noimg{width:36px; height:36px; border-radius:8px; background:var(--bg-alt); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .t-num{font-family:'JetBrains Mono'; font-weight:600; text-align:center;}
 
-  /* VENDER (POS) */
-  .pos-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start;}
-  .pos-list{display:flex; flex-direction:column; gap:8px; max-height:560px; overflow-y:auto; padding-right:4px;}
-  .pos-row{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 12px;}
-  .pos-row .pthumb{width:40px; height:40px; border-radius:9px; background:var(--bg-alt); overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:15px;}
-  .pos-row .pthumb img{width:100%; height:100%; object-fit:cover;}
-  .pos-row .pinfo{flex:1; min-width:0;}
-  .pos-row .pname{font-weight:600; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .pos-row .pmeta{font-size:11.5px; color:var(--ink-soft);}
-  .pos-row .pprice{font-family:'JetBrains Mono'; font-size:13px; font-weight:600; white-space:nowrap;}
-  .pos-add{width:32px; height:32px; border-radius:50%; border:none; background:var(--primary); color:#fff; font-size:17px; cursor:pointer; flex-shrink:0;}
-  .pos-add:disabled{opacity:.4; cursor:default;}
-
-  .cartpanel{background:var(--card); border:1.5px dashed var(--line-strong); border-radius:var(--radius); padding:18px; position:sticky; top:16px;}
-  .cartpanel h3{margin:0 0 12px; font-size:16px;}
-  .cart-item{display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px dashed var(--line);}
-  .cart-item .cname{flex:1; font-size:13px; font-weight:600;}
-  .cart-item .csub{font-family:'JetBrains Mono'; font-size:12px; color:var(--ink-soft);}
-  .cart-item .cx{background:none; border:none; color:var(--danger); cursor:pointer; font-size:15px; padding:2px 4px;}
-  .cart-empty{text-align:center; color:var(--ink-faint); font-size:13px; padding:24px 0;}
-  .cart-total{display:flex; justify-content:space-between; align-items:baseline; margin:14px 0; font-size:15px; font-weight:600;}
-  .cart-total b{font-family:'JetBrains Mono'; font-size:22px; color:var(--primary-dark);}
-
-  /* APARTADOS */
-  .apcard{background:var(--card); border:1.5px dashed var(--line-strong); border-radius:16px; padding:16px 18px; margin-bottom:12px;}
+  /* APARTADOS, GASTOS, VENTAS, PANELS */
+  .apcard{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);}
   .apcard .aphead{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
   .apcard h3{margin:0; font-size:16px;}
-  .apcard .apmeta{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
-  .estado-badge{font-size:10.5px; font-weight:700; text-transform:uppercase; padding:3px 9px; border-radius:999px;}
+  .apcard .apmeta{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .estado-badge{font-size:10px; font-weight:700; text-transform:uppercase; padding:3px 9px; border-radius:999px;}
   .estado-activo{background:var(--cat-peluches-bg); color:var(--cat-peluches);}
   .estado-completado{background:var(--cat-accesorios-bg); color:var(--cat-accesorios);}
   .estado-cancelado{background:var(--line); color:var(--ink-soft);}
   .progress-bar{background:var(--bg-alt); border-radius:999px; height:9px; overflow:hidden; margin:10px 0 6px;}
   .progress-fill{background:var(--ok); height:100%; border-radius:999px; transition:width .3s ease;}
-  .apnums{display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft); font-family:'JetBrains Mono';}
-  .apfoot{display:flex; gap:8px; margin-top:12px;}
+  .apnums{display:flex; justify-content:space-between; font-size:12px; color:var(--ink-soft); font-family:'JetBrains Mono';}
+  .apfoot{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;}
 
-  /* GASTOS */
-  .gasto-row{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:8px;}
-  .gasto-row .gconcepto{flex:1; font-weight:600; font-size:14px;}
-  .gasto-row .gcat{font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.02em;}
-  .gasto-row .gmonto{font-family:'JetBrains Mono'; font-weight:600; color:var(--danger);}
+  .gasto-row, .venta-row{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:11px 14px; margin-bottom:8px; flex-wrap:wrap;}
+  .gasto-row .ginfo, .venta-row .vinfo{flex:1; min-width:190px;}
+  .gasto-row .gconcepto{font-weight:600; font-size:14px;}
+  .gasto-row .gcat{font-size:11px; color:var(--ink-soft); text-transform:uppercase;}
+  .gasto-row .gmonto{font-family:'JetBrains Mono'; font-weight:700; color:var(--danger);}
+  .venta-row .vinfo{font-size:12.5px; color:var(--ink-soft);}
+  .venta-row .vtotal{font-family:'JetBrains Mono'; font-weight:700; font-size:15px;}
+  .metodo-chip{font-size:10px; text-transform:uppercase; font-weight:700; background:var(--bg-alt); border:1px solid var(--line); padding:3px 8px; border-radius:999px; color:var(--ink-soft);}
+  .sede-chip{font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--bg-alt); border:1px solid var(--line-strong); color:var(--ink); display:inline-flex; align-items:center; gap:5px;}
+  .sede-chip .sdot{width:6px; height:6px; border-radius:50%;}
 
-  /* PANELS/CHARTS */
   .panelgrid{display:grid; grid-template-columns:1.1fr 1fr; gap:16px; margin-bottom:16px;}
-  .panel{background:var(--card); border:1.5px dashed var(--line-strong); border-radius:var(--radius); padding:18px 18px 8px; box-shadow:var(--shadow);}
-  .panel h3{margin:0 0 4px; font-size:15px;}
-  .panel .panelsub{color:var(--ink-soft); font-size:12px; margin-bottom:10px;}
+  .panel{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); margin-bottom:16px;}
+  .panel h3{margin:0 0 3px; font-size:16px;}
+  .panel .panelsub{color:var(--ink-soft); font-size:12px; margin-bottom:12px;}
   .panel canvas{max-height:220px;}
   .toplist{list-style:none; margin:0; padding:0;}
   .toplist li{display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13px;}
   .toplist li:last-child{border-bottom:none;}
   .toplist .tname{font-weight:600;}
-  .toplist .tcat{font-size:10.5px; color:var(--ink-soft);}
+  .toplist .tcat{font-size:11px; color:var(--ink-soft);}
   .toplist .tval{font-family:'JetBrains Mono'; font-weight:600; color:var(--ok);}
-  .period-tabs{display:flex; gap:6px; margin-bottom:18px;}
+  .period-tabs{display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap;}
   .period-tab{font-family:'Poppins'; font-weight:600; font-size:12.5px; padding:7px 14px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft); cursor:pointer;}
   .period-tab.active{background:var(--ink); color:var(--bg); border-color:var(--ink);}
 
-  /* VENTAS HISTORY */
-  .venta-row{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 15px; margin-bottom:7px;}
-  .venta-row .vinfo{flex:1; font-size:12.5px; color:var(--ink-soft);}
-  .venta-row .vtotal{font-family:'JetBrains Mono'; font-weight:700;}
-  .metodo-chip{font-size:10px; text-transform:uppercase; font-weight:700; background:var(--bg-alt); padding:2px 8px; border-radius:999px; color:var(--ink-soft);}
-
-  /* MODAL */
-  .overlay{position:fixed; inset:0; background:rgba(20,14,18,0.45); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
-  .modal{background:var(--bg-alt); border-radius:22px; padding:26px 24px 22px; width:100%; max-width:440px; box-shadow:0 30px 60px rgba(0,0,0,0.35); border:1.5px solid var(--line); max-height:88vh; overflow-y:auto;}
+  /* MODALS */
+  .overlay{position:fixed; inset:0; background:rgba(20,14,18,0.52); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px;}
+  .modal{background:var(--bg-alt); border-radius:22px; padding:24px 22px 20px; width:100%; max-width:520px; box-shadow:var(--shadow-lg); border:1.5px solid var(--line); max-height:90vh; overflow-y:auto;}
   .modal h2{margin:0 0 4px; font-size:20px;}
-  .modal .sub{color:var(--ink-soft); font-size:12.5px; margin-bottom:16px;}
-  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
-  .modal-actions{display:flex; gap:10px; margin-top:18px;}
-  .modal-actions .btn{flex:1; justify-content:center;}
-  .imgpreview{width:100%; height:120px; border-radius:12px; background:var(--card); border:1.5px dashed var(--line-strong); display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:10px; color:var(--ink-faint); font-size:13px;}
-  .imgpreview img{width:100%; height:100%; object-fit:cover;}
-  .gananciaPreview{font-size:12px; color:var(--ink-soft); margin:-6px 0 14px;}
+  .modal .sub{color:var(--ink-soft); font-size:12.5px; margin-bottom:14px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .modal-actions{display:flex; gap:10px; margin-top:16px;}
+  .modal-actions .btn{flex:1;}
+  .hint{font-size:11.5px; color:var(--ink-soft); margin-top:5px;}
+  .gananciaPreview{font-size:12px; color:var(--ink-soft); margin:-4px 0 12px;}
   .gananciaPreview b{color:var(--ok); font-family:'JetBrains Mono';}
 
-  .toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:11px 19px; border-radius:999px; font-size:13px; font-weight:500; box-shadow:0 10px 30px rgba(0,0,0,0.25); z-index:80;}
+  .galeria{display:flex; flex-direction:column; gap:8px; margin-bottom:8px;}
+  .galitem{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px;}
+  .galitem img{width:42px; height:42px; object-fit:cover; border-radius:8px; flex-shrink:0;}
+  .galitem input.galname{flex:1; min-width:0; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13px; color:var(--ink);}
+  .galdel{background:none; border:none; color:var(--danger); font-size:20px; cursor:pointer; padding:0 8px;}
+  .galempty{font-size:12.5px; color:var(--ink-faint); padding:6px 0;}
+  .galgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+  .galfig{display:flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--ink); font-size:12.5px; font-weight:600;}
+  .galfig img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid var(--line);}
+
+  /* TALLAS 3 SEDES EN MODAL */
+  .tallas .thead, .tallas .trow{display:grid; grid-template-columns:1.2fr .85fr .85fr .85fr 26px; gap:6px; align-items:center;}
+  .tallas.notalla .thead, .tallas.notalla .trow{grid-template-columns:1fr 1fr 1fr 26px;}
+  .tallas .thead{font-size:10px; font-weight:700; color:var(--ink-soft); margin-bottom:5px; text-transform:uppercase;}
+  .tallas .trow{margin-bottom:7px;}
+  .tallas .trow input{width:100%; min-width:0; padding:8px 8px; border-radius:9px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13px; color:var(--ink);}
+  .tallas .tdel{width:26px; height:26px; border:none; background:none; color:var(--danger); font-size:18px; cursor:pointer;}
+  .tallas .tdel:disabled{opacity:.25; cursor:default;}
+
+  .vitem{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:var(--card);}
+  .vitem .vname{font-weight:600; font-size:13.5px; margin-bottom:8px;}
+  .vtotalrow{display:flex; justify-content:space-between; align-items:center; margin:6px 0; font-size:13px; color:var(--ink-soft);}
+  .vtotalrow b{font-family:'JetBrains Mono'; font-size:18px; color:var(--ink);}
+  .evdel{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); text-align:center;}
+
+  .empty{text-align:center; padding:44px 20px; border:1.5px dashed var(--line-strong); border-radius:var(--radius); background:var(--card);}
+  .empty h2{margin:10px 0 4px; font-size:19px;}
+  .empty p{color:var(--ink-soft); font-size:13.5px; margin:0;}
+  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:11px 20px; border-radius:999px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); z-index:90; max-width:90vw; text-align:center;}
   .loading{display:flex; align-items:center; justify-content:center; min-height:60vh; color:var(--ink-soft); font-size:14px;}
 
-  @media (max-width:900px){ .pos-grid{grid-template-columns:1fr;} .cartpanel{position:static;} .panelgrid{grid-template-columns:1fr;} }
-  @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr);} .field-row{grid-template-columns:1fr;} }
+  @media (max-width:920px){
+    .pos-grid{grid-template-columns:1fr;}
+    .cartpanel.desktop-cart{display:none;}
+    .mobile-cart-bar{display:flex;}
+    .panelgrid{grid-template-columns:1fr;}
+    .sede-bar{flex-direction:column; align-items:stretch;}
+    .sede-pills{justify-content:flex-start;}
+    .toast{bottom:84px;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:14px 12px 104px;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .field-row{grid-template-columns:1fr;}
+    .pos-cards{grid-template-columns:1fr;}
+    .grid{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
@@ -277,12 +366,26 @@ const LOGO_SRC = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAAA8
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const LOCS = [
+  { id:'llanogrande', col:'stock_llanogrande', label:'Jardines de Llanogrande', short:'Llanogrande', color:'--loc-llano' },
+  { id:'riodeleste',  col:'stock_riodeleste',  label:'Río del Este',            short:'Río del Este', color:'--loc-rio' },
+  { id:'casa',        col:'stock_casa',        label:'Casa',                    short:'Casa',         color:'--loc-casa' },
+];
+
 const CATS = [
-  {id:'Accesorios', color:'--cat-accesorios', bg:'--cat-accesorios-bg'},
-  {id:'Botas', color:'--cat-botas', bg:'--cat-botas-bg'},
-  {id:'Pantuflas', color:'--cat-pantuflas', bg:'--cat-pantuflas-bg'},
-  {id:'Peluches', color:'--cat-peluches', bg:'--cat-peluches-bg'},
-  {id:'Pijamas', color:'--cat-pijamas', bg:'--cat-pijamas-bg'},
+  { id:'Accesorios', color:'--cat-accesorios', bg:'--cat-accesorios-bg' },
+  { id:'Botas',      color:'--cat-botas',      bg:'--cat-botas-bg' },
+  { id:'Pantuflas',  color:'--cat-pantuflas',  bg:'--cat-pantuflas-bg' },
+  { id:'Peluches',   color:'--cat-peluches',   bg:'--cat-peluches-bg' },
+  { id:'Pijamas',    color:'--cat-pijamas',    bg:'--cat-pijamas-bg' },
+];
+
+const TALLA_REQUIRED_CATS = ['Pantuflas','Botas','Pijamas','Peluches'];
+const PAY_METHODS = [
+  { id:'efectivo',      label:'Efectivo' },
+  { id:'transferencia', label:'Transferencia' },
+  { id:'datafono',      label:'Datáfono' },
+  { id:'credito',       label:'Crédito' },
 ];
 
 let session = null, role = null, profile = null, profilesMap = {};
@@ -292,35 +395,52 @@ let dataLoaded = false;
 let loginError = '', loginBusy = false;
 let theme = 'light';
 
-// inventario state
-let locFilter = 'Todas', moveId = null, selVariant = {}, prefill = null, ventasShown = 8, ventaVendedorFilter = 'Todos';
+// Sede activa para ventas (persiste en este dispositivo)
+let activeSede = localStorage.getItem('evas_sede') || 'llanogrande';
+if(!LOCS.some(l=>l.id === activeSede)) activeSede = 'llanogrande';
+
+// Inventario state
+let invView = localStorage.getItem('evas_inv_view') || 'cards'; // 'cards' | 'table'
+let locFilter = 'Todas';
+let selVariant = {}, prefill = null;
 let activeCat = 'Todas', searchTerm = '', tallaFilter = 'Todas', colorFilter = 'Todos', subtipoFilter = 'Todos', onlyLowStock = false, sortBy = 'nombre';
-let editingId = null, confirmingDeleteId = null, pendingFile = null;
+let editingId = null, confirmingDeleteId = null;
 
-// vender state
-let ventaCat = 'Todas', ventaSearch = '', ventaTalla = 'Todas', ventaColor = 'Todos', cart = [], metodoPago = 'efectivo';
+// Vender (POS) state
+let ventaCat = 'Todas', ventaSearch = '', ventaTalla = 'Todas', ventaColor = 'Todos', ventaOnlyAvail = false;
+let selPosVariant = {};
+let cart = [], metodoPago = 'efectivo', ventaNotas = '';
+let ventasShown = 8, ventaVendedorFilter = 'Todos', ventaSedeFilter = 'Todas';
+let mobileCartOpen = false;
 
-// apartados state
-let apModal = null; // {type:'nuevo'|'abono', id}
-let apConfirmingId = null;
-
-// gastos state
+// Apartados / Gastos / Ganancias state
+let apModal = null;
 let gastoModal = false;
-
-// ganancias state
 let gananciasPeriodo = 'hoy';
 
 let chartDonut = null, chartBar = null;
 const app = document.getElementById('app');
 
+/* ---------------- HELPERS ---------------- */
 function esc(str){ const d = document.createElement('div'); d.textContent = str == null ? '' : String(str); return d.innerHTML; }
 function catMeta(catId){ return CATS.find(c=>c.id===catId) || CATS[0]; }
+function locMeta(locId){ return LOCS.find(l=>l.id===locId) || LOCS[0]; }
+function money(n){ return '$' + Number(n||0).toLocaleString('es-CO', {maximumFractionDigits:0}); }
+function isOwner(){ return role === 'owner'; }
+function normTxt(x){ return String(x||'').trim().toLowerCase(); }
+function keyOf(cat, nombre){ return [cat, nombre].map(normTxt).join('|'); }
+function groupKey(p){ return keyOf(p.categoria, p.nombre); }
+
+function stockAt(p, locId){ return Number(p[locMeta(locId).col] || 0); }
+function stockTotal(p){ return LOCS.reduce((s,l)=>s + Number(p[l.col] || 0), 0); }
+function totalInLoc(locId){ return products.reduce((s,p)=>s + stockAt(p, locId), 0); }
+function variantLabel(p){ return [p.color, p.talla].filter(Boolean).join(' · '); }
+
 function subtiposFor(catId){
   const pool = catId && catId !== 'Todas' ? products.filter(p=>p.categoria===catId) : products;
   const s = new Set(); pool.forEach(p=>{ if(p.subtipo) s.add(p.subtipo); });
   return Array.from(s).sort();
 }
-const TALLA_REQUIRED_CATS = ['Pantuflas','Botas','Pijamas','Peluches'];
 function coloresFor(catId){
   const pool = catId && catId !== 'Todas' ? products.filter(p=>p.categoria===catId) : products;
   const s = new Set(); pool.forEach(p=>{ if(p.color) s.add(p.color); });
@@ -329,35 +449,34 @@ function coloresFor(catId){
 function tallasFor(catId){
   const pool = catId && catId !== 'Todas' ? products.filter(p=>p.categoria===catId) : products;
   const s = new Set(); pool.forEach(p=>{ if(p.talla) s.add(p.talla); });
-  return Array.from(s).sort();
+  return Array.from(s).sort((a,b)=>a.localeCompare(b, 'es', {numeric:true}));
 }
-function money(n){ return '$' + Number(n||0).toLocaleString('es-CO', {maximumFractionDigits:0}); }
-function isOwner(){ return role === 'owner'; }
-// cantidad = stock en negocio (lo que descuenta registrar_venta); cantidad_bodega = stock en bodega
-function stockNeg(p){ return Number(p.cantidad||0); }
-function stockBod(p){ return Number(p.cantidad_bodega||0); }
-function stockTotal(p){ return stockNeg(p) + stockBod(p); }
-// un producto = misma categoria + nombre. Sus variantes son las combinaciones de color y talla.
-function normTxt(x){ return String(x||'').trim().toLowerCase(); }
-function keyOf(cat, nombre){ return [cat,nombre].map(normTxt).join('|'); }
-function groupKey(p){ return keyOf(p.categoria, p.nombre); }
-function groupStock(g){ return g.reduce((s,p)=>s+stockTotal(p),0); }
-function groupProducts(list){
+
+function groupStock(g, locId){
+  return g.reduce((s,p)=>s + (locId && locId !== 'Todas' ? stockAt(p, locId) : stockTotal(p)), 0);
+}
+function groupProducts(list, sortMode, locId){
   const m = new Map();
   list.forEach(p=>{ const k = groupKey(p); if(!m.has(k)) m.set(k, []); m.get(k).push(p); });
   const groups = Array.from(m.values());
   groups.forEach(g=>g.sort((a,b)=>normTxt(a.color).localeCompare(normTxt(b.color), 'es') || String(a.talla||'').localeCompare(String(b.talla||''), 'es', {numeric:true})));
-  if(sortBy === 'stock_asc') groups.sort((a,b)=>groupStock(a)-groupStock(b));
-  else if(sortBy === 'stock_desc') groups.sort((a,b)=>groupStock(b)-groupStock(a));
+  if(sortMode === 'stock_asc') groups.sort((a,b)=>groupStock(a, locId) - groupStock(b, locId));
+  else if(sortMode === 'stock_desc') groups.sort((a,b)=>groupStock(b, locId) - groupStock(a, locId));
+  else groups.sort((a,b)=>a[0].nombre.localeCompare(b[0].nombre, 'es'));
   return groups;
 }
 function groupOfProduct(p){ const k = groupKey(p); return products.filter(x=>groupKey(x) === k); }
-function colorsOfGroup(g){
+function colorsOfGroup(g, locId){
   const m = new Map();
-  g.forEach(v=>{ const k = normTxt(v.color); if(!m.has(k)) m.set(k, { key:k, label:String(v.color||'Sin color').trim(), items:[], stock:0 }); const c = m.get(k); c.items.push(v); c.stock += stockTotal(v); });
+  g.forEach(v=>{
+    const k = normTxt(v.color);
+    if(!m.has(k)) m.set(k, { key:k, label:String(v.color||'Sin color').trim(), items:[], stock:0 });
+    const c = m.get(k);
+    c.items.push(v);
+    c.stock += locId ? stockAt(v, locId) : stockTotal(v);
+  });
   return Array.from(m.values()).sort((a,b)=>a.label.localeCompare(b.label, 'es'));
 }
-// fotos: cada foto tiene nombre (ej: capibara) y url; se ordenan alfabeticamente por nombre
 function fotosOf(p){ return (Array.isArray(p.fotos) ? p.fotos : []).filter(f=>f && f.url).map(f=>({ nombre:String(f.nombre||'').trim(), url:f.url })); }
 function sortFotos(a){ return a.sort((x,y)=>String(x.nombre||'').localeCompare(String(y.nombre||''), 'es', {sensitivity:'base', numeric:true})); }
 function galleryOf(g){
@@ -366,12 +485,16 @@ function galleryOf(g){
   g.forEach(v=>{ if(v.imagen_url && !m.has(v.imagen_url)) m.set(v.imagen_url, { nombre:String(v.subtipo||v.nombre||'').trim(), url:v.imagen_url }); });
   return sortFotos(Array.from(m.values()));
 }
-function pickVariant(g){ return g.find(p=>p.id === selVariant[groupKey(g[0])]) || g[0]; }
+function pickInvVariant(g){ return g.find(p=>p.id === selVariant[groupKey(g[0])]) || g[0]; }
+function pickPosVariant(g){
+  const saved = g.find(p=>p.id === selPosVariant[groupKey(g[0])]);
+  if(saved) return saved;
+  return g.find(p=>stockAt(p, activeSede) > 0) || g[0];
+}
 function showToast(msg){
   const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
-  document.body.appendChild(el); setTimeout(()=>el.remove(), 2200);
+  document.body.appendChild(el); setTimeout(()=>el.remove(), 2400);
 }
-function todayStr(){ return new Date().toISOString().slice(0,10); }
 
 /* ---------------- THEME ---------------- */
 function applyTheme(t){ theme = t; document.documentElement.setAttribute('data-theme', t); }
@@ -393,7 +516,9 @@ async function initAuth(){
     if(session){
       if(session.user.user_metadata && session.user.user_metadata.theme) applyTheme(session.user.user_metadata.theme);
       loadAll();
-    } else { dataLoaded = false; products=[]; ventas=[]; apartados=[]; gastos=[]; role=null; render(); }
+    } else {
+      dataLoaded = false; products=[]; ventas=[]; apartados=[]; gastos=[]; role=null; cart=[]; render();
+    }
   });
   if(session){ await loadAll(); } else { render(); }
 }
@@ -418,32 +543,31 @@ async function loadAll(){
   (profs||[]).forEach(p=>profilesMap[p.id]=p);
   profile = profilesMap[session.user.id] || null;
   role = profile ? profile.role : 'vendedor';
-  if(!profile) showToast('No se encontró tu perfil — pide al dueño que lo cree');
+  if(!profile) showToast('No se encontró tu perfil — ejecuta el SQL en Supabase');
 
   await Promise.all([loadProducts(), loadVentas(), loadApartados(), isOwner() ? loadGastos() : Promise.resolve()]);
   dataLoaded = true;
-  view = 'vender';
   render();
 }
 async function loadProducts(){
   const { data, error } = await supabase.from('products').select('*').order('nombre');
   if(error){ showToast('No se pudo cargar el inventario'); return; }
-  products = data;
+  products = data || [];
 }
 async function loadVentas(){
   const { data, error } = await supabase.from('ventas').select('*, venta_items(*)').order('created_at', {ascending:false}).limit(300);
   if(error){ showToast('No se pudo cargar las ventas'); return; }
-  ventas = data;
+  ventas = data || [];
 }
 async function loadApartados(){
   const { data, error } = await supabase.from('apartados').select('*, apartado_abonos(*)').order('created_at', {ascending:false});
   if(error){ showToast('No se pudo cargar apartados'); return; }
-  apartados = data;
+  apartados = data || [];
 }
 async function loadGastos(){
   const { data, error } = await supabase.from('gastos').select('*').order('created_at', {ascending:false});
   if(error){ return; }
-  gastos = data;
+  gastos = data || [];
 }
 async function refreshAfterSale(){ await Promise.all([loadProducts(), loadVentas()]); }
 
@@ -455,8 +579,12 @@ async function uploadImage(file){
   return data.publicUrl;
 }
 function exportCSV(){
-  const headers = ['Nombre','Categoria','Subtipo','Talla','Color','Stock negocio','Stock bodega','Stock total','Precio venta','Precio compra','Ganancia unidad'];
-  const rows = products.map(p=>[p.nombre, p.categoria, p.subtipo||'', p.talla||'', p.color||'', stockNeg(p), stockBod(p), stockTotal(p), p.precio||0, p.precio_compra||0, Number(p.precio||0)-Number(p.precio_compra||0)]);
+  const headers = ['Nombre','Categoria','Motivo','Color','Talla','Llanogrande','Rio del Este','Casa','Stock Total','Precio venta','Precio compra','Ganancia unidad'];
+  const rows = products.map(p=>[
+    p.nombre, p.categoria, p.subtipo||'', p.color||'', p.talla||'',
+    stockAt(p,'llanogrande'), stockAt(p,'riodeleste'), stockAt(p,'casa'), stockTotal(p),
+    p.precio||0, p.precio_compra||0, Number(p.precio||0)-Number(p.precio_compra||0)
+  ]);
   const csv = [headers, ...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
@@ -464,41 +592,69 @@ function exportCSV(){
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 }
 
-/* ---------------- VENTAS (RPC) ---------------- */
+/* ---------------- POS / CARRITO ---------------- */
+function setActiveSede(locId){
+  if(locId === activeSede) return;
+  const hadCart = cart.length > 0;
+  activeSede = locId;
+  localStorage.setItem('evas_sede', locId);
+  if(hadCart){
+    cart = [];
+    showToast(`Sede cambiada a ${locMeta(locId).short} (carrito reiniciado)`);
+  }
+  render();
+}
+function cartQtyFor(prodId){
+  const item = cart.find(c=>c.id === prodId);
+  return item ? item.cantidad : 0;
+}
 function addToCart(p){
-  const existing = cart.find(c=>c.id===p.id);
-  const stock = Number(p.cantidad||0);
+  const stock = stockAt(p, activeSede);
+  if(stock <= 0){ showToast(`Sin stock en ${locMeta(activeSede).short}`); return; }
+  const existing = cart.find(c=>c.id === p.id);
   if(existing){
-    if(existing.cantidad < stock) existing.cantidad++;
+    if(existing.cantidad < stock){ existing.cantidad++; }
+    else { showToast(`Solo hay ${stock} en ${locMeta(activeSede).short}`); return; }
   } else {
-    if(stock <= 0) return;
-    cart.push({ id:p.id, nombre:p.nombre, precio:Number(p.precio||0), stock, cantidad:1 });
+    cart.push({ id:p.id, nombre:p.nombre, variante:variantLabel(p), precio:Number(p.precio||0), stock, cantidad:1 });
   }
   render();
 }
 function changeCartQty(id, delta){
   const item = cart.find(c=>c.id===id);
   if(!item) return;
-  item.cantidad = Math.max(1, Math.min(item.stock, item.cantidad + delta));
+  const prod = products.find(x=>x.id===id);
+  const max = prod ? stockAt(prod, activeSede) : item.stock;
+  item.stock = max;
+  const next = item.cantidad + delta;
+  if(next <= 0){ cart = cart.filter(c=>c.id!==id); }
+  else { item.cantidad = Math.min(max, next); }
   render();
 }
 function removeFromCart(id){ cart = cart.filter(c=>c.id!==id); render(); }
-function cartTotal(){ return cart.reduce((s,c)=>s+c.precio*c.cantidad,0); }
+function cartTotal(){ return cart.reduce((s,c)=>s + c.precio * c.cantidad, 0); }
+function cartCount(){ return cart.reduce((s,c)=>s + c.cantidad, 0); }
 
 async function confirmSale(){
   if(cart.length===0) return;
-  const items = cart.map(c=>({producto_id:c.id, cantidad:c.cantidad, precio_unitario:c.precio}));
-  const { error } = await supabase.rpc('registrar_venta', { p_items: items, p_metodo_pago: metodoPago, p_notas: null });
+  const items = cart.map(c=>({ producto_id:c.id, cantidad:c.cantidad, precio_unitario:c.precio }));
+  const { error } = await supabase.rpc('registrar_venta', {
+    p_items: items,
+    p_metodo_pago: metodoPago,
+    p_ubicacion: activeSede,
+    p_notas: ventaNotas.trim() || null
+  });
   if(error){ showToast('No se pudo registrar la venta: ' + error.message); return; }
   cart = [];
-  showToast('¡Venta registrada!');
+  ventaNotas = '';
+  mobileCartOpen = false;
+  showToast(`¡Venta registrada en ${locMeta(activeSede).short}!`);
   await refreshAfterSale();
   render();
 }
 
 /* ---------------- APARTADOS ---------------- */
 function abonadoTotal(ap){ return (ap.apartado_abonos||[]).reduce((s,a)=>s+Number(a.monto||0),0); }
-
 async function crearApartado(payload){
   const { error } = await supabase.from('apartados').insert(payload);
   if(error){ showToast('No se pudo crear el apartado'); return false; }
@@ -513,11 +669,13 @@ async function completarApartado(ap){
   const precioUnitario = Number(ap.precio_total||0) / Number(ap.cantidad||1);
   const { error } = await supabase.rpc('registrar_venta', {
     p_items: [{ producto_id: ap.producto_id, cantidad: ap.cantidad, precio_unitario: precioUnitario }],
-    p_metodo_pago: 'apartado', p_notas: `Apartado de ${ap.cliente_nombre}`
+    p_metodo_pago: 'apartado',
+    p_ubicacion: ap.ubicacion || 'llanogrande',
+    p_notas: `Apartado de ${ap.cliente_nombre}`
   });
   if(error){ showToast('No se pudo completar: ' + error.message); return; }
   await supabase.from('apartados').update({ estado:'completado' }).eq('id', ap.id);
-  showToast('Apartado completado y registrado como venta');
+  showToast('Apartado completado y descontado del inventario');
   await Promise.all([loadApartados(), refreshAfterSale()]);
   render();
 }
@@ -537,16 +695,16 @@ async function eliminarGasto(id){
   showToast('Gasto eliminado'); await loadGastos(); render();
 }
 
-/* ---------------- DERIVED ---------------- */
+/* ---------------- FILTERS & DERIVED ---------------- */
 function getFilteredInventario(){
   let list = products.filter(p=>{
     if(activeCat !== 'Todas' && p.categoria !== activeCat) return false;
     if(tallaFilter !== 'Todas' && p.talla !== tallaFilter) return false;
     if(colorFilter !== 'Todos' && p.color !== colorFilter) return false;
     if(subtipoFilter !== 'Todos' && p.subtipo !== subtipoFilter) return false;
-    if(onlyLowStock && stockTotal(p) > LOW_STOCK_THRESHOLD) return false;
-    if(locFilter === 'negocio' && stockNeg(p) <= 0) return false;
-    if(locFilter === 'bodega' && stockBod(p) <= 0) return false;
+    const relevantStock = locFilter === 'Todas' ? stockTotal(p) : stockAt(p, locFilter);
+    if(locFilter !== 'Todas' && relevantStock <= 0) return false;
+    if(onlyLowStock && relevantStock > LOW_STOCK_THRESHOLD) return false;
     if(searchTerm){
       const hay = (p.nombre+' '+(p.subtipo||'')+' '+(p.talla||'')+' '+(p.color||'')).toLowerCase();
       if(!hay.includes(searchTerm.toLowerCase())) return false;
@@ -554,9 +712,9 @@ function getFilteredInventario(){
     return true;
   });
   const ganancia = p => Number(p.precio||0) - Number(p.precio_compra||0);
-  if(sortBy === 'nombre') list.sort((a,b)=>a.nombre.localeCompare(b.nombre));
-  else if(sortBy === 'stock_asc') list.sort((a,b)=>stockTotal(a)-stockTotal(b));
-  else if(sortBy === 'stock_desc') list.sort((a,b)=>stockTotal(b)-stockTotal(a));
+  if(sortBy === 'nombre') list.sort((a,b)=>a.nombre.localeCompare(b.nombre, 'es'));
+  else if(sortBy === 'stock_asc') list.sort((a,b)=>(locFilter==='Todas'?stockTotal(a):stockAt(a,locFilter))-(locFilter==='Todas'?stockTotal(b):stockAt(b,locFilter)));
+  else if(sortBy === 'stock_desc') list.sort((a,b)=>(locFilter==='Todas'?stockTotal(b):stockAt(b,locFilter))-(locFilter==='Todas'?stockTotal(a):stockAt(a,locFilter)));
   else if(sortBy === 'ganancia_desc') list.sort((a,b)=>ganancia(b)-ganancia(a));
   return list;
 }
@@ -565,12 +723,13 @@ function getVentaProducts(){
     if(ventaCat !== 'Todas' && p.categoria !== ventaCat) return false;
     if(ventaTalla !== 'Todas' && p.talla !== ventaTalla) return false;
     if(ventaColor !== 'Todos' && p.color !== ventaColor) return false;
+    if(ventaOnlyAvail && stockAt(p, activeSede) <= 0) return false;
     if(ventaSearch){
-      const hay = (p.nombre+' '+(p.subtipo||'')).toLowerCase();
+      const hay = (p.nombre+' '+(p.subtipo||'')+' '+(p.color||'')+' '+(p.talla||'')).toLowerCase();
       if(!hay.includes(ventaSearch.toLowerCase())) return false;
     }
     return true;
-  }).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  }).sort((a,b)=>a.nombre.localeCompare(b.nombre, 'es'));
 }
 function periodStart(period){
   const now = new Date();
@@ -579,22 +738,20 @@ function periodStart(period){
   if(period==='mes'){ const d=new Date(now); d.setDate(d.getDate()-30); return d; }
   return new Date(0);
 }
-function ventasEnPeriodo(period){
-  const start = periodStart(period);
-  return ventas.filter(v=>new Date(v.created_at) >= start);
-}
-function gastosEnPeriodo(period){
-  const start = periodStart(period);
-  return gastos.filter(g=>new Date(g.created_at) >= start);
-}
+function ventasEnPeriodo(period){ const s = periodStart(period); return ventas.filter(v=>new Date(v.created_at) >= s); }
+function gastosEnPeriodo(period){ const s = periodStart(period); return gastos.filter(g=>new Date(g.created_at) >= s); }
 
-/* ---------------- RENDER ---------------- */
+/* ---------------- RENDER SHELL ---------------- */
 function render(){
   if(!session){ renderLogin(); return; }
   if(!dataLoaded){ app.innerHTML = '<div class="loading">Cargando tu negocio…</div>'; return; }
 
-  const tabs = [{id:'vender',label:'Vender'},{id:'inventario',label:'Inventario'},{id:'apartados',label:'Apartados'}];
-  if(isOwner()) tabs.push({id:'gastos',label:'Gastos'},{id:'ganancias',label:'Ganancias'});
+  const tabs = [
+    {id:'vender', label:'Vender'},
+    {id:'inventario', label:'Inventario'},
+    {id:'apartados', label:'Apartados'}
+  ];
+  if(isOwner()) tabs.push({id:'gastos', label:'Gastos'}, {id:'ganancias', label:'Ganancias'});
 
   let body = '';
   if(view==='vender') body = renderVender();
@@ -606,21 +763,21 @@ function render(){
 
   app.innerHTML = `
     <div class="wrap">
-    <header class="top">
-      <div class="brand">
-        <img class="logo-img" src="${LOGO_SRC}" alt="Eva's Dream">
-        <div>
-          <h1>Eva's Dream <span class="rolebadge">${isOwner() ? 'Dueño' : 'Vendedor'}</span></h1>
-          <p>${profile && profile.nombre ? esc(profile.nombre) : session.user.email}</p>
+      <header class="top">
+        <div class="brand">
+          <img class="logo-img" src="${LOGO_SRC}" alt="Eva's Dream">
+          <div>
+            <h1>Eva's Dream <span class="rolebadge">${isOwner() ? 'Dueño' : 'Vendedor'}</span></h1>
+            <p>${profile && profile.nombre ? esc(profile.nombre) : esc(session.user.email)}</p>
+          </div>
         </div>
-      </div>
-      <div class="headerbtns">
-        <button class="theme-toggle" id="btnTheme" title="Cambiar tema">${theme==='dark' ? '☀️' : '🌙'}</button>
-        <button class="btn btn-ghost btn-sm" id="btnLogout">Cerrar sesión</button>
-      </div>
-    </header>
-    <div class="tabs">${tabs.map(t=>`<button class="tab ${view===t.id?'active':''}" data-view="${t.id}">${t.label}</button>`).join('')}</div>
-    ${body}
+        <div class="headerbtns">
+          <button class="theme-toggle" id="btnTheme" title="Cambiar tema">${theme==='dark' ? '☀️' : '🌙'}</button>
+          <button class="btn btn-ghost btn-sm" id="btnLogout">Salir</button>
+        </div>
+      </header>
+      <div class="tabs">${tabs.map(t=>`<button class="tab ${view===t.id?'active':''}" data-view="${t.id}">${t.label}</button>`).join('')}</div>
+      ${body}
     </div>
   `;
 
@@ -629,30 +786,137 @@ function render(){
   if(editingId !== null) renderProductModal();
   if(apModal) renderApModal();
   if(gastoModal) renderGastoModal();
+  if(mobileCartOpen && view==='vender') renderMobileCartModal();
 }
 
-/* ---- VENDER ---- */
+/* ---------------- VENDER (POS) ---------------- */
+function renderPosCardsHTML(){
+  const groups = groupProducts(getVentaProducts(), 'nombre', activeSede);
+  if(!groups.length) return '<div class="empty"><p>No hay productos que coincidan con este filtro.</p></div>';
+
+  return `<div class="pos-cards">${groups.map(g=>{
+    const p = pickPosVariant(g);
+    const stock = stockAt(p, activeSede);
+    const inCart = cartQtyFor(p.id);
+    const gal = galleryOf(g);
+    const thumbUrl = gal.length ? gal[0].url : p.imagen_url;
+    const colores = colorsOfGroup(g, activeSede);
+    const curColor = normTxt(p.color);
+    const enColor = g.filter(v=>normTxt(v.color) === curColor);
+    const others = LOCS.filter(l=>l.id !== activeSede && stockAt(p, l.id) > 0);
+    const pillCls = stock <= 0 ? 'zero' : (stock <= LOW_STOCK_THRESHOLD ? 'low' : '');
+
+    return `
+      <div class="pos-card ${stock<=0 ? 'agotado' : ''}">
+        <div class="pos-card-top">
+          <div class="pos-thumb" ${gal.length ? `data-gallery="${p.id}" title="Ver fotos"` : ''}>
+            ${thumbUrl ? `<img src="${esc(thumbUrl)}" alt="${esc(p.nombre)}" loading="lazy">` : '🧸'}
+            ${gal.length > 1 ? `<span class="fcnt">${gal.length}</span>` : ''}
+          </div>
+          <div class="pos-head">
+            <h4 title="${esc(p.nombre)}">${esc(p.nombre)}</h4>
+            <div class="sub">${esc(p.categoria)}${p.subtipo ? ' · '+esc(p.subtipo) : ''}</div>
+            <div class="price">${money(p.precio)}</div>
+          </div>
+        </div>
+        ${colores.length > 1 ? `
+          <div class="chiprow"><span class="chiplbl">Color</span>${colores.map(c=>{
+            const target = c.items.find(v=>normTxt(v.talla)===normTxt(p.talla)) || c.items.find(v=>stockAt(v,activeSede)>0) || c.items[0];
+            return `<button class="sizechip ${c.key===curColor?'active':''} ${c.stock<=0?'empty':''}" data-pos-variant="${target.id}">${esc(c.label)} (${c.stock})</button>`;
+          }).join('')}</div>` : (p.color ? `<div class="chiprow"><span class="chiplbl">Color</span><span style="font-size:11.5px; color:var(--ink-soft);">${esc(p.color)}</span></div>` : '')}
+        ${enColor.length > 1 ? `
+          <div class="chiprow"><span class="chiplbl">Talla</span>${enColor.map(v=>{
+            const st = stockAt(v, activeSede);
+            return `<button class="sizechip ${v.id===p.id?'active':''} ${st<=0?'empty':''}" data-pos-variant="${v.id}">${esc(v.talla||'-')} (${st})</button>`;
+          }).join('')}</div>` : (p.talla ? `<div class="chiprow"><span class="chiplbl">Talla</span><span style="font-size:11.5px; color:var(--ink-soft);">${esc(p.talla)}</span></div>` : '')}
+        ${others.length ? `<div class="other-locs">Otras sedes: ${others.map(l=>`<b>${esc(l.short)}</b> ${stockAt(p,l.id)}`).join(' · ')}</div>` : ''}
+        <div class="pos-card-foot">
+          <span class="stock-pill ${pillCls}">${stock > 0 ? `${stock} en ${locMeta(activeSede).short}` : 'Agotado aquí'}</span>
+          <button class="btn btn-primary btn-xs" data-add="${p.id}" ${(stock<=0 || inCart>=stock)?'disabled':''}>
+            ${inCart > 0 ? `＋ Agregar (${inCart})` : '＋ Agregar'}
+          </button>
+        </div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
+function renderCartContentHTML(){
+  const sede = locMeta(activeSede);
+  return `
+    <div class="cartpanel-head">
+      <h3>Carrito</h3>
+      <span class="cart-sede-tag"><span class="sdot" style="background:var(${sede.color})"></span>${esc(sede.short)}</span>
+    </div>
+    ${cart.length===0 ? '<div class="cart-empty">Toca <b>＋ Agregar</b> en un producto para iniciar la venta</div>' : cart.map(c=>`
+      <div class="cart-item">
+        <div class="cinfo">
+          <div class="cname">${esc(c.nombre)}</div>
+          ${c.variante ? `<div class="cmeta">${esc(c.variante)}</div>` : ''}
+        </div>
+        <div class="stepper">
+          <button data-cartdec="${c.id}">−</button>
+          <span>${c.cantidad}</span>
+          <button data-cartinc="${c.id}" ${c.cantidad>=c.stock?'disabled':''}>＋</button>
+        </div>
+        <div class="csub">${money(c.precio*c.cantidad)}</div>
+        <button class="cx" data-cartdel="${c.id}" title="Quitar">×</button>
+      </div>
+    `).join('')}
+    <div class="cart-total"><span>Total</span><b>${money(cartTotal())}</b></div>
+    <div class="field">
+      <label>Método de pago</label>
+      <div class="pay-pills">
+        ${PAY_METHODS.map(m=>`<button type="button" class="pay-pill ${metodoPago===m.id?'active':''}" data-pay="${m.id}">${m.label}</button>`).join('')}
+      </div>
+    </div>
+    <div class="field">
+      <input type="text" class="venta-notas-inp" placeholder="Nota opcional (ej: cliente, domicilio…)" value="${esc(ventaNotas)}">
+    </div>
+    <button class="btn btn-primary btn-block btn-confirm-sale" ${cart.length===0?'disabled':''}>
+      Confirmar venta · ${money(cartTotal())}
+    </button>
+  `;
+}
+
 function renderVender(){
   const hoy = ventasEnPeriodo('hoy');
-  const totalHoy = hoy.reduce((s,v)=>s+Number(v.total||0),0);
-  const unidadesHoy = hoy.reduce((s,v)=>s+(v.venta_items||[]).reduce((s2,i)=>s2+Number(i.cantidad||0),0),0);
-  const listaProductos = getVentaProducts();
-  const vf = isOwner() ? ventas.filter(v=>ventaVendedorFilter==='Todos' || v.vendedor_id===ventaVendedorFilter) : ventas;
+  const hoySede = hoy.filter(v=>v.ubicacion === activeSede);
+  const totalHoySede = hoySede.reduce((s,v)=>s+Number(v.total||0),0);
+  const totalHoyAll = hoy.reduce((s,v)=>s+Number(v.total||0),0);
+  const unidadesHoy = hoySede.reduce((s,v)=>s+(v.venta_items||[]).reduce((s2,i)=>s2+Number(i.cantidad||0),0),0);
+
+  const vf = ventas.filter(v=>{
+    if(ventaSedeFilter !== 'Todas' && v.ubicacion !== ventaSedeFilter) return false;
+    if(isOwner() && ventaVendedorFilter !== 'Todos' && v.vendedor_id !== ventaVendedorFilter) return false;
+    return true;
+  });
 
   return `
+    <div class="sede-bar">
+      <div class="sede-lbl">📍 Vendiendo desde:</div>
+      <div class="sede-pills">
+        ${LOCS.map(l=>`
+          <button class="sede-pill ${activeSede===l.id?'active':''}" data-set-sede="${l.id}">
+            <span class="sdot" style="background:var(${l.color})"></span>
+            ${esc(l.label)}
+            <span class="scnt">${totalInLoc(l.id)}</span>
+          </button>`).join('')}
+      </div>
+    </div>
+
     <section class="stats">
-      <div class="stat"><div class="num">${hoy.length}</div><div class="lbl">Ventas hoy</div></div>
-      <div class="stat"><div class="num">${unidadesHoy}</div><div class="lbl">Unidades vendidas hoy</div></div>
-      <div class="stat ok"><div class="num">${money(totalHoy)}</div><div class="lbl">Total vendido hoy</div></div>
-      <div class="stat"><div class="num">${cart.length}</div><div class="lbl">Productos en el carrito</div></div>
+      <div class="stat"><div class="num">${hoySede.length}</div><div class="lbl">Ventas hoy (${esc(locMeta(activeSede).short)})</div></div>
+      <div class="stat"><div class="num">${unidadesHoy}</div><div class="lbl">Unidades hoy aquí</div></div>
+      <div class="stat ok"><div class="num">${money(totalHoySede)}</div><div class="lbl">Total hoy aquí</div></div>
+      <div class="stat"><div class="num">${money(totalHoyAll)}</div><div class="lbl">Total hoy (3 sedes)</div></div>
     </section>
 
     <div class="pos-grid">
       <div>
-        <div class="toolsrow">
+        <div class="toolbar">
           <div class="searchwrap">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="ventaSearchInput" type="text" placeholder="Buscar producto…" value="${esc(ventaSearch)}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="ventaSearchInput" type="text" placeholder="Buscar por nombre, color, talla o motivo…" value="${esc(ventaSearch)}">
           </div>
           <select class="toolsel" id="selVentaTalla">
             <option value="Todas" ${ventaTalla==='Todas'?'selected':''}>Todas las tallas</option>
@@ -663,107 +927,174 @@ function renderVender(){
             ${coloresFor(ventaCat).map(c=>`<option value="${esc(c)}" ${ventaColor===c?'selected':''}>${esc(c)}</option>`).join('')}
           </select>
         </div>
-        <div class="chips" style="margin-bottom:14px;">
-          ${chipHTML('Todas', products.length, null, 'ventaCat')}
-          ${CATS.map(c=>chipHTML(c.id, products.filter(p=>p.categoria===c.id).length, c, 'ventaCat')).join('')}
+        <div class="chips">
+          ${chipHTML('Todas', null, 'ventaCat')}
+          ${CATS.map(c=>chipHTML(c.id, c, 'ventaCat')).join('')}
+          <div class="chip okchip ${ventaOnlyAvail?'active':''}" id="chipVentaAvail">✓ Solo con stock aquí</div>
         </div>
-        <div class="pos-list">
-          ${listaProductos.length ? listaProductos.map(p=>{
-            const stock = Number(p.cantidad||0);
-            const enBodega = stockBod(p);
-            const gal = galleryOf(groupOfProduct(p));
-            const thumbUrl = gal.length ? gal[0].url : p.imagen_url;
-            return `
-            <div class="pos-row ${stock<=0?'agotado':''}">
-              <div class="pthumb" ${gal.length ? `data-gallery="${p.id}" style="cursor:pointer;" title="Ver fotos"` : ''}>${thumbUrl ? `<img src="${esc(thumbUrl)}">` : '🧸'}</div>
-              <div class="pinfo">
-                <div class="pname">${esc(p.nombre)}</div>
-                <div class="pmeta">${[p.talla, p.color].filter(Boolean).map(esc).join(' · ') || esc(p.categoria)} · ${stock} disp.${enBodega>0 ? ` · ${enBodega} en bodega` : ''}${gal.length>1 ? ` · <span class="linkish" data-gallery="${p.id}">${gal.length} fotos</span>` : ''}</div>
-                ${p.subtipo ? `<div class="pmeta" style="opacity:.75;">${esc(p.subtipo)}</div>` : ''}
-              </div>
-              <div class="pprice">${money(p.precio)}</div>
-              <button class="pos-add" data-add="${p.id}" ${stock<=0?'disabled':''}>＋</button>
-            </div>`;
-          }).join('') : '<div class="empty"><p>No hay productos que coincidan.</p></div>'}
-        </div>
+        <div id="posCardsContainer">${renderPosCardsHTML()}</div>
       </div>
 
-      <div class="cartpanel">
-        <h3>Carrito</h3>
-        ${cart.length===0 ? '<div class="cart-empty">Agrega productos para iniciar una venta</div>' : cart.map(c=>`
-          <div class="cart-item">
-            <div class="cname">${esc(c.nombre)}</div>
-            <div class="stepper">
-              <button data-cartdec="${c.id}">−</button>
-              <span>${c.cantidad}</span>
-              <button data-cartinc="${c.id}" ${c.cantidad>=c.stock?'disabled':''}>＋</button>
-            </div>
-            <div class="csub">${money(c.precio*c.cantidad)}</div>
-            <button class="cx" data-cartdel="${c.id}">×</button>
-          </div>
-        `).join('')}
-        <div class="cart-total"><span>Total</span><b>${money(cartTotal())}</b></div>
-        <div class="field">
-          <label for="selMetodo">Método de pago</label>
-          <select id="selMetodo">
-            <option value="efectivo" ${metodoPago==='efectivo'?'selected':''}>Efectivo</option>
-            <option value="transferencia" ${metodoPago==='transferencia'?'selected':''}>Transferencia</option>
-            <option value="datafono" ${metodoPago==='datafono'?'selected':''}>Datáfono</option>
-            <option value="credito" ${metodoPago==='credito'?'selected':''}>Crédito</option>
-          </select>
-        </div>
-        <button class="btn btn-primary btn-block" id="btnConfirmarVenta" ${cart.length===0?'disabled':''}>Confirmar venta</button>
-      </div>
+      <div class="cartpanel desktop-cart">${renderCartContentHTML()}</div>
     </div>
 
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin:26px 0 10px; flex-wrap:wrap;"><h3 style="margin:0;">Ventas recientes</h3>${isOwner() && Object.keys(profilesMap).length > 1 ? `
-        <select class="toolsel" id="selVendedorVenta">
-          <option value="Todos" ${ventaVendedorFilter==='Todos'?'selected':''}>Todos los vendedores</option>
-          ${Object.values(profilesMap).map(pf=>`<option value="${pf.id}" ${ventaVendedorFilter===pf.id?'selected':''}>${esc(pf.nombre||'Sin nombre')}</option>`).join('')}
-        </select>` : ''}</div>
-    ${vf.length===0 ? '<div class="empty"><p>Aún no hay ventas registradas.</p></div>' : vf.slice(0, ventasShown).map(v=>`
+    <div class="mobile-cart-bar">
+      <div class="mcb-info">
+        <span class="mcb-cnt">${cartCount()} ud(s) · ${esc(locMeta(activeSede).short)}</span>
+        <span class="mcb-tot">${money(cartTotal())}</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btnOpenMobileCart">Ver carrito</button>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin:28px 0 12px; flex-wrap:wrap;">
+      <h3 style="margin:0;">Ventas recientes</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select class="toolsel" id="selSedeVenta">
+          <option value="Todas" ${ventaSedeFilter==='Todas'?'selected':''}>Todas las sedes</option>
+          ${LOCS.map(l=>`<option value="${l.id}" ${ventaSedeFilter===l.id?'selected':''}>${esc(l.label)}</option>`).join('')}
+        </select>
+        ${isOwner() && Object.keys(profilesMap).length > 1 ? `
+          <select class="toolsel" id="selVendedorVenta">
+            <option value="Todos" ${ventaVendedorFilter==='Todos'?'selected':''}>Todos los vendedores</option>
+            ${Object.values(profilesMap).map(pf=>`<option value="${pf.id}" ${ventaVendedorFilter===pf.id?'selected':''}>${esc(pf.nombre||'Sin nombre')}</option>`).join('')}
+          </select>` : ''}
+      </div>
+    </div>
+    ${vf.length===0 ? '<div class="empty"><p>Aún no hay ventas registradas con estos filtros.</p></div>' : vf.slice(0, ventasShown).map(v=>{
+      const lm = locMeta(v.ubicacion);
+      return `
       <div class="venta-row">
         <div class="vinfo">
-          ${new Date(v.created_at).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})} · ${(v.venta_items||[]).length} producto(s)${isOwner() && profilesMap[v.vendedor_id] ? ' · '+esc(profilesMap[v.vendedor_id].nombre||'') : ''}
-          <div style="font-size:11.5px; opacity:.8;">${(v.venta_items||[]).map(i=>esc(i.nombre_producto||'Producto')+' x'+Number(i.cantidad||0)).join(', ')}</div>
+          <div>
+            ${new Date(v.created_at).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})}
+            ${isOwner() && profilesMap[v.vendedor_id] ? ' · <b>'+esc(profilesMap[v.vendedor_id].nombre||'')+'</b>' : ''}
+          </div>
+          <div style="font-size:12px; color:var(--ink); margin-top:2px;">
+            ${(v.venta_items||[]).map(i=>`${esc(i.nombre_producto||'Producto')}${i.variante_label?' ('+esc(i.variante_label)+')':''} ×${Number(i.cantidad||0)}`).join(', ')}
+          </div>
+          ${v.notas ? `<div style="font-size:11px; opacity:.8;">Nota: ${esc(v.notas)}</div>` : ''}
         </div>
+        <span class="sede-chip"><span class="sdot" style="background:var(${lm.color})"></span>${esc(lm.short)}</span>
         <span class="metodo-chip">${esc(v.metodo_pago||'')}</span>
         <div class="vtotal">${money(v.total)}</div>
-        ${isOwner() ? `<button class="btn btn-ghost btn-sm" data-edit-venta="${v.id}">Editar</button>` : ''}
-      </div>
-    `).join('')}
+        ${isOwner() ? `<button class="btn btn-ghost btn-xs" data-edit-venta="${v.id}">Editar</button>` : ''}
+      </div>`;
+    }).join('')}
     ${vf.length > ventasShown ? '<div style="text-align:center; margin-top:10px;"><button class="btn btn-ghost btn-sm" id="btnMasVentas">Ver más ventas</button></div>' : ''}
   `;
 }
 
-/* ---- INVENTARIO ---- */
-function renderInventario(){
+/* ---------------- INVENTARIO ---------------- */
+function renderInvListHTML(){
   const filtered = getFilteredInventario();
-  const totalProductos = groupProducts(products).length;
+  if(filtered.length === 0) return emptyHTML('No hay productos que coincidan con estos filtros.');
+
+  if(invView === 'table'){
+    return `
+      <div class="table-wrap">
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Producto / Variante</th>
+              <th style="text-align:center;">Llanogrande</th>
+              <th style="text-align:center;">Río del Este</th>
+              <th style="text-align:center;">Casa</th>
+              <th style="text-align:center;">Total</th>
+              <th style="text-align:right;">Precio</th>
+              <th style="text-align:right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(p=>{
+              const tot = stockTotal(p);
+              const gal = galleryOf(groupOfProduct(p));
+              const thumbUrl = gal.length ? gal[0].url : p.imagen_url;
+              return `
+                <tr class="${tot<=0?'row-zero':''}">
+                  <td>
+                    <div class="t-prod">
+                      ${thumbUrl ? `<img src="${esc(thumbUrl)}" data-gallery="${p.id}" loading="lazy">` : '<div class="t-noimg">🧸</div>'}
+                      <div>
+                        <div style="font-weight:600;">${esc(p.nombre)}</div>
+                        <div style="font-size:11.5px; color:var(--ink-soft);">${esc(p.categoria)}${variantLabel(p) ? ' · '+esc(variantLabel(p)) : ''}${p.subtipo ? ' · '+esc(p.subtipo) : ''}</div>
+                      </div>
+                    </div>
+                  </td>
+                  ${LOCS.map(l=>{
+                    const n = stockAt(p, l.id);
+                    return `
+                      <td class="t-num">
+                        <div class="mini-step" style="justify-content:center; align-items:center; gap:6px;">
+                          <button data-step="-1" data-loc="${l.col}" data-id="${p.id}" ${n<=0?'disabled':''}>−</button>
+                          <span style="min-width:20px; ${n<=0?'color:var(--ink-faint);':''}">${n}</span>
+                          <button data-step="1" data-loc="${l.col}" data-id="${p.id}">＋</button>
+                        </div>
+                      </td>`;
+                  }).join('')}
+                  <td class="t-num">${tot}</td>
+                  <td style="text-align:right; font-family:'JetBrains Mono'; font-weight:600;">${money(p.precio)}</td>
+                  <td style="text-align:right; white-space:nowrap;">
+                    <button class="btn btn-ghost btn-xs" data-move="${p.id}" ${tot<=0?'disabled':''}>⇄ Mover</button>
+                    ${isOwner() ? `<button class="btn btn-ghost btn-xs" data-edit="${p.id}">Editar</button>` : ''}
+                  </td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  return `<div class="grid">${groupProducts(filtered, sortBy, locFilter).map(g=>cardHTML(g)).join('')}</div>`;
+}
+
+function renderInventario(){
+  const totalProductos = groupProducts(products, 'nombre', 'Todas').length;
   const totalUnidades = products.reduce((s,p)=>s+stockTotal(p),0);
   const bajoStock = products.filter(p=>stockTotal(p) <= LOW_STOCK_THRESHOLD).length;
   const valorVenta = products.reduce((s,p)=> s + (Number(p.precio||0) * stockTotal(p)), 0);
   const subtipos = subtiposFor(activeCat);
 
   return `
+    <div class="sede-bar">
+      <div class="sede-lbl">📦 Filtrar por espacio:</div>
+      <div class="sede-pills">
+        <button class="sede-pill ${locFilter==='Todas'?'active':''}" data-loc-filter="Todas">
+          Todas <span class="scnt">${totalUnidades}</span>
+        </button>
+        ${LOCS.map(l=>`
+          <button class="sede-pill ${locFilter===l.id?'active':''}" data-loc-filter="${l.id}">
+            <span class="sdot" style="background:var(${l.color})"></span>
+            ${esc(l.label)} <span class="scnt">${totalInLoc(l.id)}</span>
+          </button>`).join('')}
+      </div>
+    </div>
+
     <section class="stats">
       <div class="stat"><div class="num">${totalProductos}</div><div class="lbl">Productos distintos</div></div>
-      <div class="stat"><div class="num">${totalUnidades}</div><div class="lbl">Unidades en stock</div></div>
-      <div class="stat ${bajoStock>0?'warn':''}"><div class="num">${bajoStock}</div><div class="lbl">Con stock bajo (≤ ${LOW_STOCK_THRESHOLD})</div></div>
-      <div class="stat"><div class="num">${valorVenta>0 ? money(valorVenta) : '—'}</div><div class="lbl">Valor total de venta</div></div>
+      <div class="stat"><div class="num">${totalUnidades}</div><div class="lbl">Unidades totales</div></div>
+      <div class="stat ${bajoStock>0?'warn':''}"><div class="num">${bajoStock}</div><div class="lbl">Stock bajo (≤ ${LOW_STOCK_THRESHOLD})</div></div>
+      <div class="stat"><div class="num">${valorVenta>0 ? money(valorVenta) : '—'}</div><div class="lbl">Valor de venta</div></div>
     </section>
-    <div class="filterbar">
-      <div class="chips">
-        ${chipHTML('Todas', products.length, null, 'activeCat')}
-        ${CATS.map(c=>chipHTML(c.id, products.filter(p=>p.categoria===c.id).length, c, 'activeCat')).join('')}
+
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <div class="chips" style="margin-bottom:0;">
+        ${chipHTML('Todas', null, 'activeCat')}
+        ${CATS.map(c=>chipHTML(c.id, c, 'activeCat')).join('')}
         <div class="chip warnchip ${onlyLowStock?'active':''}" id="chipLow">⚠ Stock bajo</div>
       </div>
-      ${isOwner() ? '<button class="btn btn-primary btn-sm" id="btnNuevo">＋ Nuevo producto</button>' : ''}
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <div class="view-toggle">
+          <button id="btnViewCards" class="${invView==='cards'?'active':''}">Tarjetas</button>
+          <button id="btnViewTable" class="${invView==='table'?'active':''}">Tabla</button>
+        </div>
+        ${isOwner() ? '<button class="btn btn-primary btn-sm" id="btnNuevo">＋ Nuevo producto</button>' : ''}
+      </div>
     </div>
-    <div class="toolsrow">
+
+    <div class="toolbar">
       <div class="searchwrap">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="search" type="text" placeholder="Buscar producto…" value="${esc(searchTerm)}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search" type="text" placeholder="Buscar producto, color, talla…" value="${esc(searchTerm)}">
       </div>
       <select class="toolsel" id="selTalla">
         <option value="Todas" ${tallaFilter==='Todas'?'selected':''}>Todas las tallas</option>
@@ -773,89 +1104,90 @@ function renderInventario(){
         <option value="Todos" ${colorFilter==='Todos'?'selected':''}>Todos los colores</option>
         ${coloresFor(activeCat).map(c=>`<option value="${esc(c)}" ${colorFilter===c?'selected':''}>${esc(c)}</option>`).join('')}
       </select>
-      <select class="toolsel" id="selSubtipo" title="Filtro opcional por diseño/motivo">
-        <option value="Todos" ${subtipoFilter==='Todos'?'selected':''}>Motivo (opcional)</option>
+      <select class="toolsel" id="selSubtipo">
+        <option value="Todos" ${subtipoFilter==='Todos'?'selected':''}>Motivo (todos)</option>
         ${subtipos.map(s=>`<option value="${esc(s)}" ${subtipoFilter===s?'selected':''}>${esc(s)}</option>`).join('')}
-      </select>
-      <select class="toolsel" id="selUbic" title="Filtrar por ubicación">
-        <option value="Todas" ${locFilter==='Todas'?'selected':''}>Todas las ubicaciones</option>
-        <option value="negocio" ${locFilter==='negocio'?'selected':''}>Solo negocio</option>
-        <option value="bodega" ${locFilter==='bodega'?'selected':''}>Solo bodega</option>
       </select>
       <select class="toolsel" id="selSort">
         <option value="nombre" ${sortBy==='nombre'?'selected':''}>Nombre A-Z</option>
-        <option value="stock_asc" ${sortBy==='stock_asc'?'selected':''}>Menor stock primero</option>
-        <option value="stock_desc" ${sortBy==='stock_desc'?'selected':''}>Mayor stock primero</option>
-        ${isOwner() ? `<option value="ganancia_desc" ${sortBy==='ganancia_desc'?'selected':''}>Mayor ganancia por unidad</option>` : ''}
+        <option value="stock_asc" ${sortBy==='stock_asc'?'selected':''}>Menor stock</option>
+        <option value="stock_desc" ${sortBy==='stock_desc'?'selected':''}>Mayor stock</option>
+        ${isOwner() ? `<option value="ganancia_desc" ${sortBy==='ganancia_desc'?'selected':''}>Mayor ganancia</option>` : ''}
       </select>
-      ${isOwner() ? '<button class="btn btn-ghost btn-sm" id="btnExport">⬇ Exportar CSV</button>' : ''}
+      ${isOwner() ? '<button class="btn btn-ghost btn-sm" id="btnExport">⬇ CSV</button>' : ''}
     </div>
-    ${filtered.length === 0 ? emptyHTML('No hay productos que coincidan con estos filtros.') : `<div class="grid">${groupProducts(filtered).map(g=>cardHTML(g)).join('')}</div>`}
+
+    <div id="invListContainer">${renderInvListHTML()}</div>
   `;
 }
 
 function cardHTML(g){
-  const p = pickVariant(g);
+  const p = pickInvVariant(g);
   const multi = g.length > 1;
   const cat = catMeta(p.categoria);
-  const neg = stockNeg(p), bod = stockBod(p);
-  const sinStock = stockTotal(p) <= 0;
-  const low = stockTotal(p) <= LOW_STOCK_THRESHOLD;
-  const agotado = groupStock(g) <= 0;
+  const tot = stockTotal(p);
+  const sinStock = tot <= 0;
+  const low = tot <= LOW_STOCK_THRESHOLD;
+  const agotado = groupStock(g, 'Todas') <= 0;
   const confirming = confirmingDeleteId === p.id;
   const ganancia = Number(p.precio||0) - Number(p.precio_compra||0);
   const gal = galleryOf(g);
   const thumbUrl = gal.length ? gal[0].url : (p.imagen_url || '');
-  const colores = colorsOfGroup(g);
+  const colores = colorsOfGroup(g, null);
   const curColor = normTxt(p.color);
   const enColor = g.filter(v=>normTxt(v.color) === curColor);
-  const colorChips = colores.length > 1 ? `
-        <div class="chiprow"><span class="chiplbl">Color</span>${colores.map(c=>{
-          const target = c.items.find(v=>normTxt(v.talla) === normTxt(p.talla)) || c.items[0];
-          return `<button class="sizechip ${c.key===curColor?'active':''} ${c.stock<=0?'empty':''}" data-variant="${target.id}">${esc(c.label)} · ${c.stock}</button>`;
-        }).join('')}</div>` : '';
-  const tallaChips = enColor.length > 1 ? `
-        <div class="chiprow"><span class="chiplbl">Talla</span>${enColor.map(v=>`<button class="sizechip ${v.id===p.id?'active':''} ${stockTotal(v)<=0?'empty':''}" data-variant="${v.id}">${esc(v.talla||'-')} · ${stockTotal(v)}</button>`).join('')}</div>` : '';
+
   return `
     <div class="card ${agotado?'agotado':''}">
-      <div class="thumb" ${gal.length ? `data-gallery="${p.id}" style="cursor:pointer;" title="Ver fotos"` : ''}>${thumbUrl ? `<img src="${esc(thumbUrl)}" alt="${esc(p.nombre)}" loading="lazy">` : `<span class="noimg">🧸</span>`}${gal.length > 1 ? `<span class="fotobadge">${gal.length} fotos</span>` : ''}</div>
+      <div class="thumb" ${gal.length ? `data-gallery="${p.id}" title="Ver fotos"` : ''}>
+        ${thumbUrl ? `<img src="${esc(thumbUrl)}" alt="${esc(p.nombre)}" loading="lazy">` : `<span class="noimg">🧸</span>`}
+        ${gal.length > 1 ? `<span class="fotobadge">${gal.length} fotos</span>` : ''}
+      </div>
       <div class="body">
-        <div class="tagtop"><span class="cat-pill" style="background:var(${cat.bg}); color:var(${cat.color});">${esc(p.categoria)}</span></div>
+        <div class="card-toprow">
+          <span class="cat-pill" style="background:var(${cat.bg}); color:var(${cat.color});">${esc(p.categoria)}</span>
+          <span class="variante">${multi ? `${groupStock(g,'Todas')} uds total` : esc(variantLabel(p))}</span>
+        </div>
         <h3>${esc(p.nombre)}</h3>
         ${p.subtipo ? `<div class="subtipo">${esc(p.subtipo)}</div>` : ''}
-        ${multi ? `<div class="variante">${groupStock(g)} uds en total</div>` : ((p.talla || p.color) ? `<div class="variante">${[p.talla, p.color].filter(Boolean).map(esc).join(' · ')}</div>` : '')}
-        ${colorChips}${tallaChips}
-        <div class="locrow">
-          <span class="loclbl">Negocio</span>
-          <span class="locnum ${neg<=0?'zero':''}">${neg}</span>
-          <div class="stepper">
-            <button data-step="-1" data-loc="cantidad" data-id="${p.id}" ${neg<=0?'disabled':''}>−</button>
-            <button data-step="1" data-loc="cantidad" data-id="${p.id}">＋</button>
-          </div>
+        ${colores.length > 1 ? `
+          <div class="chiprow"><span class="chiplbl">Color</span>${colores.map(c=>{
+            const target = c.items.find(v=>normTxt(v.talla) === normTxt(p.talla)) || c.items[0];
+            return `<button class="sizechip ${c.key===curColor?'active':''} ${c.stock<=0?'empty':''}" data-variant="${target.id}">${esc(c.label)} · ${c.stock}</button>`;
+          }).join('')}</div>` : ''}
+        ${enColor.length > 1 ? `
+          <div class="chiprow"><span class="chiplbl">Talla</span>${enColor.map(v=>`<button class="sizechip ${v.id===p.id?'active':''} ${stockTotal(v)<=0?'empty':''}" data-variant="${v.id}">${esc(v.talla||'-')} · ${stockTotal(v)}</button>`).join('')}</div>` : ''}
+
+        <div class="loc-grid">
+          ${LOCS.map(l=>{
+            const n = stockAt(p, l.id);
+            return `
+              <div class="loc-box">
+                <div class="lname" title="${esc(l.label)}"><span class="sdot" style="background:var(${l.color})"></span>${esc(l.short)}</div>
+                <div class="lnum ${n<=0?'zero':''}">${n}</div>
+                <div class="mini-step">
+                  <button data-step="-1" data-loc="${l.col}" data-id="${p.id}" ${n<=0?'disabled':''}>−</button>
+                  <button data-step="1" data-loc="${l.col}" data-id="${p.id}">＋</button>
+                </div>
+              </div>`;
+          }).join('')}
         </div>
-        <div class="locrow">
-          <span class="loclbl">Bodega</span>
-          <span class="locnum ${bod<=0?'zero':''}">${bod}</span>
-          <div class="stepper">
-            <button data-step="-1" data-loc="cantidad_bodega" data-id="${p.id}" ${bod<=0?'disabled':''}>−</button>
-            <button data-step="1" data-loc="cantidad_bodega" data-id="${p.id}">＋</button>
-          </div>
-        </div>
+
         <div class="stockrow">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button class="btn btn-ghost btn-sm" data-move="${p.id}" ${(neg+bod)<=0?'disabled':''}>Mover</button>
-            ${sinStock ? '<span class="lowbadge">Agotado</span>' : (low ? '<span class="lowbadge">Pocas</span>' : '')}
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="btn btn-ghost btn-xs" data-move="${p.id}" ${tot<=0?'disabled':''}>⇄ Mover</button>
+            ${sinStock ? '<span class="lowbadge zero">Agotado</span>' : (low ? '<span class="lowbadge">Pocas</span>' : '')}
           </div>
           <div>
-            ${Number(p.precio||0) > 0 ? `<div class="price">c/u <b>${money(p.precio)}</b></div>` : ''}
-            ${isOwner() && Number(p.precio_compra||0) > 0 ? `<div class="margin">+${money(ganancia)} ganancia</div>` : ''}
+            ${Number(p.precio||0) > 0 ? `<div class="price"><b>${money(p.precio)}</b></div>` : ''}
+            ${isOwner() && Number(p.precio_compra||0) > 0 ? `<div class="margin">+${money(ganancia)}</div>` : ''}
           </div>
         </div>
         ${isOwner() ? `
         <div class="cardfoot">
           ${confirming ? `
             <button class="icon-btn" data-cancel-del="${p.id}">Cancelar</button>
-            <button class="icon-btn danger" data-confirm-del="${p.id}">${multi ? 'Sí, eliminar variante' : 'Sí, eliminar'}</button>
+            <button class="icon-btn danger" data-confirm-del="${p.id}">${multi ? 'Sí, borrar variante' : 'Sí, eliminar'}</button>
           ` : `
             <button class="icon-btn" data-edit="${p.id}">Editar</button>
             <button class="icon-btn" data-newsize="${p.id}">＋ Variante</button>
@@ -866,22 +1198,25 @@ function cardHTML(g){
     </div>
   `;
 }
+
 function emptyHTML(msg){ return `<div class="empty"><div style="font-size:32px;">🧸</div><h2>Nada por aquí</h2><p>${msg}</p></div>`; }
-function chipHTML(label, count, catObj, group){
+function chipHTML(label, catObj, group){
   const activeVal = group==='ventaCat' ? ventaCat : activeCat;
   const active = activeVal === label;
   const color = catObj ? `var(${catObj.color})` : 'var(--ink)';
   const style = active ? `background:${color}; border-color:${color};` : '';
-  const dot = catObj ? `<span class="dot" style="background:${color}"></span>` : '<span class="dot" style="background:var(--ink)"></span>';
+  const dot = `<span class="dot" style="background:${active ? '#fff' : color}"></span>`;
   return `<div class="chip ${active?'active':''}" style="${style}" data-cat="${esc(label)}" data-group="${group}" tabindex="0" role="button">${dot}${esc(label)}</div>`;
 }
 
-/* ---- APARTADOS ---- */
+/* ---------------- APARTADOS ---------------- */
 function renderApartados(){
   const activos = apartados.filter(a=>a.estado==='activo');
   const otros = apartados.filter(a=>a.estado!=='activo');
   return `
-    <div class="filterbar"><div></div><button class="btn btn-primary btn-sm" id="btnNuevoApartado">＋ Nuevo apartado</button></div>
+    <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+      <button class="btn btn-primary btn-sm" id="btnNuevoApartado">＋ Nuevo apartado</button>
+    </div>
     ${apartados.length===0 ? emptyHTML('Aún no tienes apartados registrados.') : `
       ${activos.map(apCardHTML).join('')}
       ${otros.length ? '<h3 style="margin:22px 0 10px; color:var(--ink-soft); font-size:14px;">Historial</h3>' + otros.map(apCardHTML).join('') : ''}
@@ -892,12 +1227,17 @@ function apCardHTML(ap){
   const abonado = abonadoTotal(ap);
   const saldo = Number(ap.precio_total||0) - abonado;
   const pct = ap.precio_total>0 ? Math.min(100, (abonado/ap.precio_total)*100) : 0;
+  const lm = locMeta(ap.ubicacion);
   return `
     <div class="apcard">
       <div class="aphead">
         <div>
           <h3>${esc(ap.cliente_nombre)}</h3>
-          <div class="apmeta">${esc(ap.nombre_producto||'')} × ${ap.cantidad}${ap.cliente_telefono ? ' · '+esc(ap.cliente_telefono) : ''}</div>
+          <div class="apmeta">
+            ${esc(ap.nombre_producto||'')} × ${ap.cantidad}
+            · <span style="font-weight:600;">${esc(lm.short)}</span>
+            ${ap.cliente_telefono ? ' · '+esc(ap.cliente_telefono) : ''}
+          </div>
         </div>
         <span class="estado-badge estado-${ap.estado}">${ap.estado}</span>
       </div>
@@ -907,14 +1247,14 @@ function apCardHTML(ap){
         <div class="apfoot">
           <button class="btn btn-ghost btn-sm" data-abono="${ap.id}">＋ Abono</button>
           <button class="btn btn-ghost btn-sm" data-cancelar-ap="${ap.id}">Cancelar</button>
-          <button class="btn btn-primary btn-sm" data-completar-ap="${ap.id}" ${saldo>0?'disabled':''}>Completar</button>
+          <button class="btn btn-primary btn-sm" data-completar-ap="${ap.id}" ${saldo>0?'disabled':''}>Completar venta</button>
         </div>
       ` : ''}
     </div>
   `;
 }
 
-/* ---- GASTOS ---- */
+/* ---------------- GASTOS ---------------- */
 function renderGastos(){
   const mesActual = gastosEnPeriodo('mes');
   const totalMes = mesActual.reduce((s,g)=>s+Number(g.monto||0),0);
@@ -923,10 +1263,12 @@ function renderGastos(){
       <div class="stat bad"><div class="num">${money(totalMes)}</div><div class="lbl">Gastos (últimos 30 días)</div></div>
       <div class="stat"><div class="num">${gastos.length}</div><div class="lbl">Gastos registrados</div></div>
     </section>
-    <div class="filterbar"><div></div><button class="btn btn-primary btn-sm" id="btnNuevoGasto">＋ Nuevo gasto</button></div>
+    <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+      <button class="btn btn-primary btn-sm" id="btnNuevoGasto">＋ Nuevo gasto</button>
+    </div>
     ${gastos.length===0 ? emptyHTML('Aún no has registrado gastos del negocio.') : gastos.map(g=>`
       <div class="gasto-row">
-        <div>
+        <div class="ginfo">
           <div class="gconcepto">${esc(g.concepto)}</div>
           <div class="gcat">${esc(g.categoria)} · ${new Date(g.created_at).toLocaleDateString('es-CO')}</div>
         </div>
@@ -937,7 +1279,7 @@ function renderGastos(){
   `;
 }
 
-/* ---- GANANCIAS ---- */
+/* ---------------- GANANCIAS ---------------- */
 function renderGanancias(){
   const periodos = [{id:'hoy',label:'Hoy'},{id:'semana',label:'7 días'},{id:'mes',label:'30 días'},{id:'todo',label:'Todo'}];
   const ventasP = ventasEnPeriodo(gananciasPeriodo);
@@ -952,7 +1294,11 @@ function renderGanancias(){
   const valorVentaInv = products.reduce((s,p)=>s+Number(p.precio||0)*stockTotal(p),0);
   const gananciaPotencial = valorVentaInv - inversionInv;
 
-  const ventasCount = ventasP.length;
+  const porSede = LOCS.map(l=>{
+    const vs = ventasP.filter(v=>v.ubicacion === l.id);
+    return { ...l, ventas: vs.length, total: vs.reduce((s,v)=>s+Number(v.total||0),0) };
+  });
+
   const productMap = {};
   ventasP.forEach(v=>(v.venta_items||[]).forEach(i=>{
     const pk = i.nombre_producto || i.producto_id;
@@ -961,6 +1307,7 @@ function renderGanancias(){
     productMap[pk].ganancia += (Number(i.precio_unitario||0)-Number(i.costo_unitario||0))*Number(i.cantidad||0);
   }));
   const topVendidos = Object.values(productMap).sort((a,b)=>b.ganancia-a.ganancia).slice(0,5);
+
   const vendedorMap = {};
   ventasP.forEach(v=>{
     const vk = v.vendedor_id || 'sin';
@@ -973,22 +1320,39 @@ function renderGanancias(){
   return `
     <div class="period-tabs">${periodos.map(p=>`<button class="period-tab ${gananciasPeriodo===p.id?'active':''}" data-periodo="${p.id}">${p.label}</button>`).join('')}</div>
     <section class="stats">
-      <div class="stat"><div class="num">${ventasCount}</div><div class="lbl">Ventas registradas</div></div>
+      <div class="stat"><div class="num">${ventasP.length}</div><div class="lbl">Ventas registradas</div></div>
       <div class="stat"><div class="num">${money(ingresos)}</div><div class="lbl">Ingresos por ventas</div></div>
       <div class="stat bad"><div class="num">-${money(totalGastos)}</div><div class="lbl">Gastos del negocio</div></div>
       <div class="stat ${gananciaNeta>=0?'ok':'bad'}"><div class="num">${money(gananciaNeta)}</div><div class="lbl">Ganancia neta real</div></div>
     </section>
 
-    <div class="panel" style="margin-bottom:16px;">
-      <h3>Top 5 productos vendidos por ganancia</h3>
-      <div class="panelsub">En el período seleccionado</div>
-      <ul class="toplist">
-        ${topVendidos.length ? topVendidos.map(p=>`<li><div><div class="tname">${esc(p.nombre)}</div><div class="tcat">${p.cantidad} unidades vendidas</div></div><div class="tval">${money(p.ganancia)}</div></li>`).join('') : '<li>Aún no hay ventas en este período.</li>'}
-      </ul>
+    <div class="panelgrid">
+      <div class="panel" style="margin-bottom:0;">
+        <h3>Ventas por sede</h3>
+        <div class="panelsub">Rendimiento de cada espacio en el período</div>
+        <ul class="toplist">
+          ${porSede.map(s=>`
+            <li>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="width:9px; height:9px; border-radius:50%; background:var(${s.color});"></span>
+                <div><div class="tname">${esc(s.label)}</div><div class="tcat">${s.ventas} venta(s)</div></div>
+              </div>
+              <div class="tval">${money(s.total)}</div>
+            </li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <h3>Top 5 productos por ganancia</h3>
+        <div class="panelsub">En el período seleccionado</div>
+        <ul class="toplist">
+          ${topVendidos.length ? topVendidos.map(p=>`<li><div><div class="tname">${esc(p.nombre)}</div><div class="tcat">${p.cantidad} ud(s)</div></div><div class="tval">${money(p.ganancia)}</div></li>`).join('') : '<li>Aún no hay ventas en este período.</li>'}
+        </ul>
+      </div>
     </div>
 
-    ${isOwner() && porVendedor.length > 1 ? `
-    <div class="panel" style="margin-bottom:16px;">
+    ${porVendedor.length > 0 ? `
+    <div class="panel">
       <h3>Ventas por vendedor</h3>
       <div class="panelsub">En el período seleccionado</div>
       <ul class="toplist">
@@ -996,23 +1360,23 @@ function renderGanancias(){
       </ul>
     </div>` : ''}
 
-    <div class="panel" style="margin-bottom:16px;">
+    <div class="panel">
       <h3>Ganancia potencial del inventario actual</h3>
-      <div class="panelsub">Si vendieras todo el stock que tienes hoy (no incluye lo ya vendido)</div>
-      <div class="stats" style="margin-bottom:0;">
+      <div class="panelsub">Sumando Jardines de Llanogrande, Río del Este y Casa</div>
+      <div class="stats" style="margin-bottom:0; grid-template-columns:repeat(3,1fr);">
         <div class="stat"><div class="num">${money(inversionInv)}</div><div class="lbl">Inversión en stock</div></div>
-        <div class="stat"><div class="num">${money(valorVentaInv)}</div><div class="lbl">Valor de venta del stock</div></div>
+        <div class="stat"><div class="num">${money(valorVentaInv)}</div><div class="lbl">Valor de venta</div></div>
         <div class="stat ok"><div class="num">${money(gananciaPotencial)}</div><div class="lbl">Ganancia potencial</div></div>
       </div>
     </div>
 
     <div class="panelgrid">
-      <div class="panel">
+      <div class="panel" style="margin-bottom:0;">
         <h3>Unidades en stock por categoría</h3>
-        <div class="panelsub">Distribución actual de inventario</div>
+        <div class="panelsub">Distribución actual total</div>
         <canvas id="chartDonut"></canvas>
       </div>
-      <div class="panel">
+      <div class="panel" style="margin-bottom:0;">
         <h3>Ganancia potencial por categoría</h3>
         <div class="panelsub">(precio venta − precio compra) × stock actual</div>
         <canvas id="chartBar"></canvas>
@@ -1037,7 +1401,7 @@ function renderCharts(){
   chartBar = new Chart(canvasBar, { type:'bar', data:{ labels:CATS.map(c=>c.id), datasets:[{ data:gananciaPorCat, backgroundColor:CATS.map(c=>colorFor(c.id)), borderRadius:8 }] }, options:{ plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:inkColor, font:{family:'Poppins', size:10.5} }, grid:{ display:false } }, y:{ ticks:{ color:inkColor, font:{family:'JetBrains Mono', size:10} }, grid:{ color:'rgba(128,128,128,0.15)' } } } } });
 }
 
-/* ---- LOGIN ---- */
+/* ---------------- LOGIN ---------------- */
 function renderLogin(){
   app.innerHTML = `
     <div class="login-shell">
@@ -1060,50 +1424,70 @@ function renderLogin(){
   });
 }
 
-/* ---- MODAL: PRODUCTO ---- */
+/* ---------------- MODALES ---------------- */
+function renderMobileCartModal(){
+  const existing = document.getElementById('mobileCartOverlay');
+  if(existing) existing.remove();
+  const div = document.createElement('div');
+  div.className = 'overlay'; div.id = 'mobileCartOverlay';
+  div.innerHTML = `
+    <div class="modal">
+      ${renderCartContentHTML()}
+      <div class="modal-actions" style="margin-top:10px;">
+        <button type="button" class="btn btn-ghost btn-block" id="btnCloseMobileCart">Seguir agregando</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(div);
+  div.addEventListener('click', (e)=>{ if(e.target.id === 'mobileCartOverlay'){ mobileCartOpen = false; div.remove(); } });
+  div.querySelector('#btnCloseMobileCart').addEventListener('click', ()=>{ mobileCartOpen = false; div.remove(); });
+  attachCartListeners(div);
+}
+
 function renderProductModal(){
   const isNew = editingId === 'new';
   const base = isNew ? prefill : null; prefill = null;
-  const p = isNew ? (base || {nombre:'', categoria:CATS[0].id, subtipo:'', talla:'', color:'', cantidad:1, cantidad_bodega:0, precio:'', precio_compra:'', imagen_url:''}) : products.find(x=>x.id===editingId);
+  const p = isNew ? (base || {nombre:'', categoria:CATS[0].id, subtipo:'', talla:'', color:'', stock_llanogrande:0, stock_riodeleste:0, stock_casa:0, precio:'', precio_compra:'', imagen_url:''}) : products.find(x=>x.id===editingId);
   if(!p){ editingId = null; return; }
-  const sugerencias = subtiposFor(p.categoria);
-  const coloresSugeridos = coloresFor(p.categoria);
   let cat = p.categoria;
-  pendingFile = null;
   const originalKey = isNew ? null : groupKey(p);
   const mismoColor = isNew ? [] : products.filter(x=>groupKey(x) === originalKey && normTxt(x.color) === normTxt(p.color)).sort((a,b)=>String(a.talla||'').localeCompare(String(b.talla||''), 'es', {numeric:true}));
   const rows = mismoColor.length
-    ? mismoColor.map(x=>({ id:x.id, talla:x.talla||'', neg:String(stockNeg(x)), bod:String(stockBod(x)), n0:stockNeg(x), b0:stockBod(x) }))
-    : [{ id:null, talla:p.talla||'', neg:String(Number(p.cantidad||0)), bod:String(Number(p.cantidad_bodega||0)) }];
+    ? mismoColor.map(x=>({
+        id:x.id, talla:x.talla||'',
+        ll:String(stockAt(x,'llanogrande')), re:String(stockAt(x,'riodeleste')), ca:String(stockAt(x,'casa')),
+        ll0:stockAt(x,'llanogrande'), re0:stockAt(x,'riodeleste'), ca0:stockAt(x,'casa')
+      }))
+    : [{ id:null, talla:p.talla||'', ll:String(stockAt(p,'llanogrande')), re:String(stockAt(p,'riodeleste')), ca:String(stockAt(p,'casa')) }];
   const removed = [];
   const initGroup = isNew ? (base ? products.filter(x=>groupKey(x) === groupKey(base)) : []) : groupOfProduct(p);
   let galeria = galleryOf(initGroup).map(f=>({ nombre:f.nombre, url:f.url, file:null, preview:f.url }));
+
   const div = document.createElement('div');
   div.className = 'overlay'; div.id = 'overlay';
   div.innerHTML = `
     <div class="modal">
       <h2>${isNew ? 'Nuevo producto' : 'Editar producto'}</h2>
-      <div class="sub">${isNew ? (base ? 'Nueva variante de este producto (mismas fotos y precios, puedes cambiarlos)' : 'Se agregará a tu inventario') : esc(p.categoria)+' · '+esc(p.subtipo||'')}</div>
+      <div class="sub">${isNew ? (base ? 'Nueva variante (mismas fotos y precios)' : 'Define el stock inicial en tus 3 espacios') : esc(p.categoria)+(p.subtipo?' · '+esc(p.subtipo):'')}</div>
       <form id="prodForm">
         <div class="field"><label for="f_fotos">Fotos del producto (al menos una)</label>
           <div class="galeria" id="galeriaList"></div>
           <input id="f_fotos" type="file" accept="image/*" multiple>
-          <div class="hint">Cada foto lleva un nombre (ej: capibara). Se ordenan alfabéticamente y son las mismas para todos los colores y tallas de este producto.</div>
+          <div class="hint">Se comparten entre todos los colores y tallas de este producto.</div>
         </div>
         <div class="field"><label for="f_nombre">Nombre</label><input id="f_nombre" required placeholder="Ej: Pantuflas de conejo" value="${esc(p.nombre)}"></div>
         <div class="field-row">
           <div class="field"><label for="f_categoria">Categoría</label><select id="f_categoria">${CATS.map(c=>`<option value="${c.id}" ${c.id===p.categoria?'selected':''}>${c.id}</option>`).join('')}</select></div>
-          <div class="field"><label for="f_subtipo">Motivo (opcional)</label><input id="f_subtipo" list="subtipoList" placeholder="Ej: Perro, Liso" value="${esc(p.subtipo||'')}"><datalist id="subtipoList">${sugerencias.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
+          <div class="field"><label for="f_subtipo">Motivo (opcional)</label><input id="f_subtipo" list="subtipoList" placeholder="Ej: Capibara, Liso" value="${esc(p.subtipo||'')}"><datalist id="subtipoList">${subtiposFor(p.categoria).map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
         </div>
-        <div class="field"><label for="f_color">Color (obligatorio)</label><input id="f_color" list="colorList" required placeholder="Ej: Negro" value="${esc(p.color||'')}"><datalist id="colorList">${coloresSugeridos.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
-        <div class="field"><label>Tallas y stock</label>
+        <div class="field"><label for="f_color">Color (obligatorio)</label><input id="f_color" list="colorList" required placeholder="Ej: Rosado" value="${esc(p.color||'')}"><datalist id="colorList">${coloresFor(p.categoria).map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+        <div class="field"><label>Tallas y stock por sede</label>
           <div class="tallas" id="tallasBox"></div>
           <datalist id="tallaList">${tallasFor(p.categoria).map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
-          <div class="hint">Cada talla tiene su propio stock. Otro color es otro producto (usa "＋ Variante" en la tarjeta).</div>
         </div>
         <div class="field-row">
-          <div class="field"><label for="f_precio">Precio de venta</label><input id="f_precio" type="number" min="0" step="100" value="${p.precio||''}"></div>
-          <div class="field"><label for="f_precio_compra">Precio de compra (obligatorio)</label><input id="f_precio_compra" type="number" min="0" step="100" required value="${p.precio_compra||''}"></div>
+          <div class="field"><label for="f_precio">Precio de venta</label><input id="f_precio" type="number" min="0" step="100" required value="${p.precio||''}"></div>
+          <div class="field"><label for="f_precio_compra">Precio de compra</label><input id="f_precio_compra" type="number" min="0" step="100" required value="${p.precio_compra||''}"></div>
         </div>
         <div class="gananciaPreview" id="gananciaPreview"></div>
         <div class="modal-actions">
@@ -1114,6 +1498,7 @@ function renderProductModal(){
     </div>
   `;
   document.body.appendChild(div);
+
   function updateGananciaPreview(){
     const venta = parseFloat(div.querySelector('#f_precio').value || '0');
     const compra = parseFloat(div.querySelector('#f_precio_compra').value || '0');
@@ -1126,18 +1511,26 @@ function renderProductModal(){
   div.querySelector('#f_precio_compra').addEventListener('input', updateGananciaPreview);
   div.addEventListener('click', (e)=>{ if(e.target.id === 'overlay'){ editingId = null; div.remove(); } });
   div.querySelector('#btnCancel').addEventListener('click', ()=>{ editingId = null; div.remove(); });
+
   const box = div.querySelector('#tallasBox');
   function drawTallas(focusLast){
     const nt = TALLA_REQUIRED_CATS.includes(cat);
     box.className = 'tallas' + (nt ? '' : ' notalla');
-    box.innerHTML = `<div class="thead">${nt ? '<span>Talla</span>' : ''}<span>Stock negocio</span><span>Stock bodega</span><span></span></div>`
-      + rows.map((r,i)=>`<div class="trow">${nt ? `<input class="t_talla" data-i="${i}" list="tallaList" placeholder="Ej: 24-25, M" value="${esc(r.talla)}">` : ''}<input class="t_neg" data-i="${i}" type="number" min="0" step="1" value="${esc(r.neg)}"><input class="t_bod" data-i="${i}" type="number" min="0" step="1" value="${esc(r.bod)}"><button type="button" class="tdel" data-td="${i}" title="Quitar" ${rows.length<=1?'disabled':''}>×</button></div>`).join('')
-      + (nt ? '<button type="button" class="btn btn-ghost btn-sm" id="tAdd">＋ Agregar talla</button>' : '');
+    box.innerHTML = `<div class="thead">${nt ? '<span>Talla</span>' : ''}<span>Llano.</span><span>Río E.</span><span>Casa</span><span></span></div>`
+      + rows.map((r,i)=>`<div class="trow">
+          ${nt ? `<input class="t_talla" data-i="${i}" list="tallaList" placeholder="Ej: M, 36" value="${esc(r.talla)}">` : ''}
+          <input class="t_ll" data-i="${i}" type="number" min="0" step="1" value="${esc(r.ll)}">
+          <input class="t_re" data-i="${i}" type="number" min="0" step="1" value="${esc(r.re)}">
+          <input class="t_ca" data-i="${i}" type="number" min="0" step="1" value="${esc(r.ca)}">
+          <button type="button" class="tdel" data-td="${i}" title="Quitar" ${rows.length<=1?'disabled':''}>×</button>
+        </div>`).join('')
+      + (nt ? '<button type="button" class="btn btn-ghost btn-xs" id="tAdd">＋ Agregar talla</button>' : '');
     box.querySelectorAll('.t_talla').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].talla = inp.value; }));
-    box.querySelectorAll('.t_neg').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].neg = inp.value; }));
-    box.querySelectorAll('.t_bod').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].bod = inp.value; }));
+    box.querySelectorAll('.t_ll').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].ll = inp.value; }));
+    box.querySelectorAll('.t_re').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].re = inp.value; }));
+    box.querySelectorAll('.t_ca').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].ca = inp.value; }));
     box.querySelectorAll('.tdel').forEach(b=>b.addEventListener('click', ()=>{ const r = rows.splice(Number(b.dataset.td), 1)[0]; if(r && r.id) removed.push(r.id); drawTallas(); }));
-    const add = box.querySelector('#tAdd'); if(add) add.addEventListener('click', ()=>{ rows.push({ id:null, talla:'', neg:'0', bod:'0' }); drawTallas(true); });
+    const add = box.querySelector('#tAdd'); if(add) add.addEventListener('click', ()=>{ rows.push({ id:null, talla:'', ll:'0', re:'0', ca:'0' }); drawTallas(true); });
     if(focusLast){ const all = box.querySelectorAll('.t_talla'); if(all.length) all[all.length-1].focus(); }
   }
   drawTallas();
@@ -1148,6 +1541,7 @@ function renderProductModal(){
     div.querySelector('#colorList').innerHTML = coloresFor(cat).map(c=>`<option value="${esc(c)}">`).join('');
     drawTallas();
   });
+
   const galDiv = div.querySelector('#galeriaList');
   function drawGaleria(){
     galDiv.innerHTML = galeria.length ? galeria.map((f,i)=>`<div class="galitem"><img src="${esc(f.preview)}"><input class="galname" data-gi="${i}" placeholder="Nombre (ej: capibara)" value="${esc(f.nombre)}"><button type="button" class="galdel" data-gd="${i}" title="Quitar foto">×</button></div>`).join('') : '<div class="galempty">Sin fotos todavía</div>';
@@ -1162,6 +1556,7 @@ function renderProductModal(){
     e.target.value = '';
     drawGaleria();
   });
+
   div.querySelector('#prodForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
     const btn = div.querySelector('#btnGuardar'); btn.disabled = true; btn.textContent = 'Guardando…';
@@ -1172,18 +1567,24 @@ function renderProductModal(){
     const precio = parseFloat(div.querySelector('#f_precio').value || '0');
     const precio_compra = parseFloat(div.querySelector('#f_precio_compra').value || '0');
     const conTalla = TALLA_REQUIRED_CATS.includes(categoria);
-    const lista = rows.map(r=>({ id:r.id, talla: conTalla ? String(r.talla||'').trim() : '', neg: Math.max(0, parseInt(r.neg||'0', 10) || 0), bod: Math.max(0, parseInt(r.bod||'0', 10) || 0), n0:r.n0, b0:r.b0 }));
+    const lista = rows.map(r=>({
+      id:r.id, talla: conTalla ? String(r.talla||'').trim() : '',
+      ll: Math.max(0, parseInt(r.ll||'0',10)||0),
+      re: Math.max(0, parseInt(r.re||'0',10)||0),
+      ca: Math.max(0, parseInt(r.ca||'0',10)||0),
+      ll0:r.ll0, re0:r.re0, ca0:r.ca0
+    }));
     const fail = (msg)=>{ showToast(msg); btn.disabled = false; btn.textContent = isNew?'Agregar':'Guardar'; };
 
     if(!nombre) return fail('Falta el nombre');
     if(!precio_compra || precio_compra<=0) return fail('El precio de compra es obligatorio');
     if(!color) return fail('El color es obligatorio');
     if(conTalla && lista.some(r=>!r.talla)) return fail('Escribe la talla en cada fila');
-    if(new Set(lista.map(r=>normTxt(r.talla))).size !== lista.length) return fail(conTalla ? 'Hay tallas repetidas' : 'Sin talla solo puede haber un registro');
+    if(new Set(lista.map(r=>normTxt(r.talla))).size !== lista.length) return fail('Hay tallas repetidas');
     const mios = new Set([...rows.filter(r=>r.id).map(r=>r.id), ...removed]);
     const targetKey = keyOf(categoria, nombre);
     const dup = products.find(x=>!mios.has(x.id) && groupKey(x) === targetKey && normTxt(x.color) === normTxt(color) && lista.some(r=>normTxt(r.talla) === normTxt(x.talla)));
-    if(dup) return fail('Ya existe esa combinación de color y talla para este producto');
+    if(dup) return fail('Ya existe esa combinación de color y talla');
     if(galeria.length === 0) return fail('Agrega al menos una foto');
 
     if(galeria.some(f=>f.file)) btn.textContent = 'Subiendo fotos…';
@@ -1196,40 +1597,41 @@ function renderProductModal(){
     const siblings = products.filter(x=>!mios.has(x.id) && groupKey(x) === targetKey);
     let finalFotos = fotos;
     if(targetKey !== originalKey){
-      // entra a un producto ya existente (o se renombro): se juntan las fotos de ambos
       const m = new Map(); fotos.forEach(f=>m.set(f.url, f)); galleryOf(siblings).forEach(f=>{ if(!m.has(f.url)) m.set(f.url, f); });
       finalFotos = Array.from(m.values());
     }
     finalFotos = sortFotos(finalFotos);
     const imagen_url = finalFotos[0].url;
-    const shared = { nombre, categoria, subtipo, color, imagen_url, fotos: finalFotos };
+    const shared = { nombre, categoria, subtipo: subtipo || null, color, imagen_url, fotos: finalFotos };
 
-    // 1) tallas nuevas (un solo insert: o entran todas o ninguna)
-    const nuevos = lista.filter(r=>!r.id).map(r=>({ ...shared, talla: r.talla || null, cantidad:r.neg, cantidad_bodega:r.bod, precio, precio_compra }));
+    const nuevos = lista.filter(r=>!r.id).map(r=>({
+      ...shared, talla: r.talla || null,
+      stock_llanogrande: r.ll, stock_riodeleste: r.re, stock_casa: r.ca,
+      precio, precio_compra
+    }));
     if(nuevos.length){
       const { error } = await supabase.from('products').insert(nuevos);
-      if(error){ btn.disabled = false; btn.textContent = isNew?'Agregar':'Guardar'; showToast('No se pudo agregar'); return; }
+      if(error){ return fail('No se pudo agregar: ' + error.message); }
     }
-    // 2) tallas existentes: el stock solo se envia si lo cambiaste (asi no pisa ventas hechas mientras editabas)
+
     let fallo = false, sinQuitar = false;
     const cambioPrecio = !isNew && (precio !== Number(p.precio||0) || precio_compra !== Number(p.precio_compra||0));
     for(const r of lista.filter(r=>r.id)){
       const upd = { ...shared, talla: r.talla || null };
-      if(r.neg !== r.n0) upd.cantidad = r.neg;
-      if(r.bod !== r.b0) upd.cantidad_bodega = r.bod;
+      if(r.ll !== r.ll0) upd.stock_llanogrande = r.ll;
+      if(r.re !== r.re0) upd.stock_riodeleste = r.re;
+      if(r.ca !== r.ca0) upd.stock_casa = r.ca;
       if(cambioPrecio){ upd.precio = precio; upd.precio_compra = precio_compra; }
       const { error } = await supabase.from('products').update(upd).eq('id', r.id);
       if(error) fallo = true;
     }
-    // 3) tallas quitadas: si ya tienen ventas no se pueden borrar, quedan en 0
     for(const id of removed){
       const { error } = await supabase.from('products').delete().eq('id', id);
       if(error){
-        const { error: e2 } = await supabase.from('products').update({ cantidad:0, cantidad_bodega:0 }).eq('id', id);
+        const { error: e2 } = await supabase.from('products').update({ stock_llanogrande:0, stock_riodeleste:0, stock_casa:0 }).eq('id', id);
         if(e2) fallo = true; else sinQuitar = true;
       }
     }
-    // mantener las mismas fotos en las demas variantes del producto (otros colores)
     const firma = JSON.stringify(finalFotos);
     for(const sb of siblings){
       if(JSON.stringify(sortFotos(fotosOf(sb))) !== firma || sb.imagen_url !== imagen_url){
@@ -1237,66 +1639,72 @@ function renderProductModal(){
         if(error) fallo = true;
       }
     }
-    showToast(fallo ? 'Se guardó solo una parte, revisa el inventario' : (sinQuitar ? 'Guardado. Una talla ya tiene ventas, quedó en 0 de stock' : (isNew ? 'Producto agregado' : 'Cambios guardados')));
+    showToast(fallo ? 'Se guardó solo una parte, revisa el inventario' : (sinQuitar ? 'Guardado. Una talla ya tenía ventas y quedó en 0' : (isNew ? 'Producto agregado' : 'Cambios guardados')));
     editingId = null; div.remove(); await loadProducts(); render();
   });
-  const primeraTalla = box.querySelector('.t_talla'); if(base && primeraTalla) primeraTalla.focus(); else div.querySelector('#f_nombre').focus();
 }
 
-/* ---- MODAL: MOVER STOCK ENTRE BODEGA Y NEGOCIO ---- */
+/* ---- MODAL: MOVER STOCK ENTRE 3 SEDES ---- */
 function renderMoveModal(id){
   const p = products.find(x=>x.id===id); if(!p) return;
+  const withStock = LOCS.filter(l=>stockAt(p, l.id) > 0);
+  if(!withStock.length){ showToast('No hay stock para mover'); return; }
+  const defOrig = withStock[0].id;
+  const defDest = LOCS.find(l=>l.id !== defOrig).id;
+
   const div = document.createElement('div');
   div.className = 'overlay'; div.id = 'overlay';
   div.innerHTML = `
     <div class="modal">
       <h2>Mover stock</h2>
-      <div class="sub">${esc(p.nombre)} · Negocio ${stockNeg(p)} · Bodega ${stockBod(p)}</div>
+      <div class="sub">${esc(p.nombre)}${variantLabel(p) ? ' · '+esc(variantLabel(p)) : ''}</div>
       <form id="moveForm">
-        <div class="field"><label for="mv_dir">Mover de</label>
-          <select id="mv_dir">
-            <option value="b2n">Bodega a negocio</option>
-            <option value="n2b">Negocio a bodega</option>
-          </select>
+        <div class="field-row">
+          <div class="field"><label for="mv_orig">Desde (origen)</label>
+            <select id="mv_orig">${LOCS.map(l=>`<option value="${l.id}" ${l.id===defOrig?'selected':''}>${esc(l.short)} (${stockAt(p,l.id)})</option>`).join('')}</select>
+          </div>
+          <div class="field"><label for="mv_dest">Hacia (destino)</label>
+            <select id="mv_dest">${LOCS.map(l=>`<option value="${l.id}" ${l.id===defDest?'selected':''}>${esc(l.short)} (${stockAt(p,l.id)})</option>`).join('')}</select>
+          </div>
         </div>
         <div class="field"><label for="mv_cant" id="mv_cant_label">Cantidad</label><input id="mv_cant" type="number" min="1" step="1" required value="1"></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="mvCancel">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="mvOk">Mover</button>
+          <button type="submit" class="btn btn-primary" id="mvOk">Mover unidades</button>
         </div>
       </form>
     </div>
   `;
   document.body.appendChild(div);
-  const dir = div.querySelector('#mv_dir'), cant = div.querySelector('#mv_cant');
-  function disponible(){ return dir.value === 'b2n' ? stockBod(p) : stockNeg(p); }
+  const orig = div.querySelector('#mv_orig'), dest = div.querySelector('#mv_dest'), cant = div.querySelector('#mv_cant');
   function syncMax(){
-    const max = disponible();
+    if(orig.value === dest.value){
+      const alt = LOCS.find(l=>l.id !== orig.value);
+      if(alt) dest.value = alt.id;
+    }
+    const max = stockAt(p, orig.value);
     cant.max = max;
-    div.querySelector('#mv_cant_label').textContent = `Cantidad (disponible: ${max})`;
+    div.querySelector('#mv_cant_label').textContent = `Cantidad (disponible en ${locMeta(orig.value).short}: ${max})`;
     if(Number(cant.value) > max) cant.value = max > 0 ? max : 1;
   }
   syncMax();
-  dir.addEventListener('change', syncMax);
+  orig.addEventListener('change', syncMax);
+  dest.addEventListener('change', ()=>{ if(dest.value === orig.value) syncMax(); });
   div.addEventListener('click', (e)=>{ if(e.target.id === 'overlay') div.remove(); });
   div.querySelector('#mvCancel').addEventListener('click', ()=>div.remove());
   div.querySelector('#moveForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
     const n = parseInt(cant.value || '0', 10);
-    const max = disponible();
-    if(!n || n < 1){ showToast('Indica una cantidad'); return; }
-    if(n > max){ showToast('No hay tanto stock en ese lugar'); return; }
+    if(orig.value === dest.value){ showToast('Elige sedes distintas'); return; }
+    if(!n || n < 1 || n > stockAt(p, orig.value)){ showToast('Cantidad inválida'); return; }
     const btn = div.querySelector('#mvOk'); btn.disabled = true;
-    const neg = stockNeg(p), bod = stockBod(p);
-    const nuevo = dir.value === 'b2n' ? { cantidad: neg + n, cantidad_bodega: bod - n } : { cantidad: neg - n, cantidad_bodega: bod + n };
-    // solo aplica si el stock no cambió mientras tanto (ej: una venta en curso)
-    const { data, error } = await supabase.from('products').update(nuevo).eq('id', p.id).eq('cantidad', p.cantidad).eq('cantidad_bodega', bod).select('id');
-    if(error){ showToast('No se pudo mover el stock'); btn.disabled = false; return; }
-    if(!data || !data.length){ showToast('El stock cambió, intenta de nuevo'); div.remove(); await loadProducts(); render(); return; }
-    showToast('Stock movido');
+    const { error } = await supabase.rpc('mover_stock', {
+      p_producto_id: p.id, p_origen: orig.value, p_destino: dest.value, p_cantidad: n
+    });
+    if(error){ showToast('Error: ' + error.message); btn.disabled = false; return; }
+    showToast(`Movidas ${n} ud(s) de ${locMeta(orig.value).short} a ${locMeta(dest.value).short}`);
     div.remove(); await loadProducts(); render();
   });
-  cant.focus();
 }
 
 /* ---- MODAL: VER FOTOS ---- */
@@ -1308,7 +1716,7 @@ function renderGalleryModal(id){
   div.innerHTML = `
     <div class="modal" style="max-width:560px;">
       <h2>${esc(p.nombre)}</h2>
-      <div class="sub">${fotos.length} foto(s), ordenadas por nombre</div>
+      <div class="sub">${fotos.length} foto(s)</div>
       <div class="galgrid">${fotos.map(f=>`<a class="galfig" href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" loading="lazy"><span>${esc(f.nombre||'Sin nombre')}</span></a>`).join('')}</div>
       <div class="modal-actions"><button type="button" class="btn btn-ghost" id="galClose">Cerrar</button></div>
     </div>
@@ -1321,16 +1729,17 @@ function renderGalleryModal(id){
 /* ---- MODAL: EDITAR VENTA ---- */
 function renderVentaModal(id){
   const v = ventas.find(x=>String(x.id)===String(id)); if(!v) return;
-  const items = (v.venta_items||[]).map(i=>({ producto_id:i.producto_id, nombre:i.nombre_producto||'Producto', cantidad:Number(i.cantidad||0), precio:Number(i.precio_unitario||0) }));
+  const items = (v.venta_items||[]).map(i=>({ producto_id:i.producto_id, nombre:i.nombre_producto||'Producto', variante:i.variante_label||'', cantidad:Number(i.cantidad||0), precio:Number(i.precio_unitario||0) }));
   const metodos = ['efectivo','transferencia','datafono','credito'];
   if(v.metodo_pago && !metodos.includes(v.metodo_pago)) metodos.push(v.metodo_pago);
   const etiqueta = m => ({efectivo:'Efectivo', transferencia:'Transferencia', datafono:'Datáfono', credito:'Crédito', apartado:'Apartado', otro:'Otro'}[m] || m);
+  const sede = locMeta(v.ubicacion);
   const div = document.createElement('div');
   div.className = 'overlay'; div.id = 'overlay';
   div.innerHTML = `
     <div class="modal">
       <h2>Editar venta</h2>
-      <div class="sub">${new Date(v.created_at).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})}${profilesMap[v.vendedor_id] ? ' · '+esc(profilesMap[v.vendedor_id].nombre||'') : ''}</div>
+      <div class="sub">${esc(sede.label)} · ${new Date(v.created_at).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})}${profilesMap[v.vendedor_id] ? ' · '+esc(profilesMap[v.vendedor_id].nombre||'') : ''}</div>
       <form id="ventaForm">
         <div class="field"><label for="ev_metodo">Método de pago</label>
           <select id="ev_metodo">${metodos.map(m=>`<option value="${esc(m)}" ${m===v.metodo_pago?'selected':''}>${esc(etiqueta(m))}</option>`).join('')}</select>
@@ -1338,13 +1747,13 @@ function renderVentaModal(id){
         <div class="field"><label for="ev_notas">Notas (opcional)</label><input id="ev_notas" value="${esc(v.notas||'')}"></div>
         ${items.map((it,i)=>`
         <div class="vitem">
-          <div class="vname">${esc(it.nombre)}</div>
+          <div class="vname">${esc(it.nombre)}${it.variante ? ' · '+esc(it.variante) : ''}</div>
           <div class="field-row">
             <div class="field" style="margin:0;"><label>Cantidad</label><input class="ev_q" data-i="${i}" type="number" min="0" step="1" value="${it.cantidad}"></div>
             <div class="field" style="margin:0;"><label>Precio unitario</label><input class="ev_p" data-i="${i}" type="number" min="0" step="100" value="${it.precio}"></div>
           </div>
         </div>`).join('')}
-        <div class="hint">Cantidad 0 quita el producto de la venta. Si dejas todo en 0 se elimina la venta. El stock del negocio se ajusta solo.</div>
+        <div class="hint">El stock de <b>${esc(sede.short)}</b> se ajusta automáticamente.</div>
         <div class="vtotalrow"><span>Total</span><b id="ev_total"></b></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="evCancel">Cancelar</button>
@@ -1363,12 +1772,12 @@ function renderVentaModal(id){
   div.querySelector('#evCancel').addEventListener('click', ()=>div.remove());
   const delBox = div.querySelector('#evDel');
   function pedirEliminar(){
-    delBox.innerHTML = `<div class="hint" style="color:var(--danger); margin:0 0 10px;">¿Eliminar esta venta del todo? Las unidades vuelven al stock del negocio y no se puede deshacer.${v.metodo_pago === 'apartado' ? ' Viene de un apartado: el apartado seguirá como completado.' : ''}</div><div class="modal-actions" style="margin-top:0;"><button type="button" class="btn btn-ghost" id="evDelNo">No, volver</button><button type="button" class="btn btn-danger" id="evDelYes">Sí, eliminar venta</button></div>`;
+    delBox.innerHTML = `<div class="hint" style="color:var(--danger); margin:0 0 10px;">¿Eliminar esta venta? Las unidades volverán a <b>${esc(sede.short)}</b>.</div><div class="modal-actions" style="margin-top:0;"><button type="button" class="btn btn-ghost" id="evDelNo">No, volver</button><button type="button" class="btn btn-danger" id="evDelYes">Sí, eliminar</button></div>`;
     delBox.querySelector('#evDelNo').addEventListener('click', ()=>{ delBox.innerHTML = '<button type="button" class="icon-btn danger" id="evDelBtn">Eliminar venta</button>'; delBox.querySelector('#evDelBtn').addEventListener('click', pedirEliminar); });
     delBox.querySelector('#evDelYes').addEventListener('click', async (ev)=>{
       ev.target.disabled = true;
       const { error } = await supabase.rpc('eliminar_venta', { p_venta_id: v.id });
-      if(error){ showToast('No se pudo eliminar la venta: ' + error.message); ev.target.disabled = false; return; }
+      if(error){ showToast('Error: ' + error.message); ev.target.disabled = false; return; }
       showToast('Venta eliminada');
       div.remove(); await refreshAfterSale(); render();
     });
@@ -1381,7 +1790,7 @@ function renderVentaModal(id){
     const btn = div.querySelector('#evOk'); btn.disabled = true;
     const notas = div.querySelector('#ev_notas').value.trim();
     const { error } = await supabase.rpc('editar_venta', { p_venta_id: v.id, p_items: nuevos, p_metodo_pago: div.querySelector('#ev_metodo').value, p_notas: notas || null });
-    if(error){ showToast('No se pudo editar la venta: ' + error.message); btn.disabled = false; return; }
+    if(error){ showToast('Error: ' + error.message); btn.disabled = false; return; }
     showToast('Venta actualizada');
     div.remove(); await refreshAfterSale(); render();
   });
@@ -1395,16 +1804,17 @@ function renderApModal(){
     div.innerHTML = `
       <div class="modal">
         <h2>Nuevo apartado</h2>
-        <div class="sub">Registra un producto que una clienta va a pagar poco a poco</div>
+        <div class="sub">Registra un producto que se va a pagar poco a poco</div>
         <form id="apForm">
-          <div class="field"><label for="ap_cliente">Nombre de la clienta</label><input id="ap_cliente" required></div>
-          <div class="field"><label for="ap_tel">Teléfono (opcional)</label><input id="ap_tel"></div>
-          <div class="field"><label for="ap_producto">Producto</label>
-            <select id="ap_producto">${products.filter(p=>Number(p.cantidad||0)>0).map(p=>`<option value="${p.id}" data-precio="${p.precio||0}">${esc(p.nombre)} (${p.cantidad} disp.)</option>`).join('')}</select>
+          <div class="field"><label for="ap_ubic">Sede del inventario</label>
+            <select id="ap_ubic">${LOCS.map(l=>`<option value="${l.id}" ${l.id===activeSede?'selected':''}>${esc(l.label)}</option>`).join('')}</select>
           </div>
+          <div class="field"><label for="ap_cliente">Nombre del cliente</label><input id="ap_cliente" required></div>
+          <div class="field"><label for="ap_tel">Teléfono (opcional)</label><input id="ap_tel"></div>
+          <div class="field"><label for="ap_producto">Producto</label><select id="ap_producto"></select></div>
           <div class="field-row">
             <div class="field"><label for="ap_cantidad">Cantidad</label><input id="ap_cantidad" type="number" min="1" value="1"></div>
-            <div class="field"><label for="ap_total">Precio total acordado</label><input id="ap_total" type="number" min="0" step="100"></div>
+            <div class="field"><label for="ap_total">Precio total acordado</label><input id="ap_total" type="number" min="0" step="100" required></div>
           </div>
           <div class="modal-actions">
             <button type="button" class="btn btn-ghost" id="btnCancelAp">Cancelar</button>
@@ -1414,31 +1824,41 @@ function renderApModal(){
       </div>
     `;
     document.body.appendChild(div);
+    const ubicSel = div.querySelector('#ap_ubic'), prodSel = div.querySelector('#ap_producto');
+    function fillProds(){
+      const u = ubicSel.value;
+      const avail = products.filter(p=>stockAt(p, u) > 0);
+      prodSel.innerHTML = avail.length
+        ? avail.map(p=>`<option value="${p.id}" data-precio="${p.precio||0}" data-label="${esc(p.nombre + (variantLabel(p)?' ('+variantLabel(p)+')':''))}">${esc(p.nombre)}${variantLabel(p)?' · '+esc(variantLabel(p)):''} (${stockAt(p,u)} disp.)</option>`).join('')
+        : '<option value="">Sin stock en esta sede</option>';
+      syncPrecio();
+    }
     function syncPrecio(){
-      const sel = div.querySelector('#ap_producto');
-      const opt = sel.options[sel.selectedIndex];
+      const opt = prodSel.options[prodSel.selectedIndex];
       const precio = opt ? Number(opt.dataset.precio||0) : 0;
       const cant = Number(div.querySelector('#ap_cantidad').value||1);
-      div.querySelector('#ap_total').value = precio*cant;
+      div.querySelector('#ap_total').value = precio * cant;
     }
-    syncPrecio();
-    div.querySelector('#ap_producto').addEventListener('change', syncPrecio);
+    fillProds();
+    ubicSel.addEventListener('change', fillProds);
+    prodSel.addEventListener('change', syncPrecio);
     div.querySelector('#ap_cantidad').addEventListener('input', syncPrecio);
     div.addEventListener('click', (e)=>{ if(e.target.id==='overlay'){ apModal=null; div.remove(); } });
     div.querySelector('#btnCancelAp').addEventListener('click', ()=>{ apModal=null; div.remove(); });
     div.querySelector('#apForm').addEventListener('submit', async (e)=>{
       e.preventDefault();
-      const sel = div.querySelector('#ap_producto');
-      const producto_id = sel.value;
-      const nombre_producto = sel.options[sel.selectedIndex].text.replace(/\s*\(\d+ disp\.\)$/, '');
+      const opt = prodSel.options[prodSel.selectedIndex];
+      if(!prodSel.value){ showToast('Selecciona un producto con stock'); return; }
       const payload = {
         cliente_nombre: div.querySelector('#ap_cliente').value.trim(),
         cliente_telefono: div.querySelector('#ap_tel').value.trim() || null,
-        producto_id, nombre_producto,
+        producto_id: prodSel.value,
+        nombre_producto: opt.dataset.label || opt.text,
+        ubicacion: ubicSel.value,
         cantidad: Math.max(1, parseInt(div.querySelector('#ap_cantidad').value||'1',10)),
         precio_total: parseFloat(div.querySelector('#ap_total').value||'0')
       };
-      if(!payload.cliente_nombre || !producto_id){ return; }
+      if(!payload.cliente_nombre) return;
       const ok = await crearApartado(payload);
       apModal = null; div.remove(); if(ok) render();
     });
@@ -1518,45 +1938,38 @@ function renderGastoModal(){
 }
 
 /* ---------------- LISTENERS ---------------- */
-function attachListeners(){
-  const btnTheme = document.getElementById('btnTheme'); if(btnTheme) btnTheme.addEventListener('click', toggleTheme);
-  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>{ view = t.dataset.view; render(); }));
-  const btnLogout = document.getElementById('btnLogout'); if(btnLogout) btnLogout.addEventListener('click', handleLogout);
+function attachCartListeners(root){
+  root.querySelectorAll('[data-cartinc]').forEach(btn=>btn.addEventListener('click', ()=>changeCartQty(btn.dataset.cartinc, 1)));
+  root.querySelectorAll('[data-cartdec]').forEach(btn=>btn.addEventListener('click', ()=>changeCartQty(btn.dataset.cartdec, -1)));
+  root.querySelectorAll('[data-cartdel]').forEach(btn=>btn.addEventListener('click', ()=>removeFromCart(btn.dataset.cartdel)));
+  root.querySelectorAll('[data-pay]').forEach(btn=>btn.addEventListener('click', ()=>{ metodoPago = btn.dataset.pay; render(); }));
+  root.querySelectorAll('.venta-notas-inp').forEach(inp=>inp.addEventListener('input', (e)=>{ ventaNotas = e.target.value; }));
+  root.querySelectorAll('.btn-confirm-sale').forEach(btn=>btn.addEventListener('click', confirmSale));
+}
 
-  // vender
-  document.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click', ()=>{ const p = products.find(x=>x.id===btn.dataset.add); if(p) addToCart(p); }));
-  document.querySelectorAll('[data-cartinc]').forEach(btn=>btn.addEventListener('click', ()=>changeCartQty(btn.dataset.cartinc, 1)));
-  document.querySelectorAll('[data-cartdec]').forEach(btn=>btn.addEventListener('click', ()=>changeCartQty(btn.dataset.cartdec, -1)));
-  document.querySelectorAll('[data-cartdel]').forEach(btn=>btn.addEventListener('click', ()=>removeFromCart(btn.dataset.cartdel)));
-  const ventaSearchInput = document.getElementById('ventaSearchInput'); if(ventaSearchInput) ventaSearchInput.addEventListener('input', (e)=>{ ventaSearch = e.target.value; render(); });
-  const selVentaTalla = document.getElementById('selVentaTalla'); if(selVentaTalla) selVentaTalla.addEventListener('change', (e)=>{ ventaTalla = e.target.value; render(); });
-  const selVentaColor = document.getElementById('selVentaColor'); if(selVentaColor) selVentaColor.addEventListener('change', (e)=>{ ventaColor = e.target.value; render(); });
-  const selMetodo = document.getElementById('selMetodo'); if(selMetodo) selMetodo.addEventListener('change', (e)=>{ metodoPago = e.target.value; });
-  const btnConfirmarVenta = document.getElementById('btnConfirmarVenta'); if(btnConfirmarVenta) btnConfirmarVenta.addEventListener('click', confirmSale);
+function attachPosCardListeners(container){
+  container.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click', ()=>{
+    const p = products.find(x=>x.id===btn.dataset.add); if(p) addToCart(p);
+  }));
+  container.querySelectorAll('[data-pos-variant]').forEach(btn=>btn.addEventListener('click', ()=>{
+    const v = products.find(x=>x.id===btn.dataset.posVariant); if(!v) return;
+    selPosVariant[groupKey(v)] = v.id;
+    refreshPosList();
+  }));
+  container.querySelectorAll('[data-gallery]').forEach(el=>el.addEventListener('click', ()=>renderGalleryModal(el.dataset.gallery)));
+}
 
-  // chips (shared: inventario + vender)
-  document.querySelectorAll('.chip[data-cat]').forEach(chip=>{
-    chip.addEventListener('click', ()=>{
-      if(chip.dataset.group === 'ventaCat') { ventaCat = chip.dataset.cat; ventaTalla = 'Todas'; ventaColor = 'Todos'; }
-      else { activeCat = chip.dataset.cat; subtipoFilter = 'Todos'; colorFilter = 'Todos'; tallaFilter = 'Todas'; }
-      render();
-    });
-  });
-  const chipLow = document.getElementById('chipLow'); if(chipLow) chipLow.addEventListener('click', ()=>{ onlyLowStock = !onlyLowStock; render(); });
+function refreshPosList(){
+  const c = document.getElementById('posCardsContainer');
+  if(!c) return;
+  c.innerHTML = renderPosCardsHTML();
+  attachPosCardListeners(c);
+}
 
-  // inventario
-  const btnNuevo = document.getElementById('btnNuevo'); if(btnNuevo) btnNuevo.addEventListener('click', ()=>{ editingId = 'new'; renderProductModal(); });
-  const btnExport = document.getElementById('btnExport'); if(btnExport) btnExport.addEventListener('click', exportCSV);
-  const search = document.getElementById('search'); if(search) search.addEventListener('input', (e)=>{ searchTerm = e.target.value; render(); });
-  const selTalla = document.getElementById('selTalla'); if(selTalla) selTalla.addEventListener('change', (e)=>{ tallaFilter = e.target.value; render(); });
-  const selSubtipo = document.getElementById('selSubtipo'); if(selSubtipo) selSubtipo.addEventListener('change', (e)=>{ subtipoFilter = e.target.value; render(); });
-  const selColor = document.getElementById('selColor'); if(selColor) selColor.addEventListener('change', (e)=>{ colorFilter = e.target.value; render(); });
-  const selUbic = document.getElementById('selUbic'); if(selUbic) selUbic.addEventListener('change', (e)=>{ locFilter = e.target.value; render(); });
-  const selSort = document.getElementById('selSort'); if(selSort) selSort.addEventListener('change', (e)=>{ sortBy = e.target.value; render(); });
-  document.querySelectorAll('[data-step]').forEach(btn=>{
+function attachInvListListeners(container){
+  container.querySelectorAll('[data-step]').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
-      const id = btn.dataset.id, delta = parseInt(btn.dataset.step, 10);
-      const campo = btn.dataset.loc === 'cantidad_bodega' ? 'cantidad_bodega' : 'cantidad';
+      const id = btn.dataset.id, delta = parseInt(btn.dataset.step, 10), campo = btn.dataset.loc;
       const p = products.find(x=>x.id===id); if(!p) return;
       const actual = Number(p[campo]||0);
       const nuevaCantidad = Math.max(0, actual + delta);
@@ -1566,44 +1979,99 @@ function attachListeners(){
       await loadProducts(); render();
     });
   });
-  document.querySelectorAll('[data-variant]').forEach(btn=>btn.addEventListener('click', ()=>{
+  container.querySelectorAll('[data-variant]').forEach(btn=>btn.addEventListener('click', ()=>{
     const v = products.find(x=>x.id===btn.dataset.variant); if(!v) return;
-    selVariant[groupKey(v)] = v.id; render();
+    selVariant[groupKey(v)] = v.id;
+    refreshInvList();
   }));
-  document.querySelectorAll('[data-newsize]').forEach(btn=>btn.addEventListener('click', ()=>{
+  container.querySelectorAll('[data-newsize]').forEach(btn=>btn.addEventListener('click', ()=>{
     const v = products.find(x=>x.id===btn.dataset.newsize); if(!v) return;
-    prefill = { nombre:v.nombre, categoria:v.categoria, subtipo:v.subtipo||'', talla:'', color:v.color||'', cantidad:0, cantidad_bodega:0, precio:v.precio||'', precio_compra:v.precio_compra||'', imagen_url:v.imagen_url||'' };
+    prefill = { nombre:v.nombre, categoria:v.categoria, subtipo:v.subtipo||'', talla:'', color:v.color||'', stock_llanogrande:0, stock_riodeleste:0, stock_casa:0, precio:v.precio||'', precio_compra:v.precio_compra||'', imagen_url:v.imagen_url||'' };
     editingId = 'new'; renderProductModal();
   }));
-  document.querySelectorAll('[data-gallery]').forEach(el=>el.addEventListener('click', ()=>renderGalleryModal(el.dataset.gallery)));
-  const selVendedorVenta = document.getElementById('selVendedorVenta'); if(selVendedorVenta) selVendedorVenta.addEventListener('change', (e)=>{ ventaVendedorFilter = e.target.value; ventasShown = 8; render(); });
-  document.querySelectorAll('[data-edit-venta]').forEach(btn=>btn.addEventListener('click', ()=>renderVentaModal(btn.dataset.editVenta)));
-  const btnMasVentas = document.getElementById('btnMasVentas'); if(btnMasVentas) btnMasVentas.addEventListener('click', ()=>{ ventasShown += 20; render(); });
-  document.querySelectorAll('[data-move]').forEach(btn=>btn.addEventListener('click', ()=>{ renderMoveModal(btn.dataset.move); }));
-  document.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click', ()=>{ editingId = btn.dataset.edit; renderProductModal(); }));
-  document.querySelectorAll('[data-del]').forEach(btn=>btn.addEventListener('click', ()=>{ confirmingDeleteId = btn.dataset.del; render(); }));
-  document.querySelectorAll('[data-cancel-del]').forEach(btn=>btn.addEventListener('click', ()=>{ confirmingDeleteId = null; render(); }));
-  document.querySelectorAll('[data-confirm-del]').forEach(btn=>{
+  container.querySelectorAll('[data-gallery]').forEach(el=>el.addEventListener('click', ()=>renderGalleryModal(el.dataset.gallery)));
+  container.querySelectorAll('[data-move]').forEach(btn=>btn.addEventListener('click', ()=>renderMoveModal(btn.dataset.move)));
+  container.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click', ()=>{ editingId = btn.dataset.edit; renderProductModal(); }));
+  container.querySelectorAll('[data-del]').forEach(btn=>btn.addEventListener('click', ()=>{ confirmingDeleteId = btn.dataset.del; refreshInvList(); }));
+  container.querySelectorAll('[data-cancel-del]').forEach(btn=>btn.addEventListener('click', ()=>{ confirmingDeleteId = null; refreshInvList(); }));
+  container.querySelectorAll('[data-confirm-del]').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
       const id = btn.dataset.confirmDel;
       const { error } = await supabase.from('products').delete().eq('id', id);
       confirmingDeleteId = null;
-      if(error){ const fk = error.code === '23503' || /foreign key/i.test(error.message||''); showToast(fk ? 'No se puede eliminar: ya tiene ventas o apartados. Déjalo en 0 de stock.' : 'No se pudo eliminar'); render(); return; }
+      if(error){
+        const fk = error.code === '23503' || /foreign key/i.test(error.message||'');
+        showToast(fk ? 'Ya tiene ventas o apartados. Déjalo en 0 de stock.' : 'No se pudo eliminar');
+        refreshInvList(); return;
+      }
       showToast('Producto eliminado'); await loadProducts(); render();
     });
   });
+}
 
-  // apartados
+function refreshInvList(){
+  const c = document.getElementById('invListContainer');
+  if(!c) return;
+  c.innerHTML = renderInvListHTML();
+  attachInvListListeners(c);
+}
+
+function attachListeners(){
+  const btnTheme = document.getElementById('btnTheme'); if(btnTheme) btnTheme.addEventListener('click', toggleTheme);
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>{ view = t.dataset.view; mobileCartOpen = false; render(); }));
+  const btnLogout = document.getElementById('btnLogout'); if(btnLogout) btnLogout.addEventListener('click', handleLogout);
+
+  // Vender
+  document.querySelectorAll('[data-set-sede]').forEach(btn=>btn.addEventListener('click', ()=>setActiveSede(btn.dataset.setSede)));
+  const ventaSearchInput = document.getElementById('ventaSearchInput');
+  if(ventaSearchInput) ventaSearchInput.addEventListener('input', (e)=>{ ventaSearch = e.target.value; refreshPosList(); });
+  const selVentaTalla = document.getElementById('selVentaTalla'); if(selVentaTalla) selVentaTalla.addEventListener('change', (e)=>{ ventaTalla = e.target.value; render(); });
+  const selVentaColor = document.getElementById('selVentaColor'); if(selVentaColor) selVentaColor.addEventListener('change', (e)=>{ ventaColor = e.target.value; render(); });
+  const chipVentaAvail = document.getElementById('chipVentaAvail'); if(chipVentaAvail) chipVentaAvail.addEventListener('click', ()=>{ ventaOnlyAvail = !ventaOnlyAvail; render(); });
+  const posContainer = document.getElementById('posCardsContainer'); if(posContainer) attachPosCardListeners(posContainer);
+  const desktopCart = document.querySelector('.desktop-cart'); if(desktopCart) attachCartListeners(desktopCart);
+  const btnOpenMobileCart = document.getElementById('btnOpenMobileCart');
+  if(btnOpenMobileCart) btnOpenMobileCart.addEventListener('click', ()=>{ mobileCartOpen = true; renderMobileCartModal(); });
+  const selSedeVenta = document.getElementById('selSedeVenta'); if(selSedeVenta) selSedeVenta.addEventListener('change', (e)=>{ ventaSedeFilter = e.target.value; ventasShown = 8; render(); });
+  const selVendedorVenta = document.getElementById('selVendedorVenta'); if(selVendedorVenta) selVendedorVenta.addEventListener('change', (e)=>{ ventaVendedorFilter = e.target.value; ventasShown = 8; render(); });
+  document.querySelectorAll('[data-edit-venta]').forEach(btn=>btn.addEventListener('click', ()=>renderVentaModal(btn.dataset.editVenta)));
+  const btnMasVentas = document.getElementById('btnMasVentas'); if(btnMasVentas) btnMasVentas.addEventListener('click', ()=>{ ventasShown += 20; render(); });
+
+  // Category chips (shared)
+  document.querySelectorAll('.chip[data-cat]').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      if(chip.dataset.group === 'ventaCat'){ ventaCat = chip.dataset.cat; ventaTalla = 'Todas'; ventaColor = 'Todos'; }
+      else { activeCat = chip.dataset.cat; subtipoFilter = 'Todos'; colorFilter = 'Todos'; tallaFilter = 'Todas'; }
+      render();
+    });
+  });
+
+  // Inventario
+  document.querySelectorAll('[data-loc-filter]').forEach(btn=>btn.addEventListener('click', ()=>{ locFilter = btn.dataset.locFilter; render(); }));
+  const chipLow = document.getElementById('chipLow'); if(chipLow) chipLow.addEventListener('click', ()=>{ onlyLowStock = !onlyLowStock; render(); });
+  const btnViewCards = document.getElementById('btnViewCards'); if(btnViewCards) btnViewCards.addEventListener('click', ()=>{ invView = 'cards'; localStorage.setItem('evas_inv_view','cards'); render(); });
+  const btnViewTable = document.getElementById('btnViewTable'); if(btnViewTable) btnViewTable.addEventListener('click', ()=>{ invView = 'table'; localStorage.setItem('evas_inv_view','table'); render(); });
+  const btnNuevo = document.getElementById('btnNuevo'); if(btnNuevo) btnNuevo.addEventListener('click', ()=>{ editingId = 'new'; renderProductModal(); });
+  const btnExport = document.getElementById('btnExport'); if(btnExport) btnExport.addEventListener('click', exportCSV);
+  const search = document.getElementById('search');
+  if(search) search.addEventListener('input', (e)=>{ searchTerm = e.target.value; refreshInvList(); });
+  const selTalla = document.getElementById('selTalla'); if(selTalla) selTalla.addEventListener('change', (e)=>{ tallaFilter = e.target.value; render(); });
+  const selSubtipo = document.getElementById('selSubtipo'); if(selSubtipo) selSubtipo.addEventListener('change', (e)=>{ subtipoFilter = e.target.value; render(); });
+  const selColor = document.getElementById('selColor'); if(selColor) selColor.addEventListener('change', (e)=>{ colorFilter = e.target.value; render(); });
+  const selSort = document.getElementById('selSort'); if(selSort) selSort.addEventListener('change', (e)=>{ sortBy = e.target.value; render(); });
+  const invContainer = document.getElementById('invListContainer'); if(invContainer) attachInvListListeners(invContainer);
+
+  // Apartados
   const btnNuevoApartado = document.getElementById('btnNuevoApartado'); if(btnNuevoApartado) btnNuevoApartado.addEventListener('click', ()=>{ apModal = {type:'nuevo'}; render(); });
   document.querySelectorAll('[data-abono]').forEach(btn=>btn.addEventListener('click', ()=>{ apModal = {type:'abono', id:btn.dataset.abono}; render(); }));
   document.querySelectorAll('[data-cancelar-ap]').forEach(btn=>btn.addEventListener('click', ()=>cancelarApartado(btn.dataset.cancelarAp)));
   document.querySelectorAll('[data-completar-ap]').forEach(btn=>btn.addEventListener('click', ()=>{ const ap = apartados.find(a=>a.id===btn.dataset.completarAp); if(ap) completarApartado(ap); }));
 
-  // gastos
+  // Gastos
   const btnNuevoGasto = document.getElementById('btnNuevoGasto'); if(btnNuevoGasto) btnNuevoGasto.addEventListener('click', ()=>{ gastoModal = true; render(); });
   document.querySelectorAll('[data-del-gasto]').forEach(btn=>btn.addEventListener('click', ()=>eliminarGasto(btn.dataset.delGasto)));
 
-  // ganancias
+  // Ganancias
   document.querySelectorAll('[data-periodo]').forEach(btn=>btn.addEventListener('click', ()=>{ gananciasPeriodo = btn.dataset.periodo; render(); }));
 }
 
