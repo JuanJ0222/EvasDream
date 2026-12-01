@@ -68,6 +68,8 @@
     background:var(--card); font-family:'Poppins'; font-size:14px; color:var(--ink);
   }
   .field input:focus, .field select:focus{border-color:var(--primary); outline:none;}
+  .checkline{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:500; color:var(--ink); cursor:pointer; user-select:none; margin:8px 0;}
+  .checkline input{width:16px; height:16px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;}
   .btn{border:none; cursor:pointer; font-family:'Poppins',sans-serif; font-weight:600; border-radius:999px; padding:10px 18px; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition: transform .12s ease, opacity .12s ease, background .15s ease;}
   .btn:active{transform:scale(.97);}
   .btn:disabled{opacity:.45; cursor:default; transform:none;}
@@ -125,9 +127,12 @@
   /* TOOLS & CHIPS */
   .toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;}
   .searchwrap{position:relative; flex:1; min-width:200px;}
-  .searchwrap input{width:100%; padding:9px 14px 9px 36px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13.5px; color:var(--ink);}
+  .searchwrap input{width:100%; padding:9px 34px 9px 36px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13.5px; color:var(--ink);}
   .searchwrap input:focus{border-color:var(--primary); outline:none;}
   .searchwrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.5; pointer-events:none;}
+  .search-clear{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:none; background:var(--bg-alt); color:var(--ink-soft); font-size:15px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0;}
+  .search-clear:hover{background:var(--line); color:var(--ink);}
+  .search-clear.hidden{display:none;}
   select.toolsel{padding:9px 13px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:12.5px; color:var(--ink); cursor:pointer;}
   .chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; align-items:center;}
   .chip{font-family:'Poppins'; font-size:12.5px; font-weight:600; cursor:pointer; padding:6px 13px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft); display:inline-flex; align-items:center; gap:6px; user-select:none;}
@@ -137,13 +142,14 @@
   .chip.warnchip.active{background:var(--warn); color:#fff;}
   .chip.okchip{border-color:var(--ok); color:var(--ok);}
   .chip.okchip.active{background:var(--ok); color:#fff;}
+  .chip.clearchip{border-style:dashed; color:var(--danger); border-color:rgba(181,85,95,.5);}
   .view-toggle{display:inline-flex; background:var(--bg-alt); border:1.5px solid var(--line-strong); border-radius:999px; padding:2px;}
   .view-toggle button{border:none; background:none; padding:5px 12px; border-radius:999px; font-family:'Poppins'; font-size:12px; font-weight:600; color:var(--ink-soft); cursor:pointer;}
   .view-toggle button.active{background:var(--ink); color:var(--bg);}
 
   /* POS LAYOUT */
   .pos-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:18px; align-items:start;}
-  .pos-cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px;}
+  .pos-cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(245px, 1fr)); gap:12px;}
   .pos-card{
     background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:12px;
     box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; transition:border-color .15s ease;
@@ -156,7 +162,8 @@
   .pos-head{flex:1; min-width:0;}
   .pos-head h4{margin:0; font-family:'Fraunces', serif; font-size:15.5px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .pos-head .sub{font-size:11.5px; color:var(--ink-soft); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .pos-head .price{font-family:'JetBrains Mono'; font-size:14.5px; font-weight:700; color:var(--primary-dark); margin-top:2px;}
+  .pos-head .price{font-family:'JetBrains Mono'; font-size:14.5px; font-weight:700; color:var(--primary-dark); margin-top:2px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .price-var-tag{font-family:'Poppins'; font-size:10px; font-weight:600; color:var(--ink-soft); background:var(--bg-alt); padding:1px 6px; border-radius:999px; border:1px solid var(--line);}
   .chiprow{display:flex; align-items:center; gap:5px; flex-wrap:wrap;}
   .chiplbl{font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-faint); min-width:34px;}
   .sizechip{font-family:'JetBrains Mono'; font-size:11px; font-weight:600; padding:3px 8px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--bg-alt); color:var(--ink); cursor:pointer;}
@@ -174,12 +181,17 @@
   .cartpanel h3{margin:0; font-size:18px;}
   .cart-sede-tag{font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--bg-alt); border:1px solid var(--line-strong); color:var(--ink-soft); display:inline-flex; align-items:center; gap:5px;}
   .cart-sede-tag .sdot{width:7px; height:7px; border-radius:50%;}
-  .cart-item{display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px dashed var(--line);}
+  .cart-item{display:flex; flex-direction:column; gap:6px; padding:10px 0; border-bottom:1px dashed var(--line);}
+  .cart-item-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .cart-item-bot{display:flex; align-items:center; justify-content:space-between; gap:8px;}
   .cart-item .cinfo{flex:1; min-width:0;}
   .cart-item .cname{font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .cart-item .cmeta{font-size:11px; color:var(--ink-soft);}
-  .cart-item .csub{font-family:'JetBrains Mono'; font-size:12.5px; font-weight:600; white-space:nowrap;}
+  .cart-item .csub{font-family:'JetBrains Mono'; font-size:13px; font-weight:700; white-space:nowrap;}
   .cart-item .cx{background:none; border:none; color:var(--danger); cursor:pointer; font-size:18px; padding:0 4px; line-height:1;}
+  .cart-price-wrap{display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--ink-soft);}
+  .cart-price-inp{width:84px; padding:4px 7px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--bg-alt); font-family:'JetBrains Mono'; font-size:12px; font-weight:600; color:var(--ink);}
+  .cart-price-inp:focus{border-color:var(--primary); outline:none; background:var(--card);}
   .cart-empty{text-align:center; color:var(--ink-faint); font-size:13px; padding:26px 0;}
   .cart-total{display:flex; justify-content:space-between; align-items:baseline; margin:14px 0 12px; font-size:15px; font-weight:600;}
   .cart-total b{font-family:'JetBrains Mono'; font-size:24px; color:var(--primary-dark);}
@@ -293,34 +305,54 @@
 
   /* MODALS */
   .overlay{position:fixed; inset:0; background:rgba(20,14,18,0.52); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px;}
-  .modal{background:var(--bg-alt); border-radius:22px; padding:24px 22px 20px; width:100%; max-width:520px; box-shadow:var(--shadow-lg); border:1.5px solid var(--line); max-height:90vh; overflow-y:auto;}
+  .modal{background:var(--bg-alt); border-radius:22px; padding:24px 22px 20px; width:100%; max-width:560px; box-shadow:var(--shadow-lg); border:1.5px solid var(--line); max-height:92vh; overflow-y:auto;}
   .modal h2{margin:0 0 4px; font-size:20px;}
   .modal .sub{color:var(--ink-soft); font-size:12.5px; margin-bottom:14px;}
   .field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .modal-actions{display:flex; gap:10px; margin-top:16px;}
   .modal-actions .btn{flex:1;}
   .hint{font-size:11.5px; color:var(--ink-soft); margin-top:5px;}
-  .gananciaPreview{font-size:12px; color:var(--ink-soft); margin:-4px 0 12px;}
+  .gananciaPreview{font-size:12px; color:var(--ink-soft); margin:-4px 0 10px;}
   .gananciaPreview b{color:var(--ok); font-family:'JetBrains Mono';}
 
-  .galeria{display:flex; flex-direction:column; gap:8px; margin-bottom:8px;}
-  .galitem{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px;}
-  .galitem img{width:42px; height:42px; object-fit:cover; border-radius:8px; flex-shrink:0;}
-  .galitem input.galname{flex:1; min-width:0; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13px; color:var(--ink);}
-  .galdel{background:none; border:none; color:var(--danger); font-size:20px; cursor:pointer; padding:0 8px;}
+  /* GALLERY MANAGER (REORDER + PORTADA) */
+  .galeria{display:flex; flex-direction:column; gap:7px; margin-bottom:8px;}
+  .galitem{display:flex; align-items:center; gap:7px; background:var(--card); border:1.5px solid var(--line); border-radius:11px; padding:6px;}
+  .galitem.is-cover{border-color:var(--primary); background:var(--primary-soft);}
+  .galitem img{width:44px; height:44px; object-fit:cover; border-radius:8px; flex-shrink:0;}
+  .galitem input.galname{flex:1; min-width:0; padding:7px 9px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:12.5px; color:var(--ink);}
+  .gal-controls{display:flex; align-items:center; gap:3px; flex-shrink:0;}
+  .portada-badge{font-size:10px; font-weight:700; color:#fff; background:var(--primary); padding:4px 8px; border-radius:999px; white-space:nowrap;}
+  .galbtn{border:1px solid var(--line-strong); background:var(--bg-alt); color:var(--ink); border-radius:7px; height:28px; min-width:26px; padding:0 6px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;}
+  .galbtn:hover:not(:disabled){background:var(--card); border-color:var(--primary);}
+  .galbtn:disabled{opacity:.3; cursor:default;}
+  .galbtn.star{color:var(--warn);}
+  .galdel{background:none; border:none; color:var(--danger); font-size:20px; cursor:pointer; padding:0 5px; line-height:1;}
   .galempty{font-size:12.5px; color:var(--ink-faint); padding:6px 0;}
   .galgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
   .galfig{display:flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--ink); font-size:12.5px; font-weight:600;}
   .galfig img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid var(--line);}
 
-  /* TALLAS 3 SEDES EN MODAL */
-  .tallas .thead, .tallas .trow{display:grid; grid-template-columns:1.2fr .85fr .85fr .85fr 26px; gap:6px; align-items:center;}
+  /* TALLAS 3 SEDES + PRECIOS POR TALLA EN MODAL */
+  .tallas-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
+  .rule-box{background:var(--card); border:1.5px dashed var(--line-strong); border-radius:12px; padding:10px; margin-bottom:10px;}
+  .rule-box .rule-title{font-size:11px; font-weight:700; text-transform:uppercase; color:var(--ink-soft); margin-bottom:7px;}
+  .rule-grid{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .rule-grid select, .rule-grid input{padding:7px 8px; border-radius:8px; border:1.5px solid var(--line-strong); background:var(--bg-alt); font-family:'Poppins'; font-size:12.5px; color:var(--ink);}
+  .rule-grid select{width:auto;}
+  .rule-grid input.r-num{width:68px;}
+  .rule-grid input.r-price{width:96px;}
+
+  .tallas .thead, .tallas .trow{display:grid; grid-template-columns:1.1fr .8fr .8fr .8fr 26px; gap:6px; align-items:center;}
   .tallas.notalla .thead, .tallas.notalla .trow{grid-template-columns:1fr 1fr 1fr 26px;}
-  .tallas .thead{font-size:10px; font-weight:700; color:var(--ink-soft); margin-bottom:5px; text-transform:uppercase;}
+  .tallas.with-prices .thead, .tallas.with-prices .trow{grid-template-columns:1fr .65fr .65fr .65fr .95fr .95fr 24px; gap:5px;}
+  .tallas.notalla.with-prices .thead, .tallas.notalla.with-prices .trow{grid-template-columns:.75fr .75fr .75fr 1fr 1fr 24px; gap:5px;}
+  .tallas .thead{font-size:9.5px; font-weight:700; color:var(--ink-soft); margin-bottom:5px; text-transform:uppercase;}
   .tallas .trow{margin-bottom:7px;}
-  .tallas .trow input{width:100%; min-width:0; padding:8px 8px; border-radius:9px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:13px; color:var(--ink);}
-  .tallas .tdel{width:26px; height:26px; border:none; background:none; color:var(--danger); font-size:18px; cursor:pointer;}
+  .tallas .trow input{width:100%; min-width:0; padding:7px 6px; border-radius:9px; border:1.5px solid var(--line-strong); background:var(--card); font-family:'Poppins'; font-size:12.5px; color:var(--ink);}
+  .tallas .tdel{width:24px; height:24px; border:none; background:none; color:var(--danger); font-size:18px; cursor:pointer; padding:0;}
   .tallas .tdel:disabled{opacity:.25; cursor:default;}
+  .tallas-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;}
 
   .vitem{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:var(--card);}
   .vitem .vname{font-weight:600; font-size:13.5px; margin-bottom:8px;}
@@ -349,6 +381,8 @@
     .field-row{grid-template-columns:1fr;}
     .pos-cards{grid-template-columns:1fr;}
     .grid{grid-template-columns:1fr;}
+    .tallas.with-prices .thead{display:none;}
+    .tallas.with-prices .trow{grid-template-columns:repeat(3,1fr); background:var(--card); padding:8px; border-radius:11px; border:1px solid var(--line);}
   }
 </style>
 </head>
@@ -400,7 +434,7 @@ let activeSede = localStorage.getItem('evas_sede') || 'llanogrande';
 if(!LOCS.some(l=>l.id === activeSede)) activeSede = 'llanogrande';
 
 // Inventario state
-let invView = localStorage.getItem('evas_inv_view') || 'cards'; // 'cards' | 'table'
+let invView = localStorage.getItem('evas_inv_view') || 'cards';
 let locFilter = 'Todas';
 let selVariant = {}, prefill = null;
 let activeCat = 'Todas', searchTerm = '', tallaFilter = 'Todas', colorFilter = 'Todos', subtipoFilter = 'Todos', onlyLowStock = false, sortBy = 'nombre';
@@ -427,9 +461,46 @@ function catMeta(catId){ return CATS.find(c=>c.id===catId) || CATS[0]; }
 function locMeta(locId){ return LOCS.find(l=>l.id===locId) || LOCS[0]; }
 function money(n){ return '$' + Number(n||0).toLocaleString('es-CO', {maximumFractionDigits:0}); }
 function isOwner(){ return role === 'owner'; }
-function normTxt(x){ return String(x||'').trim().toLowerCase(); }
+
+// Normalización sin tildes para búsquedas y claves
+function stripAccents(x){
+  return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+function normTxt(x){ return stripAccents(x); }
 function keyOf(cat, nombre){ return [cat, nombre].map(normTxt).join('|'); }
 function groupKey(p){ return keyOf(p.categoria, p.nombre); }
+
+// Orden numérico automático para tallas (ej: 6, 8, 24-25, 26-27, 34-35, 36-37)
+function parseTallaNums(t){
+  const matches = String(t||'').match(/\d+(?:[.,]\d+)?/g);
+  return matches ? matches.map(n => parseFloat(n.replace(',', '.'))) : [];
+}
+function tallaMainNum(t){
+  const nums = parseTallaNums(t);
+  return nums.length ? nums[0] : NaN;
+}
+function compareTalla(a, b){
+  const na = parseTallaNums(a), nb = parseTallaNums(b);
+  if(na.length && nb.length){
+    const len = Math.max(na.length, nb.length);
+    for(let i = 0; i < len; i++){
+      const va = i < na.length ? na[i] : -1;
+      const vb = i < nb.length ? nb[i] : -1;
+      if(va !== vb) return va - vb;
+    }
+  } else if(na.length) return -1;
+  else if(nb.length) return 1;
+  return String(a||'').localeCompare(String(b||''), 'es', {numeric:true, sensitivity:'base'});
+}
+
+// Buscador inteligente multi-palabra sin tildes (ej: "perro cafe" encuentra "Pantufla perro" + color "Café")
+function matchesQuery(p, query){
+  const tokens = stripAccents(query).split(/\s+/).filter(Boolean);
+  if(!tokens.length) return true;
+  const fotoNames = fotosOf(p).map(f=>f.nombre).join(' ');
+  const hay = stripAccents([p.nombre, p.categoria, p.subtipo, p.color, p.talla, fotoNames].filter(Boolean).join(' '));
+  return tokens.every(tok => hay.includes(tok));
+}
 
 function stockAt(p, locId){ return Number(p[locMeta(locId).col] || 0); }
 function stockTotal(p){ return LOCS.reduce((s,l)=>s + Number(p[l.col] || 0), 0); }
@@ -439,27 +510,33 @@ function variantLabel(p){ return [p.color, p.talla].filter(Boolean).join(' · ')
 function subtiposFor(catId){
   const pool = catId && catId !== 'Todas' ? products.filter(p=>p.categoria===catId) : products;
   const s = new Set(); pool.forEach(p=>{ if(p.subtipo) s.add(p.subtipo); });
-  return Array.from(s).sort();
+  return Array.from(s).sort((a,b)=>a.localeCompare(b,'es'));
 }
 function coloresFor(catId){
   const pool = catId && catId !== 'Todas' ? products.filter(p=>p.categoria===catId) : products;
   const s = new Set(); pool.forEach(p=>{ if(p.color) s.add(p.color); });
-  return Array.from(s).sort();
+  return Array.from(s).sort((a,b)=>a.localeCompare(b,'es'));
 }
 function tallasFor(catId){
   const pool = catId && catId !== 'Todas' ? products.filter(p=>p.categoria===catId) : products;
   const s = new Set(); pool.forEach(p=>{ if(p.talla) s.add(p.talla); });
-  return Array.from(s).sort((a,b)=>a.localeCompare(b, 'es', {numeric:true}));
+  return Array.from(s).sort(compareTalla);
 }
 
 function groupStock(g, locId){
   return g.reduce((s,p)=>s + (locId && locId !== 'Todas' ? stockAt(p, locId) : stockTotal(p)), 0);
 }
+function groupPriceRange(g){
+  const prices = g.map(v=>Number(v.precio||0)).filter(n=>n>0);
+  if(!prices.length) return { min:0, max:0, varies:false };
+  const min = Math.min(...prices), max = Math.max(...prices);
+  return { min, max, varies: min !== max };
+}
 function groupProducts(list, sortMode, locId){
   const m = new Map();
   list.forEach(p=>{ const k = groupKey(p); if(!m.has(k)) m.set(k, []); m.get(k).push(p); });
   const groups = Array.from(m.values());
-  groups.forEach(g=>g.sort((a,b)=>normTxt(a.color).localeCompare(normTxt(b.color), 'es') || String(a.talla||'').localeCompare(String(b.talla||''), 'es', {numeric:true})));
+  groups.forEach(g=>g.sort((a,b)=>normTxt(a.color).localeCompare(normTxt(b.color), 'es') || compareTalla(a.talla, b.talla)));
   if(sortMode === 'stock_asc') groups.sort((a,b)=>groupStock(a, locId) - groupStock(b, locId));
   else if(sortMode === 'stock_desc') groups.sort((a,b)=>groupStock(b, locId) - groupStock(a, locId));
   else groups.sort((a,b)=>a[0].nombre.localeCompare(b[0].nombre, 'es'));
@@ -477,13 +554,26 @@ function colorsOfGroup(g, locId){
   });
   return Array.from(m.values()).sort((a,b)=>a.label.localeCompare(b.label, 'es'));
 }
-function fotosOf(p){ return (Array.isArray(p.fotos) ? p.fotos : []).filter(f=>f && f.url).map(f=>({ nombre:String(f.nombre||'').trim(), url:f.url })); }
-function sortFotos(a){ return a.sort((x,y)=>String(x.nombre||'').localeCompare(String(y.nombre||''), 'es', {sensitivity:'base', numeric:true})); }
+
+// Fotos respetando el orden elegido por el usuario (la primera es siempre la portada)
+function fotosOf(p){
+  return (Array.isArray(p.fotos) ? p.fotos : []).filter(f=>f && f.url).map(f=>({ nombre:String(f.nombre||'').trim(), url:f.url }));
+}
 function galleryOf(g){
-  const m = new Map();
-  g.forEach(v=>fotosOf(v).forEach(f=>{ if(!m.has(f.url)) m.set(f.url, f); }));
-  g.forEach(v=>{ if(v.imagen_url && !m.has(v.imagen_url)) m.set(v.imagen_url, { nombre:String(v.subtipo||v.nombre||'').trim(), url:v.imagen_url }); });
-  return sortFotos(Array.from(m.values()));
+  const seen = new Set();
+  const out = [];
+  g.forEach(v=>{
+    fotosOf(v).forEach(f=>{
+      if(!seen.has(f.url)){ seen.add(f.url); out.push(f); }
+    });
+  });
+  g.forEach(v=>{
+    if(v.imagen_url && !seen.has(v.imagen_url)){
+      seen.add(v.imagen_url);
+      out.push({ nombre:String(v.subtipo||v.nombre||'').trim(), url:v.imagen_url });
+    }
+  });
+  return out;
 }
 function pickInvVariant(g){ return g.find(p=>p.id === selVariant[groupKey(g[0])]) || g[0]; }
 function pickPosVariant(g){
@@ -579,8 +669,9 @@ async function uploadImage(file){
   return data.publicUrl;
 }
 function exportCSV(){
+  const sorted = [...products].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es') || normTxt(a.color).localeCompare(normTxt(b.color),'es') || compareTalla(a.talla, b.talla));
   const headers = ['Nombre','Categoria','Motivo','Color','Talla','Llanogrande','Rio del Este','Casa','Stock Total','Precio venta','Precio compra','Ganancia unidad'];
-  const rows = products.map(p=>[
+  const rows = sorted.map(p=>[
     p.nombre, p.categoria, p.subtipo||'', p.color||'', p.talla||'',
     stockAt(p,'llanogrande'), stockAt(p,'riodeleste'), stockAt(p,'casa'), stockTotal(p),
     p.precio||0, p.precio_compra||0, Number(p.precio||0)-Number(p.precio_compra||0)
@@ -635,9 +726,19 @@ function removeFromCart(id){ cart = cart.filter(c=>c.id!==id); render(); }
 function cartTotal(){ return cart.reduce((s,c)=>s + c.precio * c.cantidad, 0); }
 function cartCount(){ return cart.reduce((s,c)=>s + c.cantidad, 0); }
 
+function syncCartTotalsUI(){
+  const tot = money(cartTotal());
+  document.querySelectorAll('.cart-total b').forEach(el=>el.textContent = tot);
+  document.querySelectorAll('.btn-confirm-sale').forEach(el=>el.textContent = `Confirmar venta · ${tot}`);
+  document.querySelectorAll('.mcb-tot').forEach(el=>el.textContent = tot);
+  cart.forEach(c=>{
+    document.querySelectorAll(`[data-cartsub="${c.id}"]`).forEach(el=>el.textContent = money(c.precio * c.cantidad));
+  });
+}
+
 async function confirmSale(){
   if(cart.length===0) return;
-  const items = cart.map(c=>({ producto_id:c.id, cantidad:c.cantidad, precio_unitario:c.precio }));
+  const items = cart.map(c=>({ producto_id:c.id, cantidad:c.cantidad, precio_unitario:Math.max(0, Number(c.precio||0)) }));
   const { error } = await supabase.rpc('registrar_venta', {
     p_items: items,
     p_metodo_pago: metodoPago,
@@ -696,6 +797,13 @@ async function eliminarGasto(id){
 }
 
 /* ---------------- FILTERS & DERIVED ---------------- */
+function hasActiveInvFilters(){
+  return activeCat !== 'Todas' || tallaFilter !== 'Todas' || colorFilter !== 'Todos' || subtipoFilter !== 'Todos' || locFilter !== 'Todas' || onlyLowStock || !!searchTerm.trim();
+}
+function hasActivePosFilters(){
+  return ventaCat !== 'Todas' || ventaTalla !== 'Todas' || ventaColor !== 'Todos' || ventaOnlyAvail || !!ventaSearch.trim();
+}
+
 function getFilteredInventario(){
   let list = products.filter(p=>{
     if(activeCat !== 'Todas' && p.categoria !== activeCat) return false;
@@ -705,17 +813,14 @@ function getFilteredInventario(){
     const relevantStock = locFilter === 'Todas' ? stockTotal(p) : stockAt(p, locFilter);
     if(locFilter !== 'Todas' && relevantStock <= 0) return false;
     if(onlyLowStock && relevantStock > LOW_STOCK_THRESHOLD) return false;
-    if(searchTerm){
-      const hay = (p.nombre+' '+(p.subtipo||'')+' '+(p.talla||'')+' '+(p.color||'')).toLowerCase();
-      if(!hay.includes(searchTerm.toLowerCase())) return false;
-    }
+    if(searchTerm && !matchesQuery(p, searchTerm)) return false;
     return true;
   });
   const ganancia = p => Number(p.precio||0) - Number(p.precio_compra||0);
-  if(sortBy === 'nombre') list.sort((a,b)=>a.nombre.localeCompare(b.nombre, 'es'));
-  else if(sortBy === 'stock_asc') list.sort((a,b)=>(locFilter==='Todas'?stockTotal(a):stockAt(a,locFilter))-(locFilter==='Todas'?stockTotal(b):stockAt(b,locFilter)));
-  else if(sortBy === 'stock_desc') list.sort((a,b)=>(locFilter==='Todas'?stockTotal(b):stockAt(b,locFilter))-(locFilter==='Todas'?stockTotal(a):stockAt(a,locFilter)));
-  else if(sortBy === 'ganancia_desc') list.sort((a,b)=>ganancia(b)-ganancia(a));
+  if(sortBy === 'nombre') list.sort((a,b)=>a.nombre.localeCompare(b.nombre, 'es') || normTxt(a.color).localeCompare(normTxt(b.color), 'es') || compareTalla(a.talla, b.talla));
+  else if(sortBy === 'stock_asc') list.sort((a,b)=>(locFilter==='Todas'?stockTotal(a):stockAt(a,locFilter))-(locFilter==='Todas'?stockTotal(b):stockAt(b,locFilter)) || compareTalla(a.talla, b.talla));
+  else if(sortBy === 'stock_desc') list.sort((a,b)=>(locFilter==='Todas'?stockTotal(b):stockAt(b,locFilter))-(locFilter==='Todas'?stockTotal(a):stockAt(a,locFilter)) || compareTalla(a.talla, b.talla));
+  else if(sortBy === 'ganancia_desc') list.sort((a,b)=>ganancia(b)-ganancia(a) || compareTalla(a.talla, b.talla));
   return list;
 }
 function getVentaProducts(){
@@ -724,12 +829,9 @@ function getVentaProducts(){
     if(ventaTalla !== 'Todas' && p.talla !== ventaTalla) return false;
     if(ventaColor !== 'Todos' && p.color !== ventaColor) return false;
     if(ventaOnlyAvail && stockAt(p, activeSede) <= 0) return false;
-    if(ventaSearch){
-      const hay = (p.nombre+' '+(p.subtipo||'')+' '+(p.color||'')+' '+(p.talla||'')).toLowerCase();
-      if(!hay.includes(ventaSearch.toLowerCase())) return false;
-    }
+    if(ventaSearch && !matchesQuery(p, ventaSearch)) return false;
     return true;
-  }).sort((a,b)=>a.nombre.localeCompare(b.nombre, 'es'));
+  }).sort((a,b)=>a.nombre.localeCompare(b.nombre, 'es') || normTxt(a.color).localeCompare(normTxt(b.color), 'es') || compareTalla(a.talla, b.talla));
 }
 function periodStart(period){
   const now = new Date();
@@ -796,15 +898,17 @@ function renderPosCardsHTML(){
 
   return `<div class="pos-cards">${groups.map(g=>{
     const p = pickPosVariant(g);
+    const fullGroup = groupOfProduct(p);
     const stock = stockAt(p, activeSede);
     const inCart = cartQtyFor(p.id);
-    const gal = galleryOf(g);
+    const gal = galleryOf(fullGroup);
     const thumbUrl = gal.length ? gal[0].url : p.imagen_url;
     const colores = colorsOfGroup(g, activeSede);
     const curColor = normTxt(p.color);
-    const enColor = g.filter(v=>normTxt(v.color) === curColor);
+    const enColor = g.filter(v=>normTxt(v.color) === curColor).sort((a,b)=>compareTalla(a.talla, b.talla));
     const others = LOCS.filter(l=>l.id !== activeSede && stockAt(p, l.id) > 0);
     const pillCls = stock <= 0 ? 'zero' : (stock <= LOW_STOCK_THRESHOLD ? 'low' : '');
+    const pr = groupPriceRange(fullGroup);
 
     return `
       <div class="pos-card ${stock<=0 ? 'agotado' : ''}">
@@ -816,7 +920,10 @@ function renderPosCardsHTML(){
           <div class="pos-head">
             <h4 title="${esc(p.nombre)}">${esc(p.nombre)}</h4>
             <div class="sub">${esc(p.categoria)}${p.subtipo ? ' · '+esc(p.subtipo) : ''}</div>
-            <div class="price">${money(p.precio)}</div>
+            <div class="price">
+              ${money(p.precio)}
+              ${pr.varies ? `<span class="price-var-tag">${money(pr.min)}–${money(pr.max)}</span>` : ''}
+            </div>
           </div>
         </div>
         ${colores.length > 1 ? `
@@ -849,17 +956,25 @@ function renderCartContentHTML(){
     </div>
     ${cart.length===0 ? '<div class="cart-empty">Toca <b>＋ Agregar</b> en un producto para iniciar la venta</div>' : cart.map(c=>`
       <div class="cart-item">
-        <div class="cinfo">
-          <div class="cname">${esc(c.nombre)}</div>
-          ${c.variante ? `<div class="cmeta">${esc(c.variante)}</div>` : ''}
+        <div class="cart-item-top">
+          <div class="cinfo">
+            <div class="cname">${esc(c.nombre)}</div>
+            ${c.variante ? `<div class="cmeta">${esc(c.variante)}</div>` : ''}
+          </div>
+          <button class="cx" data-cartdel="${c.id}" title="Quitar">×</button>
         </div>
-        <div class="stepper">
-          <button data-cartdec="${c.id}">−</button>
-          <span>${c.cantidad}</span>
-          <button data-cartinc="${c.id}" ${c.cantidad>=c.stock?'disabled':''}>＋</button>
+        <div class="cart-item-bot">
+          <div class="stepper">
+            <button data-cartdec="${c.id}">−</button>
+            <span>${c.cantidad}</span>
+            <button data-cartinc="${c.id}" ${c.cantidad>=c.stock?'disabled':''}>＋</button>
+          </div>
+          <label class="cart-price-wrap" title="Puedes ajustar el precio unitario aquí">
+            c/u $
+            <input type="number" class="cart-price-inp" data-cartprice="${c.id}" min="0" step="100" value="${c.precio}">
+          </label>
+          <div class="csub" data-cartsub="${c.id}">${money(c.precio*c.cantidad)}</div>
         </div>
-        <div class="csub">${money(c.precio*c.cantidad)}</div>
-        <button class="cx" data-cartdel="${c.id}" title="Quitar">×</button>
       </div>
     `).join('')}
     <div class="cart-total"><span>Total</span><b>${money(cartTotal())}</b></div>
@@ -916,7 +1031,8 @@ function renderVender(){
         <div class="toolbar">
           <div class="searchwrap">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="ventaSearchInput" type="text" placeholder="Buscar por nombre, color, talla o motivo…" value="${esc(ventaSearch)}">
+            <input id="ventaSearchInput" type="text" placeholder="Ej: perro cafe, bota 28, conejo…" value="${esc(ventaSearch)}">
+            <button type="button" class="search-clear ${ventaSearch?'':'hidden'}" id="btnClearVentaSearch" title="Borrar búsqueda">×</button>
           </div>
           <select class="toolsel" id="selVentaTalla">
             <option value="Todas" ${ventaTalla==='Todas'?'selected':''}>Todas las tallas</option>
@@ -931,6 +1047,7 @@ function renderVender(){
           ${chipHTML('Todas', null, 'ventaCat')}
           ${CATS.map(c=>chipHTML(c.id, c, 'ventaCat')).join('')}
           <div class="chip okchip ${ventaOnlyAvail?'active':''}" id="chipVentaAvail">✓ Solo con stock aquí</div>
+          ${hasActivePosFilters() ? '<div class="chip clearchip" id="btnResetPosFilters">✕ Limpiar filtros</div>' : ''}
         </div>
         <div id="posCardsContainer">${renderPosCardsHTML()}</div>
       </div>
@@ -1081,6 +1198,7 @@ function renderInventario(){
         ${chipHTML('Todas', null, 'activeCat')}
         ${CATS.map(c=>chipHTML(c.id, c, 'activeCat')).join('')}
         <div class="chip warnchip ${onlyLowStock?'active':''}" id="chipLow">⚠ Stock bajo</div>
+        ${hasActiveInvFilters() ? '<div class="chip clearchip" id="btnResetInvFilters">✕ Limpiar filtros</div>' : ''}
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <div class="view-toggle">
@@ -1094,7 +1212,8 @@ function renderInventario(){
     <div class="toolbar">
       <div class="searchwrap">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="search" type="text" placeholder="Buscar producto, color, talla…" value="${esc(searchTerm)}">
+        <input id="search" type="text" placeholder="Ej: perro cafe, 36, bota rosa…" value="${esc(searchTerm)}">
+        <button type="button" class="search-clear ${searchTerm?'':'hidden'}" id="btnClearInvSearch" title="Borrar búsqueda">×</button>
       </div>
       <select class="toolsel" id="selTalla">
         <option value="Todas" ${tallaFilter==='Todas'?'selected':''}>Todas las tallas</option>
@@ -1123,6 +1242,7 @@ function renderInventario(){
 
 function cardHTML(g){
   const p = pickInvVariant(g);
+  const fullGroup = groupOfProduct(p);
   const multi = g.length > 1;
   const cat = catMeta(p.categoria);
   const tot = stockTotal(p);
@@ -1131,11 +1251,12 @@ function cardHTML(g){
   const agotado = groupStock(g, 'Todas') <= 0;
   const confirming = confirmingDeleteId === p.id;
   const ganancia = Number(p.precio||0) - Number(p.precio_compra||0);
-  const gal = galleryOf(g);
+  const gal = galleryOf(fullGroup);
   const thumbUrl = gal.length ? gal[0].url : (p.imagen_url || '');
   const colores = colorsOfGroup(g, null);
   const curColor = normTxt(p.color);
-  const enColor = g.filter(v=>normTxt(v.color) === curColor);
+  const enColor = g.filter(v=>normTxt(v.color) === curColor).sort((a,b)=>compareTalla(a.talla, b.talla));
+  const pr = groupPriceRange(fullGroup);
 
   return `
     <div class="card ${agotado?'agotado':''}">
@@ -1179,7 +1300,7 @@ function cardHTML(g){
             ${sinStock ? '<span class="lowbadge zero">Agotado</span>' : (low ? '<span class="lowbadge">Pocas</span>' : '')}
           </div>
           <div>
-            ${Number(p.precio||0) > 0 ? `<div class="price"><b>${money(p.precio)}</b></div>` : ''}
+            ${Number(p.precio||0) > 0 ? `<div class="price"><b>${money(p.precio)}</b>${pr.varies ? ` <span style="font-size:10px;">(varía)</span>` : ''}</div>` : ''}
             ${isOwner() && Number(p.precio_compra||0) > 0 ? `<div class="margin">+${money(ganancia)}</div>` : ''}
           </div>
         </div>
@@ -1451,16 +1572,31 @@ function renderProductModal(){
   if(!p){ editingId = null; return; }
   let cat = p.categoria;
   const originalKey = isNew ? null : groupKey(p);
-  const mismoColor = isNew ? [] : products.filter(x=>groupKey(x) === originalKey && normTxt(x.color) === normTxt(p.color)).sort((a,b)=>String(a.talla||'').localeCompare(String(b.talla||''), 'es', {numeric:true}));
+  const mismoColor = isNew ? [] : products
+    .filter(x=>groupKey(x) === originalKey && normTxt(x.color) === normTxt(p.color))
+    .sort((a,b)=>compareTalla(a.talla, b.talla));
+
   const rows = mismoColor.length
     ? mismoColor.map(x=>({
         id:x.id, talla:x.talla||'',
         ll:String(stockAt(x,'llanogrande')), re:String(stockAt(x,'riodeleste')), ca:String(stockAt(x,'casa')),
-        ll0:stockAt(x,'llanogrande'), re0:stockAt(x,'riodeleste'), ca0:stockAt(x,'casa')
+        ll0:stockAt(x,'llanogrande'), re0:stockAt(x,'riodeleste'), ca0:stockAt(x,'casa'),
+        precio:String(x.precio||''), precio_compra:String(x.precio_compra||''),
+        p0:Number(x.precio||0), pc0:Number(x.precio_compra||0)
       }))
-    : [{ id:null, talla:p.talla||'', ll:String(stockAt(p,'llanogrande')), re:String(stockAt(p,'riodeleste')), ca:String(stockAt(p,'casa')) }];
+    : [{
+        id:null, talla:p.talla||'',
+        ll:String(stockAt(p,'llanogrande')), re:String(stockAt(p,'riodeleste')), ca:String(stockAt(p,'casa')),
+        precio:String(p.precio||''), precio_compra:String(p.precio_compra||'')
+      }];
+
+  const distinctSell = new Set(rows.map(r=>Number(r.precio||0)));
+  const distinctBuy = new Set(rows.map(r=>Number(r.precio_compra||0)));
+  let diffPrices = distinctSell.size > 1 || distinctBuy.size > 1;
+
   const removed = [];
   const initGroup = isNew ? (base ? products.filter(x=>groupKey(x) === groupKey(base)) : []) : groupOfProduct(p);
+  const otherColorCount = initGroup.filter(x=>normTxt(x.color) !== normTxt(p.color)).length;
   let galeria = galleryOf(initGroup).map(f=>({ nombre:f.nombre, url:f.url, file:null, preview:f.url }));
 
   const div = document.createElement('div');
@@ -1468,28 +1604,64 @@ function renderProductModal(){
   div.innerHTML = `
     <div class="modal">
       <h2>${isNew ? 'Nuevo producto' : 'Editar producto'}</h2>
-      <div class="sub">${isNew ? (base ? 'Nueva variante (mismas fotos y precios)' : 'Define el stock inicial en tus 3 espacios') : esc(p.categoria)+(p.subtipo?' · '+esc(p.subtipo):'')}</div>
+      <div class="sub">${isNew ? (base ? 'Nueva variante (mismas fotos y precios base)' : 'Define las fotos, tallas, precios y stock en tus 3 espacios') : esc(p.categoria)+(p.subtipo?' · '+esc(p.subtipo):'')}</div>
       <form id="prodForm">
-        <div class="field"><label for="f_fotos">Fotos del producto (al menos una)</label>
+        <div class="field"><label for="f_fotos">Fotos del producto (la primera es la portada)</label>
           <div class="galeria" id="galeriaList"></div>
           <input id="f_fotos" type="file" accept="image/*" multiple>
-          <div class="hint">Se comparten entre todos los colores y tallas de este producto.</div>
+          <div class="hint">Usa <b>★</b> para elegir la portada y <b>↑ ↓</b> para ordenarlas. Se comparten entre todos los colores y tallas.</div>
         </div>
-        <div class="field"><label for="f_nombre">Nombre</label><input id="f_nombre" required placeholder="Ej: Pantuflas de conejo" value="${esc(p.nombre)}"></div>
+        <div class="field"><label for="f_nombre">Nombre</label><input id="f_nombre" required placeholder="Ej: Pantuflas de perro" value="${esc(p.nombre)}"></div>
         <div class="field-row">
           <div class="field"><label for="f_categoria">Categoría</label><select id="f_categoria">${CATS.map(c=>`<option value="${c.id}" ${c.id===p.categoria?'selected':''}>${c.id}</option>`).join('')}</select></div>
           <div class="field"><label for="f_subtipo">Motivo (opcional)</label><input id="f_subtipo" list="subtipoList" placeholder="Ej: Capibara, Liso" value="${esc(p.subtipo||'')}"><datalist id="subtipoList">${subtiposFor(p.categoria).map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
         </div>
-        <div class="field"><label for="f_color">Color (obligatorio)</label><input id="f_color" list="colorList" required placeholder="Ej: Rosado" value="${esc(p.color||'')}"><datalist id="colorList">${coloresFor(p.categoria).map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
-        <div class="field"><label>Tallas y stock por sede</label>
+        <div class="field"><label for="f_color">Color (obligatorio)</label><input id="f_color" list="colorList" required placeholder="Ej: Café" value="${esc(p.color||'')}"><datalist id="colorList">${coloresFor(p.categoria).map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+
+        <div class="field-row">
+          <div class="field"><label for="f_precio">Precio de venta base</label><input id="f_precio" type="number" min="0" step="100" required value="${p.precio||''}"></div>
+          <div class="field"><label for="f_precio_compra">Precio de compra base</label><input id="f_precio_compra" type="number" min="0" step="100" required value="${p.precio_compra||''}"></div>
+        </div>
+        <div class="gananciaPreview" id="gananciaPreview"></div>
+
+        <label class="checkline">
+          <input type="checkbox" id="f_diff_prices" ${diffPrices ? 'checked' : ''}>
+          <span><b>Precios distintos por talla</b> (ej: talla &gt; 35 a $65.000, ≤ 35 a $55.000)</span>
+        </label>
+
+        ${otherColorCount > 0 ? `
+          <label class="checkline">
+            <input type="checkbox" id="f_sync_prices">
+            <span>Aplicar estos precios también a los otros colores de este producto</span>
+          </label>` : ''}
+
+        <div id="ruleBoxWrap" style="display:${diffPrices?'block':'none'};">
+          <div class="rule-box">
+            <div class="rule-title">⚡ Regla rápida por talla</div>
+            <div class="rule-grid">
+              <span style="font-size:12px;">Si talla</span>
+              <select id="r_op">
+                <option value=">">&gt; mayor a</option>
+                <option value=">=">&ge; desde</option>
+                <option value="<=">&le; hasta</option>
+                <option value="<">&lt; menor a</option>
+              </select>
+              <input type="number" id="r_talla" class="r-num" placeholder="35" value="35">
+              <input type="number" id="r_venta" class="r-price" step="100" placeholder="Venta $">
+              <input type="number" id="r_compra" class="r-price" step="100" placeholder="Compra (opc)">
+              <button type="button" class="btn btn-ghost btn-xs" id="btnApplyRule">Aplicar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="tallas-bar">
+            <label style="margin:0;">Tallas y stock por sede (orden numérico automático)</label>
+          </div>
           <div class="tallas" id="tallasBox"></div>
           <datalist id="tallaList">${tallasFor(p.categoria).map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
         </div>
-        <div class="field-row">
-          <div class="field"><label for="f_precio">Precio de venta</label><input id="f_precio" type="number" min="0" step="100" required value="${p.precio||''}"></div>
-          <div class="field"><label for="f_precio_compra">Precio de compra</label><input id="f_precio_compra" type="number" min="0" step="100" required value="${p.precio_compra||''}"></div>
-        </div>
-        <div class="gananciaPreview" id="gananciaPreview"></div>
+
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="btnCancel">Cancelar</button>
           <button type="submit" class="btn btn-primary" id="btnGuardar">${isNew ? 'Agregar' : 'Guardar'}</button>
@@ -1503,37 +1675,99 @@ function renderProductModal(){
     const venta = parseFloat(div.querySelector('#f_precio').value || '0');
     const compra = parseFloat(div.querySelector('#f_precio_compra').value || '0');
     const el = div.querySelector('#gananciaPreview');
-    if(venta>0 && compra>0){ el.innerHTML = `Ganancia por unidad: <b>${money(venta-compra)}</b> (${((venta-compra)/venta*100).toFixed(0)}% margen)`; }
+    if(venta>0 && compra>0){ el.innerHTML = `Ganancia base por unidad: <b>${money(venta-compra)}</b> (${((venta-compra)/venta*100).toFixed(0)}% margen)`; }
     else el.innerHTML = '';
   }
   updateGananciaPreview();
-  div.querySelector('#f_precio').addEventListener('input', updateGananciaPreview);
-  div.querySelector('#f_precio_compra').addEventListener('input', updateGananciaPreview);
+  div.querySelector('#f_precio').addEventListener('input', ()=>{
+    updateGananciaPreview();
+    if(!diffPrices){ const v = div.querySelector('#f_precio').value; rows.forEach(r=>r.precio = v); }
+  });
+  div.querySelector('#f_precio_compra').addEventListener('input', ()=>{
+    updateGananciaPreview();
+    if(!diffPrices){ const v = div.querySelector('#f_precio_compra').value; rows.forEach(r=>r.precio_compra = v); }
+  });
   div.addEventListener('click', (e)=>{ if(e.target.id === 'overlay'){ editingId = null; div.remove(); } });
   div.querySelector('#btnCancel').addEventListener('click', ()=>{ editingId = null; div.remove(); });
 
   const box = div.querySelector('#tallasBox');
   function drawTallas(focusLast){
     const nt = TALLA_REQUIRED_CATS.includes(cat);
-    box.className = 'tallas' + (nt ? '' : ' notalla');
-    box.innerHTML = `<div class="thead">${nt ? '<span>Talla</span>' : ''}<span>Llano.</span><span>Río E.</span><span>Casa</span><span></span></div>`
+    box.className = 'tallas' + (nt ? '' : ' notalla') + (diffPrices ? ' with-prices' : '');
+    const baseV = div.querySelector('#f_precio').value || '';
+    const baseC = div.querySelector('#f_precio_compra').value || '';
+    rows.forEach(r=>{
+      if(r.precio === '' && baseV) r.precio = baseV;
+      if(r.precio_compra === '' && baseC) r.precio_compra = baseC;
+    });
+    box.innerHTML = `<div class="thead">${nt ? '<span>Talla</span>' : ''}<span>Llano.</span><span>Río E.</span><span>Casa</span>${diffPrices ? '<span>Venta $</span><span>Compra $</span>' : ''}<span></span></div>`
       + rows.map((r,i)=>`<div class="trow">
-          ${nt ? `<input class="t_talla" data-i="${i}" list="tallaList" placeholder="Ej: M, 36" value="${esc(r.talla)}">` : ''}
-          <input class="t_ll" data-i="${i}" type="number" min="0" step="1" value="${esc(r.ll)}">
-          <input class="t_re" data-i="${i}" type="number" min="0" step="1" value="${esc(r.re)}">
-          <input class="t_ca" data-i="${i}" type="number" min="0" step="1" value="${esc(r.ca)}">
+          ${nt ? `<input class="t_talla" data-i="${i}" list="tallaList" placeholder="Ej: 34-35" value="${esc(r.talla)}">` : ''}
+          <input class="t_ll" data-i="${i}" type="number" min="0" step="1" placeholder="Llano" value="${esc(r.ll)}">
+          <input class="t_re" data-i="${i}" type="number" min="0" step="1" placeholder="Río E" value="${esc(r.re)}">
+          <input class="t_ca" data-i="${i}" type="number" min="0" step="1" placeholder="Casa" value="${esc(r.ca)}">
+          ${diffPrices ? `
+            <input class="t_pr" data-i="${i}" type="number" min="0" step="100" placeholder="Venta $" value="${esc(r.precio)}">
+            <input class="t_pc" data-i="${i}" type="number" min="0" step="100" placeholder="Compra $" value="${esc(r.precio_compra)}">
+          ` : ''}
           <button type="button" class="tdel" data-td="${i}" title="Quitar" ${rows.length<=1?'disabled':''}>×</button>
         </div>`).join('')
-      + (nt ? '<button type="button" class="btn btn-ghost btn-xs" id="tAdd">＋ Agregar talla</button>' : '');
+      + (nt ? `<div class="tallas-actions">
+          <button type="button" class="btn btn-ghost btn-xs" id="tAdd">＋ Agregar talla</button>
+          ${rows.length > 1 ? '<button type="button" class="btn btn-ghost btn-xs" id="tSort">↕ Ordenar tallas</button>' : ''}
+        </div>` : '');
+
     box.querySelectorAll('.t_talla').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].talla = inp.value; }));
     box.querySelectorAll('.t_ll').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].ll = inp.value; }));
     box.querySelectorAll('.t_re').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].re = inp.value; }));
     box.querySelectorAll('.t_ca').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].ca = inp.value; }));
+    box.querySelectorAll('.t_pr').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].precio = inp.value; }));
+    box.querySelectorAll('.t_pc').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].precio_compra = inp.value; }));
     box.querySelectorAll('.tdel').forEach(b=>b.addEventListener('click', ()=>{ const r = rows.splice(Number(b.dataset.td), 1)[0]; if(r && r.id) removed.push(r.id); drawTallas(); }));
-    const add = box.querySelector('#tAdd'); if(add) add.addEventListener('click', ()=>{ rows.push({ id:null, talla:'', ll:'0', re:'0', ca:'0' }); drawTallas(true); });
+    const add = box.querySelector('#tAdd');
+    if(add) add.addEventListener('click', ()=>{
+      rows.push({ id:null, talla:'', ll:'0', re:'0', ca:'0', precio: div.querySelector('#f_precio').value || '', precio_compra: div.querySelector('#f_precio_compra').value || '' });
+      drawTallas(true);
+    });
+    const srt = box.querySelector('#tSort');
+    if(srt) srt.addEventListener('click', ()=>{ rows.sort((a,b)=>compareTalla(a.talla, b.talla)); drawTallas(); });
     if(focusLast){ const all = box.querySelectorAll('.t_talla'); if(all.length) all[all.length-1].focus(); }
   }
   drawTallas();
+
+  div.querySelector('#f_diff_prices').addEventListener('change', (e)=>{
+    diffPrices = e.target.checked;
+    div.querySelector('#ruleBoxWrap').style.display = diffPrices ? 'block' : 'none';
+    if(diffPrices){
+      const bv = div.querySelector('#f_precio').value || '';
+      const bc = div.querySelector('#f_precio_compra').value || '';
+      rows.forEach(r=>{ if(!r.precio) r.precio = bv; if(!r.precio_compra) r.precio_compra = bc; });
+    }
+    drawTallas();
+  });
+
+  div.querySelector('#btnApplyRule').addEventListener('click', ()=>{
+    const op = div.querySelector('#r_op').value;
+    const umbral = parseFloat(div.querySelector('#r_talla').value);
+    const vStr = div.querySelector('#r_venta').value.trim();
+    const cStr = div.querySelector('#r_compra').value.trim();
+    if(Number.isNaN(umbral)){ showToast('Escribe el número de talla para la regla'); return; }
+    if(!vStr && !cStr){ showToast('Escribe el precio de venta o compra'); return; }
+    let count = 0;
+    rows.forEach(r=>{
+      const n = tallaMainNum(r.talla);
+      if(Number.isNaN(n)) return;
+      const ok = (op === '>' && n > umbral) || (op === '>=' && n >= umbral) || (op === '<=' && n <= umbral) || (op === '<' && n < umbral);
+      if(ok){
+        if(vStr) r.precio = vStr;
+        if(cStr) r.precio_compra = cStr;
+        count++;
+      }
+    });
+    drawTallas();
+    showToast(count ? `Regla aplicada a ${count} talla(s)` : 'Ninguna talla cumplió la condición');
+  });
+
   div.querySelector('#f_categoria').addEventListener('change', (e)=>{
     cat = e.target.value;
     div.querySelector('#subtipoList').innerHTML = subtiposFor(cat).map(s=>`<option value="${esc(s)}">`).join('');
@@ -1542,10 +1776,36 @@ function renderProductModal(){
     drawTallas();
   });
 
+  // Galería con portada y reordenamiento libre
   const galDiv = div.querySelector('#galeriaList');
   function drawGaleria(){
-    galDiv.innerHTML = galeria.length ? galeria.map((f,i)=>`<div class="galitem"><img src="${esc(f.preview)}"><input class="galname" data-gi="${i}" placeholder="Nombre (ej: capibara)" value="${esc(f.nombre)}"><button type="button" class="galdel" data-gd="${i}" title="Quitar foto">×</button></div>`).join('') : '<div class="galempty">Sin fotos todavía</div>';
+    galDiv.innerHTML = galeria.length ? galeria.map((f,i)=>`
+      <div class="galitem ${i===0?'is-cover':''}">
+        <img src="${esc(f.preview)}">
+        <input class="galname" data-gi="${i}" placeholder="Nombre (ej: capibara)" value="${esc(f.nombre)}">
+        <div class="gal-controls">
+          ${i===0 ? '<span class="portada-badge">★ Portada</span>' : `<button type="button" class="galbtn star" data-gcover="${i}" title="Poner como portada">★</button>`}
+          <button type="button" class="galbtn" data-gup="${i}" title="Subir" ${i===0?'disabled':''}>↑</button>
+          <button type="button" class="galbtn" data-gdown="${i}" title="Bajar" ${i===galeria.length-1?'disabled':''}>↓</button>
+          <button type="button" class="galdel" data-gd="${i}" title="Quitar foto">×</button>
+        </div>
+      </div>`).join('') : '<div class="galempty">Sin fotos todavía</div>';
+
     galDiv.querySelectorAll('.galname').forEach(inp=>inp.addEventListener('input', ()=>{ galeria[Number(inp.dataset.gi)].nombre = inp.value; }));
+    galDiv.querySelectorAll('[data-gcover]').forEach(b=>b.addEventListener('click', ()=>{
+      const i = Number(b.dataset.gcover);
+      const [item] = galeria.splice(i, 1);
+      galeria.unshift(item);
+      drawGaleria();
+    }));
+    galDiv.querySelectorAll('[data-gup]').forEach(b=>b.addEventListener('click', ()=>{
+      const i = Number(b.dataset.gup);
+      if(i > 0){ [galeria[i-1], galeria[i]] = [galeria[i], galeria[i-1]]; drawGaleria(); }
+    }));
+    galDiv.querySelectorAll('[data-gdown]').forEach(b=>b.addEventListener('click', ()=>{
+      const i = Number(b.dataset.gdown);
+      if(i < galeria.length - 1){ [galeria[i+1], galeria[i]] = [galeria[i], galeria[i+1]]; drawGaleria(); }
+    }));
     galDiv.querySelectorAll('.galdel').forEach(b=>b.addEventListener('click', ()=>{ galeria.splice(Number(b.dataset.gd), 1); drawGaleria(); }));
   }
   drawGaleria();
@@ -1564,21 +1824,29 @@ function renderProductModal(){
     const categoria = div.querySelector('#f_categoria').value;
     const subtipo = div.querySelector('#f_subtipo').value.trim();
     const color = div.querySelector('#f_color').value.trim();
-    const precio = parseFloat(div.querySelector('#f_precio').value || '0');
-    const precio_compra = parseFloat(div.querySelector('#f_precio_compra').value || '0');
+    const basePrecio = parseFloat(div.querySelector('#f_precio').value || '0');
+    const baseCompra = parseFloat(div.querySelector('#f_precio_compra').value || '0');
+    const syncPrices = !!(div.querySelector('#f_sync_prices') && div.querySelector('#f_sync_prices').checked);
     const conTalla = TALLA_REQUIRED_CATS.includes(categoria);
-    const lista = rows.map(r=>({
-      id:r.id, talla: conTalla ? String(r.talla||'').trim() : '',
+
+    // Ordenar tallas numéricamente de forma automática al guardar
+    const sortedRows = [...rows].sort((a,b)=>compareTalla(a.talla, b.talla));
+    const lista = sortedRows.map(r=>({
+      id:r.id,
+      talla: conTalla ? String(r.talla||'').trim() : '',
       ll: Math.max(0, parseInt(r.ll||'0',10)||0),
       re: Math.max(0, parseInt(r.re||'0',10)||0),
       ca: Math.max(0, parseInt(r.ca||'0',10)||0),
-      ll0:r.ll0, re0:r.re0, ca0:r.ca0
+      ll0:r.ll0, re0:r.re0, ca0:r.ca0,
+      precio: diffPrices ? Math.max(0, parseFloat(r.precio !== '' ? r.precio : basePrecio) || 0) : basePrecio,
+      precio_compra: diffPrices ? Math.max(0, parseFloat(r.precio_compra !== '' ? r.precio_compra : baseCompra) || 0) : baseCompra,
+      p0:r.p0, pc0:r.pc0
     }));
     const fail = (msg)=>{ showToast(msg); btn.disabled = false; btn.textContent = isNew?'Agregar':'Guardar'; };
 
     if(!nombre) return fail('Falta el nombre');
-    if(!precio_compra || precio_compra<=0) return fail('El precio de compra es obligatorio');
     if(!color) return fail('El color es obligatorio');
+    if(lista.some(r=>!r.precio_compra || r.precio_compra <= 0)) return fail('El precio de compra es obligatorio en todas las tallas');
     if(conTalla && lista.some(r=>!r.talla)) return fail('Escribe la talla en cada fila');
     if(new Set(lista.map(r=>normTxt(r.talla))).size !== lista.length) return fail('Hay tallas repetidas');
     const mios = new Set([...rows.filter(r=>r.id).map(r=>r.id), ...removed]);
@@ -1596,18 +1864,18 @@ function renderProductModal(){
     }
     const siblings = products.filter(x=>!mios.has(x.id) && groupKey(x) === targetKey);
     let finalFotos = fotos;
-    if(targetKey !== originalKey){
-      const m = new Map(); fotos.forEach(f=>m.set(f.url, f)); galleryOf(siblings).forEach(f=>{ if(!m.has(f.url)) m.set(f.url, f); });
-      finalFotos = Array.from(m.values());
+    if(targetKey !== originalKey && siblings.length){
+      const seen = new Set(fotos.map(f=>f.url));
+      galleryOf(siblings).forEach(f=>{ if(!seen.has(f.url)){ seen.add(f.url); finalFotos.push(f); } });
     }
-    finalFotos = sortFotos(finalFotos);
+    // Respetar exactamente el orden elegido (la primera es la portada)
     const imagen_url = finalFotos[0].url;
     const shared = { nombre, categoria, subtipo: subtipo || null, color, imagen_url, fotos: finalFotos };
 
     const nuevos = lista.filter(r=>!r.id).map(r=>({
       ...shared, talla: r.talla || null,
       stock_llanogrande: r.ll, stock_riodeleste: r.re, stock_casa: r.ca,
-      precio, precio_compra
+      precio: r.precio, precio_compra: r.precio_compra
     }));
     if(nuevos.length){
       const { error } = await supabase.from('products').insert(nuevos);
@@ -1615,13 +1883,13 @@ function renderProductModal(){
     }
 
     let fallo = false, sinQuitar = false;
-    const cambioPrecio = !isNew && (precio !== Number(p.precio||0) || precio_compra !== Number(p.precio_compra||0));
     for(const r of lista.filter(r=>r.id)){
       const upd = { ...shared, talla: r.talla || null };
       if(r.ll !== r.ll0) upd.stock_llanogrande = r.ll;
       if(r.re !== r.re0) upd.stock_riodeleste = r.re;
       if(r.ca !== r.ca0) upd.stock_casa = r.ca;
-      if(cambioPrecio){ upd.precio = precio; upd.precio_compra = precio_compra; }
+      if(r.precio !== r.p0) upd.precio = r.precio;
+      if(r.precio_compra !== r.pc0) upd.precio_compra = r.precio_compra;
       const { error } = await supabase.from('products').update(upd).eq('id', r.id);
       if(error) fallo = true;
     }
@@ -1632,10 +1900,24 @@ function renderProductModal(){
         if(e2) fallo = true; else sinQuitar = true;
       }
     }
+
     const firma = JSON.stringify(finalFotos);
+    const priceByTalla = new Map(lista.map(r=>[normTxt(r.talla), { precio:r.precio, precio_compra:r.precio_compra }]));
     for(const sb of siblings){
-      if(JSON.stringify(sortFotos(fotosOf(sb))) !== firma || sb.imagen_url !== imagen_url){
-        const { error } = await supabase.from('products').update({ fotos: finalFotos, imagen_url }).eq('id', sb.id);
+      const upd = {};
+      if(JSON.stringify(fotosOf(sb)) !== firma || sb.imagen_url !== imagen_url){
+        upd.fotos = finalFotos; upd.imagen_url = imagen_url;
+      }
+      if(syncPrices){
+        if(diffPrices){
+          const match = priceByTalla.get(normTxt(sb.talla));
+          if(match){ upd.precio = match.precio; upd.precio_compra = match.precio_compra; }
+        } else {
+          upd.precio = basePrecio; upd.precio_compra = baseCompra;
+        }
+      }
+      if(Object.keys(upd).length){
+        const { error } = await supabase.from('products').update(upd).eq('id', sb.id);
         if(error) fallo = true;
       }
     }
@@ -1717,7 +1999,7 @@ function renderGalleryModal(id){
     <div class="modal" style="max-width:560px;">
       <h2>${esc(p.nombre)}</h2>
       <div class="sub">${fotos.length} foto(s)</div>
-      <div class="galgrid">${fotos.map(f=>`<a class="galfig" href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" loading="lazy"><span>${esc(f.nombre||'Sin nombre')}</span></a>`).join('')}</div>
+      <div class="galgrid">${fotos.map((f,i)=>`<a class="galfig" href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" loading="lazy"><span>${i===0?'★ ':''}${esc(f.nombre||'Sin nombre')}</span></a>`).join('')}</div>
       <div class="modal-actions"><button type="button" class="btn btn-ghost" id="galClose">Cerrar</button></div>
     </div>
   `;
@@ -1811,6 +2093,7 @@ function renderApModal(){
           </div>
           <div class="field"><label for="ap_cliente">Nombre del cliente</label><input id="ap_cliente" required></div>
           <div class="field"><label for="ap_tel">Teléfono (opcional)</label><input id="ap_tel"></div>
+          <div class="field"><label for="ap_search">Buscar producto</label><input id="ap_search" type="text" placeholder="Ej: perro cafe 36…"></div>
           <div class="field"><label for="ap_producto">Producto</label><select id="ap_producto"></select></div>
           <div class="field-row">
             <div class="field"><label for="ap_cantidad">Cantidad</label><input id="ap_cantidad" type="number" min="1" value="1"></div>
@@ -1824,13 +2107,16 @@ function renderApModal(){
       </div>
     `;
     document.body.appendChild(div);
-    const ubicSel = div.querySelector('#ap_ubic'), prodSel = div.querySelector('#ap_producto');
+    const ubicSel = div.querySelector('#ap_ubic'), prodSel = div.querySelector('#ap_producto'), apSearch = div.querySelector('#ap_search');
     function fillProds(){
       const u = ubicSel.value;
-      const avail = products.filter(p=>stockAt(p, u) > 0);
+      const q = apSearch.value.trim();
+      const avail = products
+        .filter(p=>stockAt(p, u) > 0 && (!q || matchesQuery(p, q)))
+        .sort((a,b)=>a.nombre.localeCompare(b.nombre,'es') || normTxt(a.color).localeCompare(normTxt(b.color),'es') || compareTalla(a.talla, b.talla));
       prodSel.innerHTML = avail.length
-        ? avail.map(p=>`<option value="${p.id}" data-precio="${p.precio||0}" data-label="${esc(p.nombre + (variantLabel(p)?' ('+variantLabel(p)+')':''))}">${esc(p.nombre)}${variantLabel(p)?' · '+esc(variantLabel(p)):''} (${stockAt(p,u)} disp.)</option>`).join('')
-        : '<option value="">Sin stock en esta sede</option>';
+        ? avail.map(p=>`<option value="${p.id}" data-precio="${p.precio||0}" data-label="${esc(p.nombre + (variantLabel(p)?' ('+variantLabel(p)+')':''))}">${esc(p.nombre)}${variantLabel(p)?' · '+esc(variantLabel(p)):''} — ${money(p.precio)} (${stockAt(p,u)} disp.)</option>`).join('')
+        : '<option value="">Sin coincidencias con stock en esta sede</option>';
       syncPrecio();
     }
     function syncPrecio(){
@@ -1841,6 +2127,7 @@ function renderApModal(){
     }
     fillProds();
     ubicSel.addEventListener('change', fillProds);
+    apSearch.addEventListener('input', fillProds);
     prodSel.addEventListener('change', syncPrecio);
     div.querySelector('#ap_cantidad').addEventListener('input', syncPrecio);
     div.addEventListener('click', (e)=>{ if(e.target.id==='overlay'){ apModal=null; div.remove(); } });
@@ -1942,6 +2229,12 @@ function attachCartListeners(root){
   root.querySelectorAll('[data-cartinc]').forEach(btn=>btn.addEventListener('click', ()=>changeCartQty(btn.dataset.cartinc, 1)));
   root.querySelectorAll('[data-cartdec]').forEach(btn=>btn.addEventListener('click', ()=>changeCartQty(btn.dataset.cartdec, -1)));
   root.querySelectorAll('[data-cartdel]').forEach(btn=>btn.addEventListener('click', ()=>removeFromCart(btn.dataset.cartdel)));
+  root.querySelectorAll('[data-cartprice]').forEach(inp=>inp.addEventListener('input', (e)=>{
+    const item = cart.find(c=>c.id === inp.dataset.cartprice);
+    if(!item) return;
+    item.precio = Math.max(0, parseFloat(e.target.value || '0') || 0);
+    syncCartTotalsUI();
+  }));
   root.querySelectorAll('[data-pay]').forEach(btn=>btn.addEventListener('click', ()=>{ metodoPago = btn.dataset.pay; render(); }));
   root.querySelectorAll('.venta-notas-inp').forEach(inp=>inp.addEventListener('input', (e)=>{ ventaNotas = e.target.value; }));
   root.querySelectorAll('.btn-confirm-sale').forEach(btn=>btn.addEventListener('click', confirmSale));
@@ -2024,7 +2317,23 @@ function attachListeners(){
   // Vender
   document.querySelectorAll('[data-set-sede]').forEach(btn=>btn.addEventListener('click', ()=>setActiveSede(btn.dataset.setSede)));
   const ventaSearchInput = document.getElementById('ventaSearchInput');
-  if(ventaSearchInput) ventaSearchInput.addEventListener('input', (e)=>{ ventaSearch = e.target.value; refreshPosList(); });
+  const btnClearVentaSearch = document.getElementById('btnClearVentaSearch');
+  if(ventaSearchInput) ventaSearchInput.addEventListener('input', (e)=>{
+    ventaSearch = e.target.value;
+    if(btnClearVentaSearch) btnClearVentaSearch.classList.toggle('hidden', !ventaSearch);
+    refreshPosList();
+  });
+  if(btnClearVentaSearch) btnClearVentaSearch.addEventListener('click', ()=>{
+    ventaSearch = '';
+    if(ventaSearchInput){ ventaSearchInput.value = ''; ventaSearchInput.focus(); }
+    btnClearVentaSearch.classList.add('hidden');
+    refreshPosList();
+  });
+  const btnResetPosFilters = document.getElementById('btnResetPosFilters');
+  if(btnResetPosFilters) btnResetPosFilters.addEventListener('click', ()=>{
+    ventaCat = 'Todas'; ventaTalla = 'Todas'; ventaColor = 'Todos'; ventaOnlyAvail = false; ventaSearch = '';
+    render();
+  });
   const selVentaTalla = document.getElementById('selVentaTalla'); if(selVentaTalla) selVentaTalla.addEventListener('change', (e)=>{ ventaTalla = e.target.value; render(); });
   const selVentaColor = document.getElementById('selVentaColor'); if(selVentaColor) selVentaColor.addEventListener('change', (e)=>{ ventaColor = e.target.value; render(); });
   const chipVentaAvail = document.getElementById('chipVentaAvail'); if(chipVentaAvail) chipVentaAvail.addEventListener('click', ()=>{ ventaOnlyAvail = !ventaOnlyAvail; render(); });
@@ -2049,12 +2358,28 @@ function attachListeners(){
   // Inventario
   document.querySelectorAll('[data-loc-filter]').forEach(btn=>btn.addEventListener('click', ()=>{ locFilter = btn.dataset.locFilter; render(); }));
   const chipLow = document.getElementById('chipLow'); if(chipLow) chipLow.addEventListener('click', ()=>{ onlyLowStock = !onlyLowStock; render(); });
+  const btnResetInvFilters = document.getElementById('btnResetInvFilters');
+  if(btnResetInvFilters) btnResetInvFilters.addEventListener('click', ()=>{
+    activeCat = 'Todas'; tallaFilter = 'Todas'; colorFilter = 'Todos'; subtipoFilter = 'Todos'; locFilter = 'Todas'; onlyLowStock = false; searchTerm = '';
+    render();
+  });
   const btnViewCards = document.getElementById('btnViewCards'); if(btnViewCards) btnViewCards.addEventListener('click', ()=>{ invView = 'cards'; localStorage.setItem('evas_inv_view','cards'); render(); });
   const btnViewTable = document.getElementById('btnViewTable'); if(btnViewTable) btnViewTable.addEventListener('click', ()=>{ invView = 'table'; localStorage.setItem('evas_inv_view','table'); render(); });
   const btnNuevo = document.getElementById('btnNuevo'); if(btnNuevo) btnNuevo.addEventListener('click', ()=>{ editingId = 'new'; renderProductModal(); });
   const btnExport = document.getElementById('btnExport'); if(btnExport) btnExport.addEventListener('click', exportCSV);
   const search = document.getElementById('search');
-  if(search) search.addEventListener('input', (e)=>{ searchTerm = e.target.value; refreshInvList(); });
+  const btnClearInvSearch = document.getElementById('btnClearInvSearch');
+  if(search) search.addEventListener('input', (e)=>{
+    searchTerm = e.target.value;
+    if(btnClearInvSearch) btnClearInvSearch.classList.toggle('hidden', !searchTerm);
+    refreshInvList();
+  });
+  if(btnClearInvSearch) btnClearInvSearch.addEventListener('click', ()=>{
+    searchTerm = '';
+    if(search){ search.value = ''; search.focus(); }
+    btnClearInvSearch.classList.add('hidden');
+    refreshInvList();
+  });
   const selTalla = document.getElementById('selTalla'); if(selTalla) selTalla.addEventListener('change', (e)=>{ tallaFilter = e.target.value; render(); });
   const selSubtipo = document.getElementById('selSubtipo'); if(selSubtipo) selSubtipo.addEventListener('change', (e)=>{ subtipoFilter = e.target.value; render(); });
   const selColor = document.getElementById('selColor'); if(selColor) selColor.addEventListener('change', (e)=>{ colorFilter = e.target.value; render(); });
