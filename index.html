@@ -434,6 +434,24 @@ const EXTRA_CAT_COLORS = 6;
 let customCats = [];
 try { customCats = JSON.parse(localStorage.getItem('evas_custom_cats') || '[]').filter(Boolean); } catch(_e) { customCats = []; }
 function saveCustomCats(){ localStorage.setItem('evas_custom_cats', JSON.stringify(customCats)); }
+let priceRules = {};
+try { priceRules = JSON.parse(localStorage.getItem('evas_price_rules') || '{}') || {}; } catch(_e) { priceRules = {}; }
+function savePriceRule(key, rule){
+  if(!key) return;
+  if(!rule || !rule.enabled){ delete priceRules[key]; }
+  else { priceRules[key] = rule; }
+  localStorage.setItem('evas_price_rules', JSON.stringify(priceRules));
+}
+function getPriceRule(key){ return (key && priceRules[key]) ? priceRules[key] : null; }
+function tallaMatchesRule(tallaStr, op, umbral){
+  const n = tallaMainNum(tallaStr);
+  if(Number.isNaN(n) || Number.isNaN(umbral)) return false;
+  if(op === '>') return n > umbral;
+  if(op === '>=') return n >= umbral;
+  if(op === '<=') return n <= umbral;
+  if(op === '<') return n < umbral;
+  return false;
+}
 function addCustomCat(name){
   const clean = String(name||'').trim();
   if(!clean) return null;
@@ -1639,9 +1657,15 @@ function renderProductModal(){
         }]);
   let useTalla = rows.some(r => String(r.talla||'').trim() !== '') || catUsesTallaByDefault(cat);
 
+  const savedRule = getPriceRule(originalKey || (base ? groupKey(base) : null));
   const distinctSell = new Set(rows.map(r=>Number(r.precio||0)));
   const distinctBuy = new Set(rows.map(r=>Number(r.precio_compra||0)));
-  let diffPrices = distinctSell.size > 1 || distinctBuy.size > 1;
+  let diffPrices = Boolean((savedRule && savedRule.enabled) || distinctSell.size > 1 || distinctBuy.size > 1);
+  const initRuleOp = (savedRule && savedRule.op) || '>';
+  const initRuleTalla = (savedRule && savedRule.umbral != null && savedRule.umbral !== '') ? savedRule.umbral : '35';
+  const initRuleVenta = (savedRule && savedRule.venta) || '';
+  const initRuleCompra = (savedRule && savedRule.compra) || '';
+  let ruleDirty = false;
 
   const removed = [];
   const initGroup = isNew ? (base ? products.filter(x=>groupKey(x) === groupKey(base)) : []) : groupOfProduct(p);
@@ -1692,20 +1716,21 @@ function renderProductModal(){
 
         <div id="ruleBoxWrap" style="display:${diffPrices?'block':'none'};">
           <div class="rule-box">
-            <div class="rule-title">⚡ Regla rápida por talla</div>
+            <div class="rule-title">⚡ Regla rápida por talla (se guarda con el producto)</div>
             <div class="rule-grid">
               <span style="font-size:12px;">Si talla</span>
               <select id="r_op">
-                <option value=">">&gt; mayor a</option>
-                <option value=">=">&ge; desde</option>
-                <option value="<=">&le; hasta</option>
-                <option value="<">&lt; menor a</option>
+                <option value=">" ${initRuleOp==='>'?'selected':''}>&gt; mayor a</option>
+                <option value=">=" ${initRuleOp==='>='?'selected':''}>&ge; desde</option>
+                <option value="<=" ${initRuleOp==='<='?'selected':''}>&le; hasta</option>
+                <option value="<" ${initRuleOp==='<'?'selected':''}>&lt; menor a</option>
               </select>
-              <input type="number" id="r_talla" class="r-num" placeholder="35" value="35">
-              <input type="number" id="r_venta" class="r-price" step="100" placeholder="Venta $">
-              <input type="number" id="r_compra" class="r-price" step="100" placeholder="Compra (opc)">
-              <button type="button" class="btn btn-ghost btn-xs" id="btnApplyRule">Aplicar</button>
+              <input type="number" id="r_talla" class="r-num" placeholder="35" value="${esc(initRuleTalla)}">
+              <input type="number" id="r_venta" class="r-price" step="100" placeholder="Venta $" value="${esc(initRuleVenta)}">
+              <input type="number" id="r_compra" class="r-price" step="100" placeholder="Compra (opc)" value="${esc(initRuleCompra)}">
+              <button type="button" class="btn btn-primary btn-xs" id="btnApplyRule">Aplicar</button>
             </div>
+            <div class="hint" id="rulePreview" style="margin-top:6px;"></div>
           </div>
         </div>
 
@@ -1776,7 +1801,21 @@ function renderProductModal(){
           ${rows.length > 1 ? '<button type="button" class="btn btn-ghost btn-xs" id="tSort">↕ Ordenar tallas</button>' : ''}
         </div>` : '');
 
-    box.querySelectorAll('.t_talla').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].talla = inp.value; }));
+    box.querySelectorAll('.t_talla').forEach(inp=>inp.addEventListener('input', ()=>{
+      const row = rows[Number(inp.dataset.i)];
+      row.talla = inp.value;
+      if(diffPrices && !row.id){
+        const op = div.querySelector('#r_op').value;
+        const umb = parseFloat(div.querySelector('#r_talla').value);
+        const rv = div.querySelector('#r_venta').value.trim();
+        const rc = div.querySelector('#r_compra').value.trim();
+        if(tallaMatchesRule(row.talla, op, umb)){
+          if(rv){ row.precio = rv; const prInp = box.querySelector(`.t_pr[data-i="${inp.dataset.i}"]`); if(prInp) prInp.value = rv; }
+          if(rc){ row.precio_compra = rc; const pcInp = box.querySelector(`.t_pc[data-i="${inp.dataset.i}"]`); if(pcInp) pcInp.value = rc; }
+        }
+      }
+      updateRulePreview();
+    }));
     box.querySelectorAll('.t_ll').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].ll = inp.value; }));
     box.querySelectorAll('.t_re').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].re = inp.value; }));
     box.querySelectorAll('.t_ca').forEach(inp=>inp.addEventListener('input', ()=>{ rows[Number(inp.dataset.i)].ca = inp.value; }));
@@ -1805,27 +1844,46 @@ function renderProductModal(){
     drawTallas();
   });
 
-  div.querySelector('#btnApplyRule').addEventListener('click', ()=>{
+  function updateRulePreview(){
+    const el = div.querySelector('#rulePreview');
+    if(!el) return;
+    const op = div.querySelector('#r_op').value;
+    const umbral = parseFloat(div.querySelector('#r_talla').value);
+    const matched = rows.filter(r => tallaMatchesRule(r.talla, op, umbral)).map(r => r.talla);
+    if(Number.isNaN(umbral)){ el.textContent = 'Escribe un número de talla.'; return; }
+    el.innerHTML = matched.length
+      ? `Coincide con <b>${matched.length}</b> talla(s): ${matched.map(esc).join(', ')}`
+      : `Ninguna talla actual coincide con ${esc(op)} ${umbral} (se guardará igual para futuras tallas).`;
+  }
+  function applyRuleToRows(silent){
     const op = div.querySelector('#r_op').value;
     const umbral = parseFloat(div.querySelector('#r_talla').value);
     const vStr = div.querySelector('#r_venta').value.trim();
     const cStr = div.querySelector('#r_compra').value.trim();
-    if(Number.isNaN(umbral)){ showToast('Escribe el número de talla para la regla'); return; }
-    if(!vStr && !cStr){ showToast('Escribe el precio de venta o compra'); return; }
+    if(Number.isNaN(umbral)){ if(!silent) showToast('Escribe el número de talla para la regla'); return 0; }
+    if(!vStr && !cStr){ if(!silent) showToast('Escribe el precio de venta o compra'); return 0; }
     let count = 0;
     rows.forEach(r=>{
-      const n = tallaMainNum(r.talla);
-      if(Number.isNaN(n)) return;
-      const ok = (op === '>' && n > umbral) || (op === '>=' && n >= umbral) || (op === '<=' && n <= umbral) || (op === '<' && n < umbral);
-      if(ok){
+      if(tallaMatchesRule(r.talla, op, umbral)){
         if(vStr) r.precio = vStr;
         if(cStr) r.precio_compra = cStr;
         count++;
       }
     });
-    drawTallas();
-    showToast(count ? `Regla aplicada a ${count} talla(s)` : 'Ninguna talla cumplió la condición');
+    ruleDirty = false;
+    if(!silent){
+      drawTallas();
+      showToast(count ? `Regla aplicada a ${count} talla(s)` : 'Ninguna talla actual cumplió la condición');
+    }
+    return count;
+  }
+  updateRulePreview();
+  ['#r_op', '#r_talla', '#r_venta', '#r_compra'].forEach(sel=>{
+    const el = div.querySelector(sel);
+    el.addEventListener('input', ()=>{ ruleDirty = true; updateRulePreview(); });
+    el.addEventListener('change', ()=>{ ruleDirty = true; updateRulePreview(); });
   });
+  div.querySelector('#btnApplyRule').addEventListener('click', ()=>applyRuleToRows(false));
 
   const newCatInp = div.querySelector('#f_categoria_new');
   const useTallaChk = div.querySelector('#f_use_talla');
@@ -1917,6 +1975,15 @@ function renderProductModal(){
     const syncPrices = !!(div.querySelector('#f_sync_prices') && div.querySelector('#f_sync_prices').checked);
     const conTalla = useTalla;
 
+    // Si el usuario escribió una regla de talla y olvidó darle a "Aplicar", la aplicamos automáticamente
+    const rOp = div.querySelector('#r_op').value;
+    const rUmb = div.querySelector('#r_talla').value.trim();
+    const rVent = div.querySelector('#r_venta').value.trim();
+    const rComp = div.querySelector('#r_compra').value.trim();
+    if(diffPrices && ruleDirty && (rVent || rComp)){
+      applyRuleToRows(true);
+    }
+
     // Ordenar tallas numéricamente de forma automática al guardar
     const sortedRows = [...rows].sort((a,b)=>compareTalla(a.talla, b.talla));
     const lista = sortedRows.map(r=>({
@@ -1997,7 +2064,14 @@ function renderProductModal(){
       if(syncPrices){
         if(diffPrices){
           const match = priceByTalla.get(normTxt(sb.talla));
-          if(match){ upd.precio = match.precio; upd.precio_compra = match.precio_compra; }
+          if(match){
+            upd.precio = match.precio; upd.precio_compra = match.precio_compra;
+          } else if((rVent || rComp) && tallaMatchesRule(sb.talla, rOp, parseFloat(rUmb))){
+            if(rVent) upd.precio = Math.max(0, parseFloat(rVent)||0);
+            if(rComp) upd.precio_compra = Math.max(0, parseFloat(rComp)||0);
+          } else {
+            upd.precio = basePrecio; upd.precio_compra = baseCompra;
+          }
         } else {
           upd.precio = basePrecio; upd.precio_compra = baseCompra;
         }
@@ -2007,6 +2081,9 @@ function renderProductModal(){
         if(error) fallo = true;
       }
     }
+    // Guardar o limpiar la regla de precios por talla para este producto
+    if(originalKey && originalKey !== targetKey) savePriceRule(originalKey, null);
+    savePriceRule(targetKey, diffPrices ? { enabled:true, op:rOp, umbral:rUmb, venta:rVent, compra:rComp } : null);
     showToast(fallo ? 'Se guardó solo una parte, revisa el inventario' : (sinQuitar ? 'Guardado. Una talla ya tenía ventas y quedó en 0' : (isNew ? 'Producto agregado' : 'Cambios guardados')));
     editingId = null; div.remove(); await loadProducts(); render();
   });
